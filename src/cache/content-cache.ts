@@ -207,12 +207,10 @@ export class ContentCache {
 				const oldData = (oldRaw as unknown as T[]) ?? [];
 				// 增量合并：新数据替换旧数据中的同 id 计录
 				const newIds = new Set(
-					allMemos.map(
-						(m) => {
-							const record = m as Record<string, unknown>;
-							return (record.name || record.id) as string;
-						},
-					),
+					allMemos.map((m) => {
+						const record = m as Record<string, unknown>;
+						return (record.name || record.id) as string;
+					}),
 				);
 				const merged = [
 					...oldData.filter((item: T) => {
