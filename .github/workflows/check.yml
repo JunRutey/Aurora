@@ -37,6 +37,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # 生成 .astro/types.d.ts，否则 getCollection 等 API 会退化为 any 导致类型检查误报
+      - name: Sync Astro types
+        run: pnpm exec astro sync
+
       - name: Type check
         run: pnpm type-check
 

@@ -27,8 +27,8 @@
   // 通过缓存桥接层读写（替代直接 localStorage 操作）
   function readCache(repo: string): GithubApiRepo | null {
     try {
-      // @ts-expect-error __cache 由 CacheInit.astro 安装
-      return window.__cache?.content?.getGithubCard(repo) ?? null;
+      // 缓存层存储的是任意 JSON，此处按调用方约定的结构收窄
+      return (window.__cache?.content?.getGithubCard(repo) as GithubApiRepo) ?? null;
     } catch {
       return null;
     }
@@ -36,7 +36,6 @@
 
   function writeCache(repo: string, data: GithubApiRepo): void {
     try {
-      // @ts-expect-error __cache 由 CacheInit.astro 安装
       window.__cache?.content?.setGithubCard(repo, data);
     } catch {
       // 隐私模式 / 配额失败时静默跳过，不影响卡片渲染

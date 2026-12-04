@@ -1,3 +1,4 @@
+import type { CacheBridge } from "./cache/bridge";
 import type { WavesManagerLike } from "./types/waves";
 
 declare global {
@@ -10,6 +11,8 @@ declare global {
 	interface Window {
 		// biome-ignore lint/suspicious/noExplicitAny: External library
 		swup: any;
+		/** 客户端缓存桥接对象，由 CacheInit.astro 调用 installBridge() 挂载 */
+		__cache?: CacheBridge;
 		spineModelInitialized?: boolean;
 		floatingTOCListenersInitialized?: boolean;
 		// biome-ignore lint/suspicious/noExplicitAny: External library

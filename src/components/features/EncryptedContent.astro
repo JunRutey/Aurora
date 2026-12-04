@@ -180,7 +180,6 @@ const labels = {
   // 通过缓存桥接层读写密码（替代直接 sessionStorage 操作）
   function getPassword(slug) {
     try {
-      // @ts-expect-error __cache 由 CacheInit.astro 安装
       return window.__cache?.content?.getPassword(slug) ?? null;
     } catch {
       return null;
@@ -189,14 +188,13 @@ const labels = {
 
   function setPassword(slug, password) {
     try {
-      // @ts-expect-error __cache 由 CacheInit.astro 安装
       window.__cache?.content?.setPassword(slug, password);
     } catch {
       // 静默
     }
   }
 
-  function removePassword(slug: string): void {
+  function removePassword(slug) {
     try {
       sessionStorage.removeItem('pw:' + slug);
     } catch {
