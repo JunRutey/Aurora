@@ -18,7 +18,11 @@ import {
 	WALLPAPER_OVERLAY,
 } from "@constants/constants";
 import { getSettingsCache } from "@/cache/settings-cache";
-import type { LIGHT_DARK_MODE, WALLPAPER_MODE } from "@/types/config";
+import type {
+	FullscreenWallpaperLayout,
+	LIGHT_DARK_MODE,
+	WALLPAPER_MODE,
+} from "@/types/config";
 import {
 	backgroundWallpaper,
 	displaySettingsConfig,
@@ -229,11 +233,76 @@ export function syncBannerHomeTextVisibility(): void {
 	overlay.classList.toggle("hidden", !show);
 }
 
+export function getDefaultFullscreenLayout(): FullscreenWallpaperLayout {
+	return backgroundWallpaper.fullscreen?.layout ?? "classic";
+}
+
+export function getStoredFullscreenLayout(): FullscreenWallpaperLayout {
+	const defaultLayout = getDefaultFullscreenLayout();
+	if (
+		typeof localStorage === "undefined" ||
+		typeof localStorage.getItem !== "function"
+	) {
+		return defaultLayout;
+	}
+	const isSwitchable = displaySettingsConfig.fullscreenLayoutSwitchable;
+	if (!isSwitchable) {
+		localStorage.removeItem("fullscreenLayout");
+		return defaultLayout;
+	}
+	const stored = localStorage.getItem("fullscreenLayout");
+	return stored === "hero" || stored === "classic" ? stored : defaultLayout;
+}
+
+export function applyFullscreenLayoutToDocument(
+	layout: FullscreenWallpaperLayout,
+	animate = true,
+): void {
+	if (typeof document === "undefined") return;
+
+	const safeLayout: FullscreenWallpaperLayout =
+		layout === "hero" ? "hero" : "classic";
+	const html = document.documentElement;
+	if (animate) {
+		html.classList.add("is-fullscreen-layout-transitioning");
+		window.setTimeout(() => {
+			html.classList.remove("is-fullscreen-layout-transitioning");
+		}, 520);
+	}
+	html.setAttribute("data-fullscreen-layout", safeLayout);
+
+	const mode = html.getAttribute("data-wallpaper-mode");
+	const transparent =
+		mode === WALLPAPER_OVERLAY ||
+		(mode === WALLPAPER_FULLSCREEN && safeLayout === "hero");
+	document.body?.classList.toggle("wallpaper-transparent", transparent);
+	window.dispatchEvent(
+		new CustomEvent("fullscreenLayoutChange", {
+			detail: { layout: safeLayout },
+		}),
+	);
+}
+
+export function setFullscreenLayout(layout: FullscreenWallpaperLayout): void {
+	const safeLayout: FullscreenWallpaperLayout =
+		layout === "hero" ? "hero" : "classic";
+	if (
+		typeof localStorage !== "undefined" &&
+		typeof localStorage.setItem === "function"
+	) {
+		localStorage.setItem("fullscreenLayout", safeLayout);
+	}
+	applyFullscreenLayoutToDocument(safeLayout);
+}
+
 export function applyWallpaperModeToDocument(
 	mode: WALLPAPER_MODE,
 	animate = true,
 ): void {
 	const html = document.documentElement;
+	const isHeroFullscreen =
+		html.getAttribute("data-fullscreen-layout") === "hero";
+	// 记录切换前的模式，用于判断 banner ↔ fullscreen 的过渡方向
 	const prevMode = html.getAttribute("data-wallpaper-mode");
 
 	if (animate) {
@@ -247,9 +316,13 @@ export function applyWallpaperModeToDocument(
 	html.setAttribute("data-wallpaper-mode", mode);
 	syncBannerHomeTextVisibility();
 
-	const transparent = mode === "overlay" || mode === "fullscreen";
+	// 卡片透明类：唯一运行时写入者（解析期由 body 起始脚本写入）
+	const transparent =
+		mode === WALLPAPER_OVERLAY ||
+		(mode === WALLPAPER_FULLSCREEN && isHeroFullscreen);
 	document.body.classList.toggle("wallpaper-transparent", transparent);
 
+	// banner ↔ fullscreen 互切时标题做位移动画，避免生硬跳变
 	if (
 		(mode === WALLPAPER_FULLSCREEN && prevMode === WALLPAPER_BANNER) ||
 		(mode === WALLPAPER_BANNER && prevMode === WALLPAPER_FULLSCREEN)
@@ -288,19 +361,18 @@ export function updateNavbarTransparency(mode: WALLPAPER_MODE): void {
 		transparentMode = "none";
 		blurAmount = 0;
 	} else if (mode === WALLPAPER_FULLSCREEN) {
+		// 全屏壁纸：首页 + semifull 动态透明，其余半透明玻璃
 		const isHomePage = checkIsHomePage(window.location.pathname);
-		const dynamicTransparent =
-			backgroundWallpaper.fullscreen?.navbar?.dynamicTransparent ?? false;
-		if (isHomePage && dynamicTransparent) {
-			transparentMode = "semifull";
-			blurAmount = 0;
-		} else {
-			transparentMode = "none";
-			blurAmount = 0;
-		}
+		const fsMode =
+			backgroundWallpaper.fullscreen?.navbar?.transparentMode || "semifull";
+		const glassBlur = backgroundWallpaper.fullscreen?.navbar?.blur ?? 20;
+		transparentMode = fsMode === "semifull" && isHomePage ? "semifull" : "semi";
+		blurAmount = glassBlur;
 	} else {
-		transparentMode =
-			backgroundWallpaper.banner?.navbar?.transparentMode || "semi";
+		// Banner模式：semifull 仅首页动态，非首页与 fullscreen 一致为半透明
+		const isHomePage = checkIsHomePage(window.location.pathname);
+		const tMode = backgroundWallpaper.banner?.navbar?.transparentMode || "semi";
+		transparentMode = tMode === "semifull" && !isHomePage ? "semi" : tMode;
 		blurAmount = backgroundWallpaper.banner?.navbar?.blur ?? 20;
 	}
 
@@ -471,7 +543,7 @@ export function applyStoredOverlaySettingsToDocument(): void {
 // ─── Waves 动画 ────────────────────────────────────────────────
 
 export function getDefaultWavesEnabled(): boolean {
-	const wavesConfig = backgroundWallpaper.banner?.waves?.enable;
+	const wavesConfig = backgroundWallpaper.common?.waves?.enable;
 	if (typeof wavesConfig === "object") {
 		const isMobile =
 			typeof window !== "undefined" ? window.innerWidth < 768 : false;
@@ -511,7 +583,7 @@ export function applyWavesEnabledToDocument(enabled: boolean): void {
 // ─── Gradient 过渡 ─────────────────────────────────────────────
 
 export function getDefaultGradientEnabled(): boolean {
-	const gradientConfig = backgroundWallpaper.banner?.gradient?.enable;
+	const gradientConfig = backgroundWallpaper.common?.gradient?.enable;
 	if (typeof gradientConfig === "object") {
 		const isMobile =
 			typeof window !== "undefined" ? window.innerWidth < 768 : false;

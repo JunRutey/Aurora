@@ -14,11 +14,13 @@ import icon from "astro-icon";
 import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
 import { pluginCollapsible } from "expressive-code-collapsible"; /* Collapsible */
 import { pluginLanguageBadge } from "expressive-code-language-badge"; /* Language Badge */
-import katex from "katex";
 import "katex/dist/contrib/mhchem.mjs"; // 加载 mhchem 扩展
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeCallouts from "rehype-callouts";
 import rehypeCodeGroup from "rehype-code-group"; /* Tab 代码块 */
+import { fullEmojiResolver } from "rehype-code-group/emoji";
+import remarkPackageManagers from "rehype-code-group/package-managers";
+import remarkCodeGroup from "rehype-code-group/remark";
 import rehypeComponents from "rehype-components"; /* Render the custom directive content */
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
@@ -67,11 +69,15 @@ const adapter = process.env.CF_WORKERS
 	: undefined;
 
 // 平台自适应 base 路径：
-//   - Vercel（process.env.VERCEL 存在）→ 根域名，base "/"
-//   - GitHub Pages → 子路径，base "/Aurora/"
-//   - 本地开发 → 无限制，base "/"
+//   - GitHub Pages（设置了 GITHUB_PAGES）→ 子路径，base "/Aurora/"
+//   - 其他所有平台（Vercel / Cloudflare / 腾讯 EdgeOne / 本地）→ 根域名，base "/"
+//
+// 注意：不要再以“非 Vercel 即 GitHub Pages”做判断，
+// EdgeOne 等根路径托管的平台会被误判成子路径，导致 /_astro/*.css|js 全部 404，
+// 页面只剩无样式的裸文本。
+const isGithubPages = !!process.env.GITHUB_PAGES;
 const isVercel = !!process.env.VERCEL;
-const basePath = isVercel ? "/" : "/Aurora/";
+const basePath = isGithubPages ? "/Aurora/" : "/";
 
 // https://astro.build/config
 export default defineConfig({
@@ -250,7 +256,7 @@ export default defineConfig({
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}
-				if (pathname === "/gallery/" && !siteConfig.pages.gallery) {
+				if (pathname.startsWith("/gallery/") && !siteConfig.pages.gallery) {
 					return false;
 				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
@@ -294,6 +300,8 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			remarkPlugins: [
+				remarkPackageManagers,
+				remarkCodeGroup,
 				...(siteConfig.post.rehypeCallouts.enablePythonMarkdownAdmonitions !==
 				false
 					? [remarkAdmonitionToBlockquoteCallout]
@@ -311,10 +319,10 @@ export default defineConfig({
 				[remarkPlantuml, plantumlConfig],
 			],
 			rehypePlugins: [
-				[rehypeKatex, { katex }],
+				rehypeKatex,
 				[rehypeCallouts, { theme: siteConfig.post.rehypeCallouts.theme }],
 				rehypeSlug,
-				rehypeCodeGroup,
+				[rehypeCodeGroup, { assets: "none", labelResolver: fullEmojiResolver }],
 				[rehypeMermaid, mermaidConfig],
 				rehypePlantuml,
 				rehypeDiagramPanZoom,

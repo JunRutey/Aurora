@@ -33,5 +33,11 @@ export const profileConfig: ProfileConfig = {
 			url: "mailto:JunRutey@outlook.com",
 			showName: false,
 		},
+		{
+			name: "Atom",
+			icon: "fa7-solid:atom",
+			url: "/atom/",
+			showName: false,
+		},
 	],
 };
