@@ -210,7 +210,6 @@ PORT=8080 node server.js
 
 ### 📊 访问统计
 - **Umami** — 隐私优先的访客分析系统
-- **不蒜子** — 轻量级访问量展示（总访问量 / 总访客数）
 
 ---
 
@@ -240,7 +239,6 @@ pnpm preview
 - **评论托管：** [Vercel](https://vercel.com) — Waline 服务端部署
 - **评论数据库：** [Neon](https://neon.tech) — Serverless PostgreSQL 数据库
 - **访客分析：** [Umami](https://umami.is) — 隐私优先的网站分析平台
-- **访问统计：** [不蒜子](https://busuanzi.ibruce.info) — 免费网页计数器
 - **二级域名：** [DNSHE](https://github.com/dnshe/DNSHE-FreeDomains) — 免费二级域名服务
 - **DNS 托管：** [Cloudflare](https://www.cloudflare.com) — DNS 解析与安全防护
 
@@ -263,7 +261,6 @@ pnpm preview
 
 ### 访问统计
 - [**Umami**](https://github.com/umami-software/umami) — 隐私优先的网站分析平台
-- [**不蒜子**](https://busuanzi.ibruce.info) — 免费网页计数器
 
 ### 技术栈
 - [**Astro**](https://astro.build) — 静态站点生成框架

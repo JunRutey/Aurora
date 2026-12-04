@@ -411,10 +411,6 @@ export const zh_CN: Translation = {
 	[Key.siteStatsLastUpdate]: "最后活动",
 	[Key.siteStatsDaysAgo]: "{days} 天前",
 	[Key.siteStatsDays]: "{days} 天",
-	[Key.siteStatsTotalViews]: "总访问量",
-	[Key.siteStatsTotalVisitors]: "总访客数",
-	[Key.siteStatsViewsUnit]: "次",
-	[Key.siteStatsVisitorsUnit]: "人",
 	[Key.today]: "今天",
 
 	// 站点信息

@@ -405,10 +405,6 @@ enum I18nKey {
 	siteStatsLastUpdate = "siteStatsLastUpdate",
 	siteStatsDaysAgo = "siteStatsDaysAgo",
 	siteStatsDays = "siteStatsDays",
-	siteStatsTotalViews = "siteStatsTotalViews",
-	siteStatsTotalVisitors = "siteStatsTotalVisitors",
-	siteStatsViewsUnit = "siteStatsViewsUnit",
-	siteStatsVisitorsUnit = "siteStatsVisitorsUnit",
 	today = "today",
 
 	// 站点信息
