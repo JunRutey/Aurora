@@ -4,6 +4,7 @@ import GridSkeleton from "@/components/common/GridSkeleton.svelte";
 import TabNav from "@/components/common/TabNav.svelte";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+import { fetchVndbUlist } from "@/services";
 import type { NsfwMode } from "@/types/nsfw";
 import type { VndbUlistEntry } from "@/types/vndb";
 import { isVndbNsfw } from "@/utils/nsfw-utils";
@@ -12,7 +13,6 @@ import {
 	getVndbItemsForTab,
 	type VndbTab,
 } from "@/utils/vndb-utils";
-import { fetchVndbUlist } from "@/services";
 import VndbSection from "./VndbSection.svelte";
 
 interface Props {

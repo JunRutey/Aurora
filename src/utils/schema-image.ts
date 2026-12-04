@@ -19,7 +19,9 @@ async function loadLocalImage(
 	basePath: string,
 ): Promise<ImageMetadata | null> {
 	// admin 面板传入的绝对路径（从项目根起），直接按 src/ 相对解析
-	const rel = src.startsWith("src/") ? src.replace(/^src\//, "") : src.replace(/^\.\//, "");
+	const rel = src.startsWith("src/")
+		? src.replace(/^src\//, "")
+		: src.replace(/^\.\//, "");
 	const full = src.startsWith("src/")
 		? rel
 		: path.normalize(path.join(basePath || "", rel)).replace(/\\/g, "/");

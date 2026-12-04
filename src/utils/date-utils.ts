@@ -97,7 +97,10 @@ export function formatTimezoneOffset(
 }
 
 // 按站点时区格式化日期时间（内部辅助）
-function formatWithTimezone(dateInput: Date | string, showSeconds: boolean): string {
+function formatWithTimezone(
+	dateInput: Date | string,
+	showSeconds: boolean,
+): string {
 	const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
 	const options: Intl.DateTimeFormatOptions = {
 		year: "numeric",

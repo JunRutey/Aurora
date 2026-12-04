@@ -7,8 +7,8 @@
  * @author CuteLeaf <xiaye@msn.com>
  */
 
-import type { SettingsCacheConfig, SettingsKey } from "./types";
 import { CacheManager } from "./core";
+import type { SettingsCacheConfig, SettingsKey } from "./types";
 
 // ─── 默认配置 ─────────────────────────────────────────────────
 
@@ -91,7 +91,9 @@ export class SettingsCache {
 					this.manager.set(key, legacyValue);
 					return legacyValue;
 				}
-			} catch { /* 静默 */ }
+			} catch {
+				/* 静默 */
+			}
 		}
 
 		// 3. 返回默认值
@@ -126,7 +128,9 @@ export class SettingsCache {
 		if (typeof localStorage !== "undefined") {
 			try {
 				localStorage.setItem(key, strValue);
-			} catch { /* 静默 */ }
+			} catch {
+				/* 静默 */
+			}
 		}
 	}
 

@@ -9,14 +9,13 @@
  * @author CuteLeaf <xiaye@msn.com>
  */
 
+import { CacheManager } from "./core";
 import type {
 	ContentCacheConfig,
 	ContentCacheEntry,
 	GithubCardCacheData,
-	MemosCacheData,
 	SyncMeta,
 } from "./types";
-import { CacheManager } from "./core";
 
 // ─── 默认配置 ─────────────────────────────────────────────────
 
@@ -78,7 +77,8 @@ export class ContentCache {
 
 		// 检查是否需要刷新
 		const meta = this.manager.get<ContentCacheEntry<unknown>>(metaKey);
-		const isStale = !meta || Date.now() - meta.sync.syncedAt >= this.config.memosSyncInterval;
+		const isStale =
+			!meta || Date.now() - meta.sync.syncedAt >= this.config.memosSyncInterval;
 
 		if (!options?.forceRefresh && !isStale) {
 			// 缓存新鲜，直接返回
@@ -90,7 +90,9 @@ export class ContentCache {
 			// stale-while-revalidate: 返回旧数据 + 后台更新
 			const cached = this.manager.get<T[]>(cacheKey);
 			if (cached) {
-				this.backgroundSyncMemos(memosApiUrl, options, transform).catch(() => {});
+				this.backgroundSyncMemos(memosApiUrl, options, transform).catch(
+					() => {},
+				);
 				return cached;
 			}
 		}
@@ -114,7 +116,8 @@ export class ContentCache {
 
 		return this.dedupe<T[]>(dedupeKey, async () => {
 			// 读取已有的条件请求元数据
-			const existingMeta = this.manager.get<ContentCacheEntry<unknown>>(metaKey);
+			const existingMeta =
+				this.manager.get<ContentCacheEntry<unknown>>(metaKey);
 			const syncMeta: SyncMeta | undefined = existingMeta?.sync;
 
 			// 构建条件请求头
@@ -173,7 +176,8 @@ export class ContentCache {
 
 				// 提取条件响应头
 				responseEtag = response.headers.get("etag") ?? undefined;
-				responseLastModified = response.headers.get("last-modified") ?? undefined;
+				responseLastModified =
+					response.headers.get("last-modified") ?? undefined;
 
 				const data = await response.json();
 				allMemos.push(...(data.memos || []));
@@ -189,7 +193,8 @@ export class ContentCache {
 				if (existingMeta) {
 					existingMeta.sync.syncedAt = Date.now();
 					if (responseEtag) existingMeta.sync.etag = responseEtag;
-					if (responseLastModified) existingMeta.sync.lastModified = responseLastModified;
+					if (responseLastModified)
+						existingMeta.sync.lastModified = responseLastModified;
 					this.manager.set(metaKey, existingMeta);
 				}
 				return cached ?? [];
@@ -202,10 +207,18 @@ export class ContentCache {
 				const oldData = (oldRaw as unknown as T[]) ?? [];
 				// 增量合并：新数据替换旧数据中的同 id 计录
 				const newIds = new Set(
-					allMemos.map((m: any) => m.name || m.id),
+					allMemos.map(
+						(m) => {
+							const record = m as Record<string, unknown>;
+							return (record.name || record.id) as string;
+						},
+					),
 				);
 				const merged = [
-					...oldData.filter((item: any) => !newIds.has(item.name || item.id)),
+					...oldData.filter((item: T) => {
+						const record = item as Record<string, unknown>;
+						return !newIds.has((record.name || record.id) as string);
+					}),
 					...allMemos,
 				];
 				finalData = merged;
@@ -255,7 +268,10 @@ export class ContentCache {
 	 */
 	getGithubCard(repo: string): GithubCardCacheData | null {
 		const key = KEYS.githubCard(repo);
-		return this.manager.get<GithubCardCacheData>(key, this.config.githubCardTTL);
+		return this.manager.get<GithubCardCacheData>(
+			key,
+			this.config.githubCardTTL,
+		);
 	}
 
 	/**
@@ -341,7 +357,8 @@ export class ContentCache {
 				...options?.headers,
 			};
 			if (syncMeta?.etag) headers["If-None-Match"] = syncMeta.etag;
-			if (syncMeta?.lastModified) headers["If-Modified-Since"] = syncMeta.lastModified;
+			if (syncMeta?.lastModified)
+				headers["If-Modified-Since"] = syncMeta.lastModified;
 
 			const response = await fetch(url, {
 				headers,

@@ -15,7 +15,7 @@ const { style = "text", class: className } = Astro.props;
 const statsConfig = analyticsConfig?.umamiAnalytics?.stats;
 const websiteId = analyticsConfig?.umamiAnalytics?.websiteId;
 
-const mode = statsConfig?.enabled ? (statsConfig.mode || "link") : "disabled";
+const mode = statsConfig?.enabled ? statsConfig.mode || "link" : "disabled";
 const shareUrl = statsConfig?.shareUrl || "";
 
 // API 模式：获取实际数据

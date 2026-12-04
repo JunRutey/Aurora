@@ -1,3 +1,4 @@
+import { getSetting } from "@/cache/settings-cache";
 import { expressiveCodeConfig, siteConfig } from "@/config";
 import { BANNER_HEIGHT_HOME } from "@/constants/constants";
 import type { WALLPAPER_MODE } from "@/types/config";
@@ -19,7 +20,6 @@ import {
 	updateNavbarTransparency,
 } from "@/utils/setting-utils";
 import { pathsEqual, url } from "@/utils/url-utils";
-import { getSetting } from "@/cache/settings-cache";
 
 const stickyNavbar = siteConfig.navbar.stickyNavbar ?? false;
 

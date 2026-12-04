@@ -17,6 +17,7 @@ import {
 	WALLPAPER_NONE,
 	WALLPAPER_OVERLAY,
 } from "@constants/constants";
+import { getSettingsCache } from "@/cache/settings-cache";
 import type { LIGHT_DARK_MODE, WALLPAPER_MODE } from "@/types/config";
 import {
 	backgroundWallpaper,
@@ -25,7 +26,6 @@ import {
 	siteConfig,
 } from "../config";
 import { isHomePage as checkIsHomePage } from "./layout-utils";
-import { getSettingsCache } from "@/cache/settings-cache";
 
 // ─── 缓存便捷访问 ─────────────────────────────────────────────
 
@@ -344,8 +344,7 @@ export function initWallpaperMode(): void {
  * 移动端优先使用 mobileMode，桌面端使用 mode
  */
 function getDefaultWallpaperMode(): WALLPAPER_MODE {
-	const isMobile =
-		typeof window !== "undefined" && window.innerWidth < 768;
+	const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 	if (isMobile && backgroundWallpaper.mobileMode) {
 		return backgroundWallpaper.mobileMode;
 	}
@@ -387,7 +386,10 @@ export function getDefaultOverlayCardOpacity(): number {
 
 export function getStoredOverlayOpacity(): number {
 	if (typeof window === "undefined") return getDefaultOverlayOpacity();
-	const stored = settings().getTyped("overlayOpacity", getDefaultOverlayOpacity());
+	const stored = settings().getTyped(
+		"overlayOpacity",
+		getDefaultOverlayOpacity(),
+	);
 	return clampNumber(stored, 0, 1);
 }
 
@@ -399,7 +401,10 @@ export function getStoredOverlayBlur(): number {
 
 export function getStoredOverlayCardOpacity(): number {
 	if (typeof window === "undefined") return getDefaultOverlayCardOpacity();
-	const stored = settings().getTyped("overlayCardOpacity", getDefaultOverlayCardOpacity());
+	const stored = settings().getTyped(
+		"overlayCardOpacity",
+		getDefaultOverlayCardOpacity(),
+	);
 	return clampNumber(stored, 0, 1);
 }
 
@@ -408,7 +413,10 @@ export function applyOverlayOpacityToDocument(opacity: number): void {
 	const safeOpacity = clampNumber(opacity, 0, 1);
 	const wallpaperWrapper = document.getElementById("wallpaper-wrapper");
 	if (wallpaperWrapper) {
-		wallpaperWrapper.style.setProperty("--overlay-opacity", String(safeOpacity));
+		wallpaperWrapper.style.setProperty(
+			"--overlay-opacity",
+			String(safeOpacity),
+		);
 	}
 }
 
@@ -527,7 +535,10 @@ export function setGradientEnabled(enabled: boolean): void {
 
 export function applyGradientEnabledToDocument(enabled: boolean): void {
 	if (typeof document === "undefined") return;
-	document.documentElement.setAttribute("data-gradient-enabled", String(enabled));
+	document.documentElement.setAttribute(
+		"data-gradient-enabled",
+		String(enabled),
+	);
 	const gradientElement = document.getElementById("wallpaper-gradient");
 	if (gradientElement) {
 		if (enabled) {
@@ -542,8 +553,12 @@ export function applyGradientEnabledToDocument(enabled: boolean): void {
 
 // ─── Sakura 特效（已移除）────────────────────────────────────
 
-export function getDefaultSakuraEnabled(): boolean { return false; }
-export function getStoredSakuraEnabled(): boolean { return false; }
+export function getDefaultSakuraEnabled(): boolean {
+	return false;
+}
+export function getStoredSakuraEnabled(): boolean {
+	return false;
+}
 export function setSakuraEnabled(_enabled: boolean): void {}
 
 // ─── Banner 标题 ──────────────────────────────────────────────
@@ -558,14 +573,20 @@ export function getDefaultBannerCarouselEnabled(): boolean {
 
 export function getStoredBannerTitleEnabled(): boolean {
 	if (typeof window === "undefined") return getDefaultBannerTitleEnabled();
-	return settings().getTyped("bannerTitleEnabled", getDefaultBannerTitleEnabled());
+	return settings().getTyped(
+		"bannerTitleEnabled",
+		getDefaultBannerTitleEnabled(),
+	);
 }
 
 export function getStoredBannerCarouselEnabled(): boolean {
 	const isSwitchable = displaySettingsConfig.bannerCarouselSwitchable;
 	if (!isSwitchable) return getDefaultBannerCarouselEnabled();
 	if (typeof window === "undefined") return getDefaultBannerCarouselEnabled();
-	return settings().getTyped("bannerCarouselEnabled", getDefaultBannerCarouselEnabled());
+	return settings().getTyped(
+		"bannerCarouselEnabled",
+		getDefaultBannerCarouselEnabled(),
+	);
 }
 
 export function setBannerTitleEnabled(enabled: boolean): void {
@@ -624,7 +645,10 @@ export function getDefaultCardBorderEnabled(): boolean {
 
 export function getStoredCardBorderEnabled(): boolean {
 	if (typeof window === "undefined") return getDefaultCardBorderEnabled();
-	return settings().getTyped("cardBorderEnabled", getDefaultCardBorderEnabled());
+	return settings().getTyped(
+		"cardBorderEnabled",
+		getDefaultCardBorderEnabled(),
+	);
 }
 
 export function setCardBorderEnabled(enabled: boolean): void {
@@ -645,7 +669,10 @@ export function getDefaultCardFollowThemeEnabled(): boolean {
 
 export function getStoredCardFollowThemeEnabled(): boolean {
 	if (typeof window === "undefined") return getDefaultCardFollowThemeEnabled();
-	return settings().getTyped("cardFollowThemeEnabled", getDefaultCardFollowThemeEnabled());
+	return settings().getTyped(
+		"cardFollowThemeEnabled",
+		getDefaultCardFollowThemeEnabled(),
+	);
 }
 
 export function setCardFollowThemeEnabled(enabled: boolean): void {

@@ -28,9 +28,7 @@ export const commentConfig: CommentConfig = {
 		floating: true,
 		avatarDefault: "mp",
 		turnout: false,
-		emoji: [
-			"//unpkg.com/@waline/emojis@1.2.0/qq",
-		],
+		emoji: ["//unpkg.com/@waline/emojis@1.2.0/qq"],
 		imageUploader: false,
 	},
 };

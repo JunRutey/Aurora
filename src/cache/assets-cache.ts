@@ -156,21 +156,20 @@ export class AssetsCache {
 	/**
 	 * 网络请求并写入缓存
 	 */
-	private async fetchAndCache(cache: Cache, request: Request): Promise<Response> {
-		try {
-			const response = await fetch(request);
+	private async fetchAndCache(
+		cache: Cache,
+		request: Request,
+	): Promise<Response> {
+		const response = await fetch(request);
 
-			// 只缓存成功的 GET 请求
-			if (response.ok && request.method === "GET" && response.type === "basic") {
-				// 克隆一份用于缓存（原始 response 交给调用者）
-				await cache.put(request, response.clone());
-				await this.enforceMaxEntries(cache);
-			}
-
-			return response;
-		} catch (error) {
-			throw error;
+		// 只缓存成功的 GET 请求
+		if (response.ok && request.method === "GET" && response.type === "basic") {
+			// 克隆一份用于缓存（原始 response 交给调用者）
+			await cache.put(request, response.clone());
+			await this.enforceMaxEntries(cache);
 		}
+
+		return response;
 	}
 
 	/**

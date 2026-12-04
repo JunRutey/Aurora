@@ -68,7 +68,9 @@ export const MAL_MANGA_FIELDS: string = [
  *
  * 调用方通过 limit/offset 控制分页，自行处理循环和延迟
  */
-export async function fetchMalList(options: MalFetchOptions): Promise<MalListResponse> {
+export async function fetchMalList(
+	options: MalFetchOptions,
+): Promise<MalListResponse> {
 	const kind = options.kind === "manga" ? "manga" : "anime";
 	const endpoint = kind === "manga" ? "mangalist" : "animelist";
 	const fields = kind === "manga" ? MAL_MANGA_FIELDS : MAL_ANIME_FIELDS;

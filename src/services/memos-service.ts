@@ -161,7 +161,12 @@ function filterByCreator(memos: Memo[], parent?: string): Memo[] {
  */
 export async function fetchMemos(
 	memosApiUrl: string,
-	options?: { pageSize?: number; maxPages?: number; parent?: string; forceRefresh?: boolean },
+	options?: {
+		pageSize?: number;
+		maxPages?: number;
+		parent?: string;
+		forceRefresh?: boolean;
+	},
 ): Promise<DynamicEntry[]> {
 	const cache = getContentCache();
 

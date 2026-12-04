@@ -43,33 +43,34 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	// 本地音乐配置（当 mode 为 'local' 时使用）
 	local: {
 		playlist: [
-		{
-			name: "素颜",
-			artist: "",
-			url: "/assets/music/素颜.mp3",
-			cover: "/assets/music/cover/素颜.jpg",
-			lrc: "",
-		},
-		{
-			name: "绿色",
-			artist: "",
-			url: "/assets/music/绿色.mp3",
-			cover: "/assets/music/cover/绿色.jpg",
-			lrc: "",
-		},
-		{
-			name: "坏女孩",
-			artist: "",
-			url: "/assets/music/坏女孩.mp3",
-			cover: "/assets/music/cover/坏女孩.jpg",
-			lrc: "",
-		},
-		{
-			name: "后会无期",
-			artist: "",
-			url: "/assets/music/后会无期.mp3",
-			cover: "/assets/music/cover/后会无期.jpg",
-			lrc: "",
-		},
-		]},
+			{
+				name: "素颜",
+				artist: "",
+				url: "/assets/music/素颜.mp3",
+				cover: "/assets/music/cover/素颜.jpg",
+				lrc: "",
+			},
+			{
+				name: "绿色",
+				artist: "",
+				url: "/assets/music/绿色.mp3",
+				cover: "/assets/music/cover/绿色.jpg",
+				lrc: "",
+			},
+			{
+				name: "坏女孩",
+				artist: "",
+				url: "/assets/music/坏女孩.mp3",
+				cover: "/assets/music/cover/坏女孩.jpg",
+				lrc: "",
+			},
+			{
+				name: "后会无期",
+				artist: "",
+				url: "/assets/music/后会无期.mp3",
+				cover: "/assets/music/cover/后会无期.jpg",
+				lrc: "",
+			},
+		],
+	},
 };

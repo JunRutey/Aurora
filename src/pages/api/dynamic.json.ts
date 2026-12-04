@@ -10,7 +10,9 @@ import {
 const markdownImagePattern = /!\[([^\]]*)\]\((\S+?)(?:\s+["']([^"']*)["'])?\)/g;
 
 export async function GET(): Promise<Response> {
-	const processor = await createMarkdownProcessor({ remarkPlugins: [remarkBreaks] });
+	const processor = await createMarkdownProcessor({
+		remarkPlugins: [remarkBreaks],
+	});
 	const dynamics = sortDynamics(await getCollection("dynamic"));
 	const data = await Promise.all(
 		dynamics.map(async (entry) => {

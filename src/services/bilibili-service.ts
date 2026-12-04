@@ -86,7 +86,9 @@ function standardizeItem(item: BilibiliItem): StandardizedAnime {
  *
  * 构建时调用，结果嵌入 HTML 传递给 Svelte 组件
  */
-export async function fetchBilibiliList(uid: string): Promise<StandardizedAnime[]> {
+export async function fetchBilibiliList(
+	uid: string,
+): Promise<StandardizedAnime[]> {
 	const [animeItems, dramaItems] = await Promise.all([
 		fetchByType(uid, 1),
 		fetchByType(uid, 2),

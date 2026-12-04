@@ -9,7 +9,9 @@
 
 import type { CacheConfig, CacheEntry, CacheEvents } from "./types";
 
-type EventHandler<K extends keyof CacheEvents> = (payload: CacheEvents[K]) => void;
+type EventHandler<K extends keyof CacheEvents> = (
+	payload: CacheEvents[K],
+) => void;
 
 // ─── 默认配置 ─────────────────────────────────────────────────
 
@@ -24,7 +26,7 @@ export const DEFAULT_CONFIG: CacheConfig = {
 export class CacheManager {
 	private memory = new Map<string, unknown>();
 	private config: Required<CacheConfig>;
-	private listeners = new Map<string, Set<Function>>();
+	private listeners = new Map<string, Set<(payload: unknown) => void>>();
 
 	constructor(config?: Partial<CacheConfig>) {
 		this.config = { ...DEFAULT_CONFIG, ...config };
@@ -38,11 +40,16 @@ export class CacheManager {
 		if (!this.listeners.has(event)) {
 			this.listeners.set(event, new Set());
 		}
-		this.listeners.get(event)!.add(handler);
+		this.listeners.get(event)?.add(handler as (payload: unknown) => void);
 	}
 
-	private emit<K extends keyof CacheEvents>(event: K, payload: CacheEvents[K]): void {
-		this.listeners.get(event)?.forEach((fn) => fn(payload));
+	private emit<K extends keyof CacheEvents>(
+		event: K,
+		payload: CacheEvents[K],
+	): void {
+		this.listeners.get(event)?.forEach((fn) => {
+			fn(payload);
+		});
 	}
 
 	// ── 存储抽象 ──
@@ -99,8 +106,9 @@ export class CacheManager {
 		const entry = this.readStorage<T>(key);
 		if (!entry) return null;
 
-		// TTL 检查
-		if (ttl > 0 && Date.now() - entry.fetchedAt >= ttl) {
+		// TTL 检查：优先使用写入时记录的 ttl，否则回退到调用方传入值
+		const effectiveTTL = entry.ttl ?? ttl;
+		if (effectiveTTL > 0 && Date.now() - entry.fetchedAt >= effectiveTTL) {
 			this.remove(key);
 			this.emit("evict", { key, reason: "ttl" });
 			return null;
@@ -120,6 +128,7 @@ export class CacheManager {
 			data,
 			fetchedAt: Date.now(),
 			version: this.config.version,
+			ttl,
 		};
 
 		this.memory.set(key, data);
@@ -161,7 +170,9 @@ export class CacheManager {
 			const k = localStorage.key(i);
 			if (k?.startsWith(fullPrefix)) keysToRemove.push(k);
 		}
-		keysToRemove.forEach((k) => localStorage.removeItem(k));
+		keysToRemove.forEach((k) => {
+			localStorage.removeItem(k);
+		});
 	}
 
 	/**
@@ -181,7 +192,9 @@ export class CacheManager {
 					}
 				}
 			}
-			keysToRemove.forEach((k) => localStorage.removeItem(k));
+			keysToRemove.forEach((k) => {
+				localStorage.removeItem(k);
+			});
 		}
 		this.memory.clear();
 	}
@@ -237,7 +250,9 @@ export class CacheManager {
 		const count = Math.max(1, Math.ceil(entries.length * ratio));
 		for (let i = 0; i < count; i++) {
 			localStorage.removeItem(entries[i].key);
-			const dataKey = entries[i].key.slice(prefix.length).replace(/^[^:]+:/, "");
+			const dataKey = entries[i].key
+				.slice(prefix.length)
+				.replace(/^[^:]+:/, "");
 			this.memory.delete(dataKey);
 			this.emit("evict", { key: dataKey, reason: "quota" });
 		}
@@ -264,6 +279,8 @@ export class CacheManager {
 			}
 		}
 
-		keysToRemove.forEach((k) => localStorage.removeItem(k));
+		keysToRemove.forEach((k) => {
+			localStorage.removeItem(k);
+		});
 	}
 }

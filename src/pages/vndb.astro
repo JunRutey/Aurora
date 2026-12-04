@@ -7,14 +7,11 @@ import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { fetchVndbUlist } from "@/services";
 import type { VndbUlistEntry } from "@/types/vndb";
 import { formatDateI18nWithTime } from "@/utils/date-utils";
 import { isVndbNsfw } from "@/utils/nsfw-utils";
-import {
-	buildVndbTabs,
-	type VndbTab,
-} from "@/utils/vndb-utils";
-import { fetchVndbUlist } from "@/services";
+import { buildVndbTabs, type VndbTab } from "@/utils/vndb-utils";
 
 // 检查页面是否启用
 if (!siteConfig.pages.vndb) {

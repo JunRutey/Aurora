@@ -20,16 +20,20 @@
  * @author CuteLeaf <xiaye@msn.com>
  */
 
-export { CacheManager } from "./core";
-export { DEFAULT_CONFIG } from "./core";
-export { SettingsCache, getSettingsCache, getSetting, setSetting } from "./settings-cache";
+export { AssetsCache, cachedFetch, getAssetsCache } from "./assets-cache";
 export { ContentCache, getContentCache } from "./content-cache";
-export { AssetsCache, getAssetsCache, cachedFetch } from "./assets-cache";
+export { CacheManager, DEFAULT_CONFIG } from "./core";
+export {
+	getSetting,
+	getSettingsCache,
+	SettingsCache,
+	setSetting,
+} from "./settings-cache";
 
+import { getAssetsCache } from "./assets-cache";
+import { getContentCache } from "./content-cache";
 // 统一初始化函数，应用启动时调用一次
 import { getSettingsCache } from "./settings-cache";
-import { getContentCache } from "./content-cache";
-import { getAssetsCache } from "./assets-cache";
 
 /**
  * 初始化缓存系统

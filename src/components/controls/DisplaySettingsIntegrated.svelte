@@ -44,8 +44,8 @@ import {
 	setWallpaperMode,
 	setWavesEnabled,
 } from "@utils/setting-utils";
-import { setSetting, getSetting } from "@/cache/settings-cache";
 import { onMount } from "svelte";
+import { getSetting, setSetting } from "@/cache/settings-cache";
 import Icon from "@/components/common/Icon.svelte";
 import {
 	backgroundWallpaper,

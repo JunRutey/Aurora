@@ -79,7 +79,7 @@ if (isLocal) {
 			import: "default",
 		},
 	);
-	let normalizedPath;
+	let normalizedPath: string;
 	if (src.startsWith("src/")) {
 		normalizedPath = path
 			.normalize(path.join("../../", src.replace(/^src\//, "")))

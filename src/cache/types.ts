@@ -13,6 +13,8 @@ export interface CacheEntry<T> {
 	fetchedAt: number;
 	/** 缓存 schema 版本，升级时自动淘汰旧数据 */
 	version: number;
+	/** 写入时指定的存活时长 (ms)，0 表示永不过期；缺省时由读取方决定 */
+	ttl?: number;
 }
 
 /** 内容缓存的条件请求元数据 */

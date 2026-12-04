@@ -7,9 +7,10 @@
  * @author CuteLeaf <xiaye@msn.com>
  */
 
-import { getSettingsCache } from "./settings-cache";
+import { cachedFetch, getAssetsCache } from "./assets-cache";
 import { getContentCache } from "./content-cache";
-import { getAssetsCache, cachedFetch } from "./assets-cache";
+import { getSettingsCache } from "./settings-cache";
+import type { GithubCardCacheData } from "./types";
 
 // ─── 全局桥接对象 ─────────────────────────────────────────────
 
@@ -51,22 +52,26 @@ export function installBridge(): void {
 	const content = getContentCache();
 	const assets = getAssetsCache();
 
-	(window as any).__cache = {
+	window.__cache = {
 		settings: {
 			get: (key: string) => settings.get(key),
 			set: (key: string, value: unknown) => settings.set(key, value),
-			getTyped: <T>(key: string, fallback: T) => settings.getTyped(key, fallback),
+			getTyped: <T>(key: string, fallback: T) =>
+				settings.getTyped(key, fallback),
 		},
 		content: {
 			getGithubCard: (repo: string) => content.getGithubCard(repo),
-			setGithubCard: (repo: string, data: unknown) => content.setGithubCard(repo, data as any),
+			setGithubCard: (repo: string, data: GithubCardCacheData) =>
+				content.setGithubCard(repo, data),
 			getPassword: (slug: string) => content.getPassword(slug),
-			setPassword: (slug: string, password: string) => content.setPassword(slug, password),
+			setPassword: (slug: string, password: string) =>
+				content.setPassword(slug, password),
 			getFailedCovers: () => content.getFailedCovers(),
 			addFailedCover: (url: string) => content.addFailedCover(url),
 		},
 		assets: {
-			fetch: (url: string | Request, init?: RequestInit) => assets.fetch(url, init),
+			fetch: (url: string | Request, init?: RequestInit) =>
+				assets.fetch(url, init),
 			match: (url: string) => assets.match(url),
 		},
 		cachedFetch,
@@ -81,10 +86,12 @@ export function installBridge(): void {
  */
 
 // 重新导出，保持向后兼容
-export { getSetting as getStoredHue } from "./settings-cache";
-export { getSetting as getStoredTheme } from "./settings-cache";
-export { getSetting as getStoredWallpaperMode } from "./settings-cache";
-export { getSetting as getStoredOverlayOpacity } from "./settings-cache";
-export { getSetting as getStoredOverlayBlur } from "./settings-cache";
-export { setSetting as storeHue } from "./settings-cache";
-export { setSetting as storeTheme } from "./settings-cache";
+export {
+	getSetting as getStoredHue,
+	getSetting as getStoredTheme,
+	getSetting as getStoredWallpaperMode,
+	getSetting as getStoredOverlayOpacity,
+	getSetting as getStoredOverlayBlur,
+	setSetting as storeHue,
+	setSetting as storeTheme,
+} from "./settings-cache";

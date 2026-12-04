@@ -15,13 +15,14 @@
  * @author CuteLeaf <xiaye@msn.com>
  */
 
-export { fetchMemos } from "./memos-service";
-export type { DynamicEntry, DynamicImage } from "./memos-service";
-
 export { fetchBilibiliList } from "./bilibili-service";
-
-export { fetchMalList, MAL_ANIME_FIELDS, MAL_MANGA_FIELDS } from "./mal-service";
-export type { MalFetchOptions, MalListKind, MalCategory } from "./mal-service";
-
-export { fetchVndbUlist } from "./vndb-service";
+export type { MalCategory, MalFetchOptions, MalListKind } from "./mal-service";
+export {
+	fetchMalList,
+	MAL_ANIME_FIELDS,
+	MAL_MANGA_FIELDS,
+} from "./mal-service";
+export type { DynamicEntry, DynamicImage } from "./memos-service";
+export { fetchMemos } from "./memos-service";
 export type { VndbUlistFetchOptions } from "./vndb-service";
+export { fetchVndbUlist } from "./vndb-service";
