@@ -2,7 +2,8 @@ name: Check
 
 on:
   push:
-    branches: [main]
+    # 所有分支的 push 都做检查：长期特性/同步分支也需要验证后才合回 main
+    branches: ["**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
