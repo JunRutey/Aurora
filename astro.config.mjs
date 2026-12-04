@@ -69,11 +69,15 @@ const adapter = process.env.CF_WORKERS
 	: undefined;
 
 // 平台自适应 base 路径：
-//   - Vercel（process.env.VERCEL 存在）→ 根域名，base "/"
-//   - GitHub Pages → 子路径，base "/Aurora/"
-//   - 本地开发 → 无限制，base "/"
+//   - GitHub Pages（设置了 GITHUB_PAGES）→ 子路径，base "/Aurora/"
+//   - 其他所有平台（Vercel / Cloudflare / 腾讯 EdgeOne / 本地）→ 根域名，base "/"
+//
+// 注意：不要再以“非 Vercel 即 GitHub Pages”做判断，
+// EdgeOne 等根路径托管的平台会被误判成子路径，导致 /_astro/*.css|js 全部 404，
+// 页面只剩无样式的裸文本。
+const isGithubPages = !!process.env.GITHUB_PAGES;
 const isVercel = !!process.env.VERCEL;
-const basePath = isVercel ? "/" : "/Aurora/";
+const basePath = isGithubPages ? "/Aurora/" : "/";
 
 // https://astro.build/config
 export default defineConfig({
