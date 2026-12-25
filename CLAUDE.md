@@ -11,7 +11,7 @@ Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build (LQIPs → VNDB covers → Astro build → pio asset pruning → font subsetting → Pagefind indexing) |
+| `pnpm build` | Production build (LQIPs → VNDB covers (if configured) → Astro build → inline script minification → Pagefind indexing) |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
 | `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
@@ -21,7 +21,7 @@ Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5
 | `pnpm new-dynamic` (`new-d`) | Scaffold a new dynamic (microblog) entry |
 | `pnpm lqips` | Regenerate LQIP data into `src/constants/lqips.json` |
 
-Package manager is **pnpm** (enforced). Node.js >= 22 required.
+Package manager is **pnpm** (enforced). Node.js >= 24.20.0 required.
 
 ## Architecture
 
@@ -35,22 +35,22 @@ Package manager is **pnpm** (enforced). Node.js >= 22 required.
 
 All features are toggled/configured via TypeScript files in `src/config/`, exported through the barrel at `src/config/index.ts`. Key configs:
 
-- `siteConfig.ts` — core site settings, theme, pagination
+- `siteConfig.ts` — core site settings, Meteor `themeColor.palette` / `dynamicFlow`, pagination
 - `sidebarConfig.ts` — sidebar layout (left/right/both, widget ordering)
-- `commentConfig.ts`, `analyticsConfig.ts`, `fontConfig.ts`, etc.
+- `commentConfig.ts`, `analyticsConfig.ts`, `displaySettingsConfig.ts`, etc.
+- `themePaletteConfig.ts` — six Meteor color palettes (data only; CSS mapping in `src/styles/theme-palettes.css`)
 
 ### Layout System
 
 - `Layout.astro` — base HTML shell (head, body, theme init, analytics, Swup hooks)
-- `MainGridLayout.astro` — full page grid with sidebar(s), navbar, wallpaper, footer
+- `MainGridLayout.astro` — full page grid with sidebar(s), navbar, pure theme-color background, footer
 
 ### Scroll Performance Constraints
 
-Scroll-linked work in `src/utils/` is rAF-throttled and must stay cheap on mobile — do not regress these:
+Background wallpapers, background videos, waves, custom fonts, and the music/audio module have been removed. Full-site fonts use system font stacks only.
 
-- `fullscreen-wallpaper-utils.ts` — fullscreen-mode title fade + blur ramp. The blur value `--fullscreen-blur` is **quantized to 2px steps** (skips writes when unchanged) and the max blur (`--overlay-blur`) is **cached** (read once; refreshed by a MutationObserver on `#wallpaper-wrapper` style). Avoid per-frame `getComputedStyle` or continuous full-screen `filter: blur()` writes — each change re-rasterizes the whole viewport on mobile.
+- `theme-flow.ts` — Meteor-style dynamic flow: rotates only accent tokens (HSL hue shift + 12-step lightness bisection to preserve relative luminance), quantized to 2.25° every 250 ms (4 Hz). Never rotate `--page-bg`/`--card-bg`/ink tokens or switch to per-frame rAF updates. Stops when hidden or `prefers-reduced-motion: reduce`.
 - `grid-layout-utils.ts` — `updateSidebarStickySpacing()` is the per-scroll path and **must not read layout** (`offsetHeight` etc.). The sidebar top-container visibility (`hasVisibleTop`) is cached by `refreshSidebarStickyState()`, which runs on init/navigation only.
-- Fullscreen blur ramp can be disabled per device via `backgroundWallpaper.fullscreen.blurRamp.enable.{desktop,mobile}` — when off, fullscreen mode has no blur on that device (home + other pages) and the settings-panel blur slider is hidden. Documented in `Firefly-Docs/` (zh/en).
 
 ### Content Collections
 
@@ -62,11 +62,11 @@ Defined in `src/content.config.ts`:
 ### Key Directories
 
 - `src/components/` — organized by domain: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`
-- `src/plugins/` — 15 custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, GitHub cards, reading time, wiki links, etc.)
+- `src/plugins/` — custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, reading time, wiki links, etc.; GitHub card component removed)
 - `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`
 - `src/utils/` — content sorting, crypto (encrypted posts), date formatting, image processing/LQIP, TOC generation
 - `src/pages/` — Astro file-based routing
-- `scripts/` — build-time utilities (`generate-lqips.ts`, `generate-vndb-covers.ts`, `subset-fonts.ts`, `new-post.js`, `new-dynamic.js`)
+- `scripts/` — build-time utilities (`generate-lqips.ts`, `generate-vndb-covers.ts`, `minify-inline-scripts.ts`, `new-post.js`, `new-dynamic.js`)
 
 ### Path Aliases (tsconfig.json)
 
@@ -77,22 +77,20 @@ Defined in `src/content.config.ts`:
 - **Biome** enforces: tab indentation, double quotes, recommended lint rules
 - Relaxed rules for `.svelte`/`.astro`/`.vue` files (`useConst`, `useImportType`, `noUnusedVariables`, `noUnusedImports` off)
 - `pnpm lint`/`pnpm format` only target `./src` — `scripts/` is type-checked (tsconfig `include`) but not linted, and currently has pre-existing Biome findings
-- `scripts/subset-font.d.ts` is a hand-written ambient declaration for the untyped `subset-font` package
 - Commit convention: **Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.)
 
 ## Build Pipeline
 
-Multi-step: `scripts/generate-lqips.ts` → `scripts/generate-vndb-covers.ts` → `astro build` → `scripts/prune-pio-assets.ts` → `scripts/subset-fonts.ts` → `scripts/minify-inline-scripts.ts` → `pagefind --site dist`
+Multi-step: `scripts/generate-lqips.ts` → `scripts/generate-vndb-covers.ts` → `astro build` → `scripts/minify-inline-scripts.ts` → `scripts/run-pagefind.ts`
 
 LQIP data is generated into `src/constants/lqips.json` and committed — regenerate with `pnpm lqips`. Icon data lives in `src/constants/icons-data.json` (committed, Biome-ignored, consumed by `src/components/common/Icon.svelte`) but has no generator script in the current build.
 
 `generate-vndb-covers.ts` downloads VNDB cover art into `public/vndb-covers/` (gitignored, skips files that already exist). It no-ops unless `siteConfig.vndb` has a `userId`, `downloadCovers: true`, and `mode: "static"`.
 
-`prune-pio-assets.ts` deletes unused 看板娘 assets from `dist/` after the Astro build (Astro copies all of `public/` regardless of config). It drops `dist/pio/models/live2d` plus the orphaned `Live2DWidget` client chunk when `live2dWidgetConfig.enable` is false, `dist/pio/models/spine` and `dist/pio/static` when `spineModelConfig.enable` is false, and all of `dist/pio` when both are off (~15 MiB). It no-ops when both are enabled.
+Custom font subsetting, pio asset pruning, GitHub-card build fetching, and OG image generation routes have been removed along with their modules. `scripts/run-pagefind.ts` runs Pagefind after the Astro build.
 
 ## Deployment
 
 - **Vercel** (default, `vercel.json`)
 - **Cloudflare Workers** (`wrangler.jsonc`, set `CF_WORKERS` env var)
 - Static output to `dist/`
-

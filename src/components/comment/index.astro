@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import { commentConfig } from "@/config/commentConfig";
 import Key from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
-import { removeFileExtension } from "@/utils/url-utils";
 import Giscus from "./Giscus.astro";
 import Waline from "./Waline.astro";
 
@@ -12,20 +11,6 @@ interface Props {
 	customPath?: string;
 	title?: string;
 }
-
-const { post, customPath, title: customTitle } = Astro.props as Props;
-
-const slugFromPath = (customPath || "/").replace(/^\/+|\/+$/g, "") || "index";
-const slug = post ? removeFileExtension(post.id) : slugFromPath;
-const path = customPath
-	? customPath
-	: post
-		? post.collection === "posts"
-			? `/posts/${slug}`
-			: `/${slug}`
-		: `/${slug}`;
-const url = `${Astro.site?.href}${path}`;
-const postTitle = post && "title" in post.data ? post.data.title : undefined;
 
 const commentService: string = commentConfig?.type || "none";
 ---

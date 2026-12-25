@@ -78,20 +78,5 @@ export function installBridge(): void {
 	} satisfies CacheBridge;
 }
 
-// ─── Setting-Utils 迁移适配 ───────────────────────────────────
-
-/**
- * 替代 setting-utils.ts 中的 getStoredHue() 等函数
- * 新代码直接使用 getSetting() 即可
- */
-
-// 重新导出，保持向后兼容
-export {
-	getSetting as getStoredHue,
-	getSetting as getStoredTheme,
-	getSetting as getStoredWallpaperMode,
-	getSetting as getStoredOverlayOpacity,
-	getSetting as getStoredOverlayBlur,
-	setSetting as storeHue,
-	setSetting as storeTheme,
-} from "./settings-cache";
+// ─── 通用偏好读写 ─────────────────────────────────────────────
+export { getSetting, setSetting } from "./settings-cache";

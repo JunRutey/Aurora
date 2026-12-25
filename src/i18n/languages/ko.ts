@@ -31,7 +31,6 @@ export const ko: Translation = {
 	[Key.postList]: "게시글 목록",
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
-	[Key.music]: "음악",
 	[Key.dynamic]: "일상",
 	[Key.latestDynamics]: "최신 일상",
 	[Key.moreDynamics]: "더 많은 일상",
@@ -51,26 +50,6 @@ export const ko: Translation = {
 	[Key.dynamicNextImage]: "다음 이미지",
 	[Key.dynamicViewImage]: "이미지 {index} 보기",
 	[Key.dynamicSelectImage]: "이미지 {index} 선택",
-	[Key.musicNoPlaying]: "재생 중인 곡 없음",
-	[Key.musicLyrics]: "가사",
-	[Key.musicVolume]: "볼륨",
-	[Key.musicPlayMode]: "재생 모드 전환",
-	[Key.musicPrev]: "이전 곡",
-	[Key.musicNext]: "다음 곡",
-	[Key.musicPlaylist]: "재생목록",
-	[Key.musicNoLyrics]: "가사 없음",
-	[Key.musicLoadingLyrics]: "가사 불러오는 중...",
-	[Key.musicFailedLyrics]: "가사를 불러오지 못했습니다",
-	[Key.musicNoSongs]: "곡 없음",
-	[Key.musicError]: "플레이어 오류",
-	[Key.musicPlay]: "재생",
-	[Key.musicPause]: "일시정지",
-	[Key.musicProgress]: "재생 진행률",
-	[Key.musicCover]: "커버",
-	[Key.musicNoCover]: "커버 이미지 없음",
-	[Key.musicAudioPlayer]: "오디오 플레이어",
-	[Key.musicFloatingLyrics]: "플로팅 가사",
-	[Key.musicCloseFloatingLyrics]: "플로팅 가사 닫기",
 
 	// Announcement
 	[Key.announcement]: "공지사항",
@@ -120,6 +99,8 @@ export const ko: Translation = {
 	[Key.noData]: "데이터 없음",
 
 	[Key.themeColor]: "테마 색상",
+	[Key.dynamicFlow]: "다이낵믹 플로우",
+	[Key.dynamicFlowDesc]: "명암 대비를 유지하며 테마 강조색이 천천히 순환",
 
 	[Key.lightMode]: "라이트",
 	[Key.darkMode]: "다크",
@@ -383,32 +364,10 @@ export const ko: Translation = {
 	[Key.postEncrypted]: "이 게시글은 암호화되어 있습니다",
 
 	// Wallpaper Mode
-	[Key.wallpaperMode]: "배경화면 모드",
-	[Key.wallpaperBannerMode]: "배너 배경화면",
-	[Key.wallpaperFullscreenMode]: "전체화면 배경화면",
-	[Key.fullscreenLayout]: "전체화면 레이아웃",
-	[Key.fullscreenClassicLayout]: "클래식",
-	[Key.fullscreenHeroLayout]: "히어로",
-	[Key.wallpaperOverlayMode]: "오버레이 배경화면",
-	[Key.wallpaperNoneMode]: "배경화면 없음",
 
 	// Wallpaper Settings
-	[Key.wallpaperSettings]: "배경화면 설정",
-	[Key.wallpaperTitle]: "홈 배경화면 제목",
-	[Key.wallpaperCarousel]: "배경화면 캐러셀",
-	[Key.wavesAnimation]: "파도 애니메이션",
-	[Key.gradientTransition]: "그라디언트 전환",
-	[Key.sakuraEffect]: "벚꽃 효과",
-	[Key.effectsSettings]: "효과 설정",
-	[Key.overlaySettings]: "투명도 설정",
-	[Key.overlayOpacity]: "배경화면 불투명도",
-	[Key.overlayBlur]: "배경 흐림",
-	[Key.overlayCardOpacity]: "카드 불투명도",
 
 	// Settings Panel Tabs
-	[Key.settingsTabAppearance]: "외형",
-	[Key.settingsTabWallpaper]: "배경화면",
-	[Key.settingsTabEffects]: "효과",
 
 	// 카드 스타일
 	[Key.cardSettings]: "카드 스타일",
@@ -527,11 +486,6 @@ export const ko: Translation = {
 		"이 글은 암호화되어 있습니다. 웹사이트에서 확인해 주세요.",
 
 	// Background video player
-	[Key.videoPlay]: "배경 영상 재생",
-	[Key.videoPause]: "배경 영상 일시정지",
-	[Key.videoPrev]: "이전 영상",
-	[Key.videoNext]: "다음 영상",
-	[Key.videoLoadError]: "영상을 불러오지 못했습니다",
 
 	// 몰입형 읽기
 	[Key.immersiveReading]: "몰입형 읽기",

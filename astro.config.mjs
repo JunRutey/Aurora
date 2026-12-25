@@ -8,7 +8,7 @@ import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-s
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import swup from "@swup/astro";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
@@ -21,7 +21,6 @@ import rehypeCodeGroup from "rehype-code-group"; /* Tab 代码块 */
 import { fullEmojiResolver } from "rehype-code-group/emoji";
 import remarkPackageManagers from "rehype-code-group/package-managers";
 import remarkCodeGroup from "rehype-code-group/remark";
-import rehypeComponents from "rehype-components"; /* Render the custom directive content */
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkAdmonitionToBlockquoteCallout from "remark-admonition-to-blockquote-callout";
@@ -33,15 +32,12 @@ import {
 	commentConfig,
 	dynamicConfig,
 	expressiveCodeConfig,
-	fontConfig,
-	fontsList,
 	mermaidConfig,
 	plantumlConfig,
 	siteConfig,
 } from "./src/config";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
-import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { rehypeDiagramPanZoom } from "./src/plugins/rehype-diagram-panzoom.mjs";
 import rehypeEmailProtection from "./src/plugins/rehype-email-protection.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
@@ -56,7 +52,6 @@ import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
-import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
@@ -76,51 +71,14 @@ const adapter = process.env.CF_WORKERS
 // EdgeOne 等根路径托管的平台会被误判成子路径，导致 /_astro/*.css|js 全部 404，
 // 页面只剩无样式的裸文本。
 const isGithubPages = !!process.env.GITHUB_PAGES;
-const isVercel = !!process.env.VERCEL;
 const basePath = isGithubPages ? "/Aurora/" : "/";
 
 // https://astro.build/config
 export default defineConfig({
-	site: isVercel ? "https://aurora-eight-beryl.vercel.app" : siteConfig.site_url,
+	site: siteConfig.site_url,
 
 	base: basePath,
 	trailingSlash: "always",
-
-	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
-	fonts: (() => {
-		// 禁用字体功能时直接返回空数组，跳过 Astro Font API 集成
-		if (!fontConfig.enable) return [];
-
-		const used = collectUsedFontCssVars(fontConfig);
-		return fontsList
-			.filter((f) => used.has(f.cssVariable))
-			.map((f) => {
-				let provider;
-				switch (f.provider) {
-					case "google":
-						provider = fontProviders.google();
-						break;
-					case "fontsource":
-						provider = fontProviders.fontsource();
-						break;
-					case "local":
-						provider = fontProviders.local();
-						break;
-					case "bunny":
-						provider = fontProviders.bunny();
-						break;
-					case "fontshare":
-						provider = fontProviders.fontshare();
-						break;
-					case "npm":
-						provider = fontProviders.npm();
-						break;
-					default:
-						provider = f.provider;
-				}
-				return { ...f, provider };
-			});
-	})(),
 
 	adapter,
 
@@ -137,8 +95,6 @@ export default defineConfig({
 			// the default value `transition-` cause transition delay
 			// when the Tailwind class `transition-all` is used
 			containers: [
-				"#banner-overlay-container",
-				"#banner-dim-container",
 				"#swup-container",
 				"#left-sidebar-dynamic",
 				"#right-sidebar-dynamic",
@@ -146,10 +102,8 @@ export default defineConfig({
 			],
 			smoothScrolling: false,
 			cache: true,
-			preload: {
-				hover: true,
-				visible: true,
-			},
+			// 关闭悬停/进入视口预取整页 HTML，避免用户没点击就消耗页面带宽
+			preload: false,
 			accessibility: true,
 			updateHead: true,
 			updateBodyClass: false,
@@ -225,7 +179,7 @@ export default defineConfig({
 				borderRadius: "0.75rem",
 				codeFontSize: "0.875rem",
 				codeFontFamily:
-					"var(--font-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace)",
+					"ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
 				codeLineHeight: "1.5rem",
 				frames: {},
 				textMarkers: {
@@ -251,8 +205,13 @@ export default defineConfig({
 		sitemap({
 			filter: (page) => {
 				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname;
+				const pageUrl = new URL(page);
+				const rawPathname = pageUrl.pathname;
+				// 子路径部署（如 /Aurora/）先剥离 base 再匹配页面开关
+				const pathname =
+					basePath !== "/" && rawPathname.startsWith(basePath)
+						? `/${rawPathname.slice(basePath.length)}`
+						: rawPathname;
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}
@@ -333,14 +292,6 @@ export default defineConfig({
 				],
 				[rehypeExternalLinks, { siteUrl: siteConfig.site_url }],
 				[rehypeEmailProtection, { method: "base64" }], // 邮箱保护插件，支持 'base64' 或 'rot13'
-				[
-					rehypeComponents,
-					{
-						components: {
-							github: GithubCardComponent,
-						},
-					},
-				],
 				[
 					rehypeAutolinkHeadings,
 					{

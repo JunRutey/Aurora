@@ -5,7 +5,7 @@
 	--immersive-reading-width: 46rem;
 }
 
-/* 沉浸态：阅读面强制为页面底色，遮盖任何壁纸/背景残留；顶部间距归一 1rem */
+/* 沉浸态：阅读面使用纯主题底色，顶部间距归一 1rem */
 body.immersive-reading {
 	background-color: var(--page-bg) !important;
 	--content-top: 1rem !important;
@@ -14,7 +14,6 @@ body.immersive-reading {
 /* 隐藏页面 chrome，只留文章卡片 */
 body.immersive-reading #top-row,
 body.immersive-reading #navbar-wrapper,
-body.immersive-reading #wallpaper-wrapper,
 body.immersive-reading #left-sidebar,
 body.immersive-reading #right-sidebar,
 body.immersive-reading #mobile-bottom-sidebar,
@@ -25,29 +24,13 @@ body.immersive-reading #content-wrapper > *:not(:first-child),
 body.immersive-reading #post-container > .mb-6.rounded-xl,
 body.immersive-reading #post-container .license-container,
 body.immersive-reading .floating-controls-container #back-to-comment-btn,
-body.immersive-reading #floating-toc-wrapper,
-body.immersive-reading #l2d-widget-container,
-body.immersive-reading #spine-model-container,
-body.immersive-reading #bg-player,
-/* 背景装饰：壁纸、水波纹、渐变、横幅叠加、樱花 canvas */
-body.immersive-reading #header-waves,
-body.immersive-reading #wallpaper-gradient,
-body.immersive-reading #banner-images-container,
-body.immersive-reading #banner-overlay-container,
-body.immersive-reading #banner-dim-container,
-body.immersive-reading #canvas_sakura {
+body.immersive-reading #floating-toc-wrapper {
 	display: none !important;
 	visibility: hidden !important;
 }
 
-/* 内容贴顶：与目录栏保持一致的 1rem 顶部间距。
-   用高特异性覆盖全屏/经典、透明覆盖、纯色等壁纸布局的 `top/--content-top: ... !important`。 */
-body.immersive-reading .content-panel,
-html[data-wallpaper-mode] body.immersive-reading .content-panel,
-html[data-wallpaper-mode="overlay"] body.immersive-reading .content-panel,
-html[data-wallpaper-mode="none"] body.immersive-reading .content-panel,
-html[data-wallpaper-mode="fullscreen"] body.immersive-reading .content-panel,
-html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body.immersive-reading .content-panel {
+/* 内容贴顶：与目录栏保持一致的 1rem 顶部间距 */
+body.immersive-reading .content-panel {
 	top: 1rem !important;
 	min-height: calc(100vh - 1rem) !important;
 	margin-top: 0 !important;
@@ -55,7 +38,7 @@ html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body.im
 	--content-top: 1rem !important;
 }
 
-/* 内容容器也统一为 0 顶部内边距/外边距，避免壁纸模式残留的偏移 */
+/* 内容容器统一为 0 顶部内边距/外边距 */
 body.immersive-reading #main-grid,
 body.immersive-reading #content-wrapper,
 body.immersive-reading #swup-container {
@@ -81,7 +64,6 @@ body.immersive-reading #post-container {
 	margin: 0 auto !important;
 }
 
-/* 沉浸态一律不透明：无论壁纸模式的 wallpaper-transparent 如何，阅读面都不透出壁纸 */
 body.immersive-reading #post-container {
 	background-color: var(--card-bg) !important;
 	--card-bg-transparent: var(--card-bg); /* 让 .custom-md / 表格等子层也回到不透明 */

@@ -61,19 +61,11 @@ export interface SettingsCacheConfig extends CacheConfig {
 /** 已知的用户偏好 key 集合 */
 export type SettingsKey =
 	| "theme"
-	| "hue"
-	| "wallpaperMode"
-	| "overlayOpacity"
-	| "overlayBlur"
-	| "overlayCardOpacity"
-	| "wavesEnabled"
-	| "gradientEnabled"
-	| "bannerTitleEnabled"
-	| "bannerCarouselEnabled"
+	| "palette"
+	| "flowEnabled"
 	| "cardBorderEnabled"
 	| "cardFollowThemeEnabled"
 	| "postListLayout"
-	| "music-player-volume"
 	| (string & {}); // 允许扩展
 
 // ─── 内容缓存 ─────────────────────────────────────────────────

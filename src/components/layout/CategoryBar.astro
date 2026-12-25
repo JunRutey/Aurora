@@ -155,9 +155,6 @@ function initialActive(categoryName: string): {
     right: 0;
     background: linear-gradient(to right, transparent, var(--card-bg));
   }
-  :global(body.wallpaper-transparent) .scroll-fade {
-    display: none;
-  }
   .category-scroll {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -246,14 +243,6 @@ function initialActive(categoryName: string): {
     scroll.scrollTo({ left: Math.max(0, scrollLeft), behavior });
   }
 
-  function shouldDeferCategoryScroll(bar: HTMLElement, currentUrl: URL) {
-    const { isHome } = getCategoryBarState(bar, currentUrl);
-    const isMobile = window.innerWidth < 1024;
-    const isBannerMode =
-      document.documentElement.getAttribute("data-wallpaper-mode") === "banner";
-    return isMobile && isBannerMode && !isHome;
-  }
-
   function updateCategoryBar(
     currentUrl = new URL(window.location.href),
     options: { scrollBehavior?: ScrollBehavior; deferScroll?: boolean } = {},
@@ -269,7 +258,7 @@ function initialActive(categoryName: string): {
 
     setActiveCategory(bar, currentUrl);
 
-    const deferScroll = options.deferScroll ?? shouldDeferCategoryScroll(bar, currentUrl);
+    const deferScroll = options.deferScroll ?? false;
     const scrollBehavior = options.scrollBehavior ?? (deferScroll ? "auto" : "smooth");
 
     if (delayedCategoryBarScrollTimer) {

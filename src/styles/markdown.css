@@ -58,9 +58,7 @@
   code {
     @apply bg-(--inline-code-bg) text-(--inline-code-color) px-1 py-0.5 rounded-md overflow-hidden;
 
-    /* 行内代码走 fontConfig.codeFont（--font-code 由 FontSetup.astro 输出），带等宽保底 */
-    font-family: var(
-      --font-code,
+    font-family:
       ui-monospace,
       SFMono-Regular,
       Menlo,
@@ -68,8 +66,7 @@
       Consolas,
       "Liberation Mono",
       "Courier New",
-      monospace
-    );
+      monospace;
 
     &:before {
       content: none;
@@ -208,22 +205,3 @@
     @apply bg-(--btn-plain-bg-active);
   }
 }
-
-body.wallpaper-transparent .custom-md {
-  .horizontal-scroll-container {
-    background-color: var(--card-bg-transparent);
-  }
-
-  th {
-    background-color: color-mix(in oklch, var(--btn-regular-bg) 72%, transparent);
-  }
-
-  td {
-    background-color: color-mix(in oklch, var(--card-bg-transparent) 92%, transparent);
-  }
-
-  tr:nth-child(even) td {
-    background-color: color-mix(in oklch, var(--btn-plain-bg-active) 68%, transparent);
-  }
-}
-

@@ -285,53 +285,12 @@ function saveSiteConfig(cfg) {
 }
 
 // ── TypeScript 配置文件同步 ──
-function syncWallpaperToTS(cfg) {
-  var file = path.join(CONFIG_DIR, "backgroundWallpaper.ts");
-  try {
-    var content = fs.readFileSync(file, "utf-8");
-    var desktopPaths = cfg.wallpapers.desktop.map(function(p) { return '\t\t\t"' + p + '"'; });
-    content = content.replace(
-      /desktop:\s*\[[\s\S]*?\]/,
-      "desktop: [\n" + desktopPaths.join(",\n") + ",\n\t\t]"
-    );
-    var mobilePaths = cfg.wallpapers.mobile.map(function(p) { return '\t\t\t"' + p + '"'; });
-    content = content.replace(
-      /mobile:\s*\[[\s\S]*?\]/,
-      "mobile: [\n" + mobilePaths.join(",\n") + ",\n\t\t]"
-    );
-    if (cfg.video) {
-      var videoPath = cfg.video;
-      content = content.replace(
-        /playerUrl:\s*`[^`]*`/,
-        'playerUrl: `${process.env.VERCEL ? "/" : "/Aurora/"}' + videoPath.replace(/^\//, '') + '`'
-      );
-    }
-    fs.writeFileSync(file, content, "utf-8");
-  } catch (e) {
-    console.error("Sync wallpaper TS error:", e.message);
-  }
+function syncWallpaperToTS() {
+  // 模块已移除，不再改写已删除的配置文件
 }
 
-function syncMusicToTS(cfg) {
-  var file = path.join(CONFIG_DIR, "musicConfig.ts");
-  try {
-    var content = fs.readFileSync(file, "utf-8");
-    var playlist = cfg.music.map(function(m) {
-      return '\t\t{\n\t\t\tname: "' + (m.name || "").replace(/"/g, '\\"') + '",\n' +
-        '\t\t\tartist: "' + (m.artist || "").replace(/"/g, '\\"') + '",\n' +
-        '\t\t\turl: "' + (m.url || "") + '",\n' +
-        '\t\t\tcover: "' + (m.cover || "") + '",\n' +
-        '\t\t\tlrc: "' + (m.lrc || "") + '",\n' +
-        '\t\t}';
-    });
-    content = content.replace(
-      /playlist:\s*\[[\s\S]*?\]\s*,?\s*(?=\})/,
-      "playlist: [\n" + playlist.join(",\n") + ",\n\t\t]"
-    );
-    fs.writeFileSync(file, content, "utf-8");
-  } catch (e) {
-    console.error("Sync music TS error:", e.message);
-  }
+function syncMusicToTS() {
+  // 模块已移除，不再改写已删除的配置文件
 }
 
 function normalizeFriendItem(f) {
@@ -637,9 +596,6 @@ function sidebar(activePath) {
   var items = [
     { href: "/", label: "后台主页", icon: icDash },
     { href: "/config/friends", label: "友链", icon: icUser },
-    { href: "/config/wallpaper", label: "封面壁纸", icon: icImage },
-    { href: "/config/video", label: "背景视频", icon: icVideo },
-    { href: "/config/music", label: "背景音乐", icon: icMusic }
   ];
 
   var nav = items.map(function(item) {
@@ -2817,7 +2773,6 @@ app.get("/config/friends", rateLimit(30, 60000), function(req, res) {
     body += '<div style="display:flex;flex-wrap:wrap;gap:10px">';
     body += '<a href="/config/wallpaper" class="btn btn-ghost">博客壁纸</a>';
     body += '<a href="/config/video" class="btn btn-ghost">背景视频</a>';
-    body += '<a href="/config/music" class="btn btn-ghost">背景音乐</a>';
     body += '<a href="/config/friends" class="btn btn-primary">友链</a>';
     body += '</div>';
     body += '</div>';

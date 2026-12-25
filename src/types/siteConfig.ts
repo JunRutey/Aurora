@@ -1,25 +1,14 @@
+import type { MeteorPaletteId } from "../config/themePaletteConfig";
 import type {
 	DARK_MODE,
 	LIGHT_MODE,
 	SYSTEM_MODE,
-	WALLPAPER_BANNER,
-	WALLPAPER_FULLSCREEN,
-	WALLPAPER_NONE,
-	WALLPAPER_OVERLAY,
 } from "../constants/constants";
 import type { ImmersiveReadingConfig } from "./immersiveReadingConfig";
 import type { NsfwMode } from "./nsfw";
 
 export type LIGHT_DARK_MODE =
-	| typeof LIGHT_MODE
-	| typeof DARK_MODE
-	| typeof SYSTEM_MODE;
-
-export type WALLPAPER_MODE =
-	| typeof WALLPAPER_BANNER
-	| typeof WALLPAPER_FULLSCREEN
-	| typeof WALLPAPER_OVERLAY
-	| typeof WALLPAPER_NONE;
+	typeof LIGHT_MODE | typeof DARK_MODE | typeof SYSTEM_MODE;
 
 export type Favicon = {
 	src: string;
@@ -39,7 +28,10 @@ export type SiteConfig = {
 	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko" | "es";
 
 	themeColor: {
-		hue: number;
+		/** Meteor 六套配色 id（mist-blue / coral-dawn / forest / dusk-violet / ocean / ink-gold） */
+		palette?: MeteorPaletteId;
+		/** 动态流光默认开关（强调色保亮度缓慢流转，可在显示设置中切换） */
+		dynamicFlow?: boolean;
 		defaultMode?: LIGHT_DARK_MODE; // 默认模式：浅色、深色或跟随系统
 	};
 
@@ -168,8 +160,6 @@ export type SiteConfig = {
 		relatedPosts: boolean;
 		// 是否显示随机文章推荐
 		randomPosts: boolean;
-		// OpenGraph图片功能
-		generateOgImages: boolean;
 		// 沉浸阅读配置
 		immersiveReading?: ImmersiveReadingConfig;
 	};

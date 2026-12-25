@@ -83,8 +83,18 @@ async function getLocalImageInfo(
 ): Promise<{ url: string; width: number; height: number } | null> {
 	const img = await loadLocalImage(src, basePath);
 	if (!img) return null;
+	// Astro 构建后的 img.src 通常已带 BASE_URL（如 /Aurora/_astro/...），
+	// 再调一次 url() 会拼出 /Aurora/Aurora/_astro/...；只有裸根路径才补 base。
+	const basePathPrefix = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+	const alreadyBased =
+		basePathPrefix !== "" &&
+		(img.src === basePathPrefix || img.src.startsWith(`${basePathPrefix}/`));
+	const resolvedPath = alreadyBased ? img.src : url(img.src);
 	return {
-		url: new URL(url(img.src), base).toString(),
+		url: new URL(
+			resolvedPath,
+			`${String(base).replace(/\/+$/, "")}/`,
+		).toString(),
 		width: img.width,
 		height: img.height,
 	};

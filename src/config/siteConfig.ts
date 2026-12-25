@@ -47,10 +47,15 @@ export const siteConfig: SiteConfig = {
 	// 站点副标题
 	subtitle: "",
 
-	// 站点 URL（Vercel 和 GitHub Pages 自动切换）
-	site_url: process.env.VERCEL
-		? "https://aurora-eight-beryl.vercel.app"
-		: "https://junrutey.github.io/Aurora",
+	// 站点 URL：优先 PUBLIC_SITE_URL 环境变量；Vercel 用预览域名、GitHub Pages 用子路径域名，
+	// 其余根路径部署（Cloudflare / EdgeOne 等）默认使用正式在线域名 https://lolicute.ccwu.cc
+	site_url:
+		process.env.PUBLIC_SITE_URL ||
+		(process.env.VERCEL
+			? "https://aurora-eight-beryl.vercel.app"
+			: process.env.GITHUB_PAGES
+				? "https://junrutey.github.io/Aurora"
+				: "https://lolicute.ccwu.cc"),
 
 	// 站点描述
 	description:
@@ -69,8 +74,11 @@ export const siteConfig: SiteConfig = {
 
 	// 主题色
 	themeColor: {
-		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 360,
+		// 默认 Meteor 配色方案：晨雾蓝(mist-blue)、珊瑚晨(coral-dawn)、森屿(forest)、
+		// 暮紫(dusk-violet)、海岸(ocean)、墨金(ink-gold)
+		palette: "mist-blue",
+		// 动态流光：强调色缓慢流转并保持明暗对比度不变（页面/卡片/正文不动），设置面板可切换
+		dynamicFlow: true,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
 		defaultMode: "system",
 	},
@@ -246,8 +254,6 @@ export const siteConfig: SiteConfig = {
 		relatedPosts: true,
 		// 是否显示随机文章推荐
 		randomPosts: true,
-		// OpenGraph图片功能，注意开启后要渲染很长时间，不建议本地调试的时候开启
-		generateOgImages: true,
 		// 沉浸阅读配置：电脑端文章详情页右下角按钮，进入后只留文章卡片+左侧目录
 		immersiveReading: {
 			// 总开关：false 则不显示按钮
@@ -316,7 +322,7 @@ export const siteConfig: SiteConfig = {
 		// MyAnimeList 用户名（列表需为公开状态，私密列表无法读取）
 		username: "cuteleaf",
 		// MyAnimeList Client ID，在 https://myanimelist.net/apiconfig 注册免费应用后获取
-		clientId: "	0ef34371450f9c6c809deaadec6aa8f3",
+		clientId: "0ef34371450f9c6c809deaadec6aa8f3",
 		// MAL API 地址
 		apiUrl: "https://api.myanimelist.net/v2",
 		// 动画条目详情页地址，末尾需要带 /

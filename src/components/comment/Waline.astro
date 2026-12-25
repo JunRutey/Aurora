@@ -7,74 +7,76 @@ if (!commentConfig?.waline) {
 
 const waline = commentConfig.waline;
 
-// Waline 需要动态加载，这里使用 ESM 版本
+// Waline 按需加载：CSS 与 ESM 版 JS 的地址通过 define:vars 传给内联脚本
 const walineCSSUrl = "https://unpkg.com/@waline/client@v3/dist/waline.css";
 const walineJSUrl = "https://unpkg.com/@waline/client@v3/dist/waline.js";
 ---
 
-<!-- Waline 样式 -->
-<link rel="stylesheet" href={walineCSSUrl} />
-
-<!-- Waline 评论容器 -->
+<!-- Waline 评论容器：样式与脚本在评论区接近视口时才加载 -->
 <div id="waline"></div>
 
-<script is:inline define:vars={{ waline }}>
-  async function initWaline() {
-    try {
-      const { init } = await import('https://unpkg.com/@waline/client@v3/dist/waline.js');
-      
-      init({
-        el: '#waline',
-        serverURL: waline.serverURL,
-        locale: waline.locale || {},
-        meta: waline.meta || ['nick', 'mail', 'link'],
-        requiredMeta: waline.requiredMeta || ['nick', 'mail'],
-        deep: waline.deep || 3,
-        avatar: waline.avatar || 'mp',
-        highlight: waline.highlight !== false,
-        copyright: waline.copyright !== false,
-        recaptchaV3Key: waline.recaptchaV3Key || '',
-        mathTag: waline.mathTag || false,
-        floating: waline.floating !== false,
-        avatarDefault: waline.avatarDefault || 'mp',
-        turnout: waline.turnout || false,
-        emoji: waline.emoji || ['//unpkg.com/@waline/emojis@1.2.0/qq'],
-        imageUploader: waline.imageUploader !== false,
-      });
-      
-      console.log('Waline initialized successfully');
-    } catch (error) {
-      console.error('Failed to initialize Waline:', error);
-    }
-  }
+<script is:inline define:vars={{ waline, walineCSSUrl, walineJSUrl }}>
+  (() => {
+    const container = document.getElementById('waline');
+    if (!container || container.dataset.walineLoaded) return;
 
-  // 初始化 Waline
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initWaline);
-  } else {
-    initWaline();
-  }
+    let loading = false;
 
-  // 主题切换时重新初始化 Waline
-  function updateWalineTheme() {
-    const isDark = document.documentElement.classList.contains('dark');
-    const walineElement = document.getElementById('waline');
-    if (walineElement) {
-      // Waline 会自动处理主题切换
-      // 这里可以根据需要手动触发重新渲染
-    }
-  }
+    function loadWaline() {
+      if (loading || container.dataset.walineLoaded) return;
+      loading = true;
+      // 标记当前容器已开始加载：Swup 切页后脚本重新执行时不会对同一实例重复 init
+      container.dataset.walineLoaded = 'true';
+      observer.disconnect();
 
-  // 监听主题变化
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        updateWalineTheme();
+      // 接近视口后才注入样式，避免评论区在首屏阻塞渲染
+      if (!document.querySelector('link[data-waline-css]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = walineCSSUrl;
+        link.dataset.walineCss = 'true';
+        document.head.appendChild(link);
       }
-    });
-  });
 
-  observer.observe(document.documentElement, { attributes: true });
+      import(walineJSUrl)
+        .then(({ init }) => {
+          init({
+            el: container,
+            // Waline v3 的 dark 为 CSS 选择器：匹配到祖先节点时启用暗色模式
+            dark: 'html.dark',
+            serverURL: waline.serverURL,
+            locale: waline.locale || {},
+            meta: waline.meta || ['nick', 'mail', 'link'],
+            requiredMeta: waline.requiredMeta || ['nick', 'mail'],
+            deep: waline.deep || 3,
+            avatar: waline.avatar || 'mp',
+            highlight: waline.highlight !== false,
+            copyright: waline.copyright !== false,
+            recaptchaV3Key: waline.recaptchaV3Key || '',
+            mathTag: waline.mathTag || false,
+            floating: waline.floating !== false,
+            avatarDefault: waline.avatarDefault || 'mp',
+            turnout: waline.turnout || false,
+            emoji: waline.emoji || ['//unpkg.com/@waline/emojis@1.2.0/qq'],
+            imageUploader: waline.imageUploader !== false,
+          });
+        })
+        .catch((error) => {
+          console.error('Failed to initialize Waline:', error);
+          // 加载失败时撤销标记，下次进入视口可重试
+          delete container.dataset.walineLoaded;
+          loading = false;
+        });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadWaline();
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(container);
+  })();
 </script>
 
 <style is:global>

@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import { commentConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { formatDateTimeWithSeconds } from "@/utils/date-utils";
@@ -38,15 +37,12 @@ const {
 	tags,
 	hideUpdateDate,
 	hideTagsForMobile,
-	isHome,
 	className = "",
-	id,
 	showPublished = true,
 	showCategory = true,
 	showTags = true,
 	maxTags,
 	showNoTags = true,
-	customPath,
 	pinned,
 	words,
 	minutes,
@@ -56,7 +52,6 @@ const {
 	variant = "default",
 } = Astro.props;
 
-const path = customPath || (id ? `/posts/${id}` : "");
 const visibleTags =
 	typeof maxTags === "number" ? tags?.slice(0, maxTags) : tags;
 ---

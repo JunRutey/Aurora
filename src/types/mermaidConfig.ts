@@ -29,11 +29,7 @@ export type MermaidLightThemeName =
 
 /** 支持 dark appearance 渲染的预设子集 */
 export type MermaidDarkThemeName =
-	| "editor"
-	| "gruvbox"
-	| "ayu"
-	| "one-dark"
-	| "cyberpunk";
+	"editor" | "gruvbox" | "ayu" | "one-dark" | "cyberpunk";
 
 /**
  * Mermaid 图表渲染配置

@@ -31,7 +31,6 @@ export const ja: Translation = {
 	[Key.postList]: "投稿リスト",
 	[Key.tableOfContents]: "目次",
 	[Key.tocEmpty]: "このページには目次がありません",
-	[Key.music]: "音楽",
 	[Key.dynamic]: "つぶやき",
 	[Key.latestDynamics]: "最新の投稿",
 	[Key.moreDynamics]: "もっと見る",
@@ -51,26 +50,6 @@ export const ja: Translation = {
 	[Key.dynamicNextImage]: "次の画像",
 	[Key.dynamicViewImage]: "画像 {index} を表示",
 	[Key.dynamicSelectImage]: "画像 {index} に切り替え",
-	[Key.musicNoPlaying]: "再生中なし",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "再生モードを切り替え",
-	[Key.musicPrev]: "前の曲",
-	[Key.musicNext]: "次の曲",
-	[Key.musicPlaylist]: "プレイリスト",
-	[Key.musicNoLyrics]: "歌詞なし",
-	[Key.musicLoadingLyrics]: "歌詞を読み込み中...",
-	[Key.musicFailedLyrics]: "歌詞の読み込みに失敗しました",
-	[Key.musicNoSongs]: "曲なし",
-	[Key.musicError]: "プレーヤーエラー",
-	[Key.musicPlay]: "再生",
-	[Key.musicPause]: "一時停止",
-	[Key.musicProgress]: "再生の進捗",
-	[Key.musicCover]: "カバー",
-	[Key.musicNoCover]: "カバーなし",
-	[Key.musicAudioPlayer]: "オーディオプレーヤー",
-	[Key.musicFloatingLyrics]: "フローティング歌詞",
-	[Key.musicCloseFloatingLyrics]: "フローティング歌詞を閉じる",
 
 	// お知らせ
 	[Key.announcement]: "お知らせ",
@@ -120,6 +99,9 @@ export const ja: Translation = {
 	[Key.noData]: "データなし",
 
 	[Key.themeColor]: "テーマカラー",
+	[Key.dynamicFlow]: "ダイナミックフロー",
+	[Key.dynamicFlowDesc]:
+		"テーマのアクセントカラーがコントラストを保ちながら緩やかに変化",
 
 	[Key.lightMode]: "ライト",
 	[Key.darkMode]: "ダーク",
@@ -382,32 +364,10 @@ export const ja: Translation = {
 	[Key.postEncrypted]: "この記事は暗号化されています",
 
 	// 壁紙モード
-	[Key.wallpaperMode]: "壁紙モード",
-	[Key.wallpaperBannerMode]: "バナー壁紙",
-	[Key.wallpaperFullscreenMode]: "フルスクリーン壁紙",
-	[Key.fullscreenLayout]: "フルスクリーンレイアウト",
-	[Key.fullscreenClassicLayout]: "クラシック",
-	[Key.fullscreenHeroLayout]: "ヒーロー",
-	[Key.wallpaperOverlayMode]: "透明",
-	[Key.wallpaperNoneMode]: "単色背景",
 
 	// 壁紙設定
-	[Key.wallpaperSettings]: "壁紙設定",
-	[Key.wallpaperTitle]: "ホーム壁紙タイトル",
-	[Key.wallpaperCarousel]: "壁紙カルーセル",
-	[Key.wavesAnimation]: "波アニメーション",
-	[Key.gradientTransition]: "グラデーション遷移",
-	[Key.sakuraEffect]: "桜エフェクト",
-	[Key.effectsSettings]: "エフェクト設定",
-	[Key.overlaySettings]: "透明設定",
-	[Key.overlayOpacity]: "壁紙の透明度",
-	[Key.overlayBlur]: "背景ぼかし",
-	[Key.overlayCardOpacity]: "カード透明度",
 
 	// 設定パネルタブ
-	[Key.settingsTabAppearance]: "外観",
-	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "エフェクト",
 
 	// カードスタイル
 	[Key.cardSettings]: "カードスタイル",
@@ -527,11 +487,6 @@ export const ja: Translation = {
 		"この記事は暗号化されています。ウェブサイトにアクセスしてご覧ください。",
 
 	// 背景動画プレイヤー
-	[Key.videoPlay]: "背景動画を再生",
-	[Key.videoPause]: "背景動画を一時停止",
-	[Key.videoPrev]: "前の動画",
-	[Key.videoNext]: "次の動画",
-	[Key.videoLoadError]: "動画の読み込みに失敗しました",
 
 	// 没入型リーディング
 	[Key.immersiveReading]: "没入型リーディング",

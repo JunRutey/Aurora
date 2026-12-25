@@ -13,9 +13,15 @@ Use `pnpm`; the `preinstall` script enforces it.
 - `pnpm type-check`: run TypeScript with `--noEmit`.
 - `pnpm format`: format `src` with Biome.
 - `pnpm lint`: run Biome checks and safe fixes on `src`.
-- `pnpm build`: generate icons, LQIPs, the Astro build, font subsets, and Pagefind search output in `dist`.
+- `pnpm build`: generate LQIPs, download VNDB covers (only if configured), run the Astro build, minify inline scripts, and generate Pagefind search output in `dist`.
 - `pnpm preview`: preview the production build locally.
 - `pnpm new-post`: scaffold a new content post.
+
+## Current Simplified Theme Constraints
+
+- Background wallpapers, background videos, waves, custom fonts (use system font stacks), the audio/music player, OG image generation, GitHub-card fetching, and Live2D/Spine widgets have been **removed** — do not reintroduce them without an explicit request.
+- Background is a pure theme color (`--page-bg` in `src/styles/theme-palettes.css`) driven by six Meteor palettes in `src/config/themePaletteConfig.ts`. Dynamic flow in `src/utils/theme-flow.ts` rotates accent hues only, preserves relative luminance, and stays quantized at 2.25° per 250 ms (never per-frame rAF; pause when `document.hidden` or `prefers-reduced-motion: reduce`).
+- `siteConfig.site_url` supports the `PUBLIC_SITE_URL` override and already resolves Vercel, GitHub Pages (`/Aurora`), and root-domain deployments.
 
 ## Coding Style & Naming Conventions
 

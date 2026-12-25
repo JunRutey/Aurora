@@ -17,21 +17,14 @@ function parseBooleanEnv(raw: unknown): boolean | undefined {
 }
 
 // 总开关关闭时的配置：所有设置项强制关闭
-// 导航栏入口与设置面板都不渲染，壁纸模式等运行时逻辑直接使用配置的默认值
+// 导航栏入口与设置面板都不渲染，外观直接使用配置默认值
 const DISABLED_SETTINGS: DisplaySettingsConfig = {
 	enable: false,
 	themeColorSwitchable: false,
+	dynamicFlowSwitchable: false,
 	layoutSwitchable: false,
 	cardBorderSwitchable: false,
 	cardFollowThemeSwitchable: false,
-	wallpaperModeSwitchable: false,
-	fullscreenLayoutSwitchable: false,
-	wavesSwitchable: false,
-	gradientSwitchable: false,
-	bannerTitleSwitchable: false,
-	bannerCarouselSwitchable: false,
-	overlaySwitchable: false,
-	sakuraSwitchable: false,
 };
 
 // 读取总开关环境变量

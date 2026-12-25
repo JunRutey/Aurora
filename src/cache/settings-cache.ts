@@ -1,52 +1,35 @@
 /**
  * 客户端缓存系统 — 用户偏好缓存
  *
- * 统一管理所有 localStorage 偏好读写，替代散落各处的直接调用
- * 永不过期，schema 版本变更时自动迁移
- *
- * @author CuteLeaf <xiaye@msn.com>
+ * 统一管理用户偏好读写。未设置时 get() 返回 null，由调用方通过
+ * getTyped(key, fallback) 传入当前站点配置默认值，不再在缓存层硬编码默认值。
  */
 
 import { CacheManager } from "./core";
 import type { SettingsCacheConfig, SettingsKey } from "./types";
 
-// ─── 默认配置 ─────────────────────────────────────────────────
-
 const DEFAULT_SETTINGS_CONFIG: SettingsCacheConfig = {
-	version: 1,
+	version: 2,
 	keyPrefix: "ff:settings:",
-	defaultTTL: 0, // 用户偏好永不过期
+	defaultTTL: 0,
 	maxKeys: 50,
 };
 
-// ─── 已知 key 的默认值映射 ────────────────────────────────────
-
-const DEFAULTS: Record<string, string> = {
-	theme: "auto",
-	hue: "250",
-	wallpaperMode: "normal",
-	overlayOpacity: "0.6",
-	overlayBlur: "15",
-	// 必须与 src/config/backgroundWallpaper.ts 的 overlay.cardOpacity 保持一致，
-	// 这里优先级高于调用方传入的默认值，不一致会导致"恢复默认"反而把蒙版变透明
-	overlayCardOpacity: "0.85",
-	wavesEnabled: "true",
-	gradientEnabled: "true",
-	bannerTitleEnabled: "true",
-	bannerCarouselEnabled: "true",
-	cardBorderEnabled: "true",
-	cardFollowThemeEnabled: "true",
-	postListLayout: "",
-	"music-player-volume": "0.7",
-};
-
-// ─── 旧 key 迁移映射 ──────────────────────────────────────────
-
-/** 旧系统直接用裸 key，新系统加前缀。首次访问时迁移 */
-const MIGRATION_KEYS: string[] = [
+/** 当前支持的已知偏好 key（用于 getAll 快照与一次性迁移） */
+const KNOWN_SETTING_KEYS = [
 	"theme",
+	"palette",
+	"flowEnabled",
+	"cardBorderEnabled",
+	"cardFollowThemeEnabled",
+	"postListLayout",
+] as const;
+
+/** 已移除功能留下的旧 key，首次启动时从裸 localStorage 清掉 */
+const REMOVED_LEGACY_KEYS = [
 	"hue",
 	"wallpaperMode",
+	"fullscreenLayout",
 	"overlayOpacity",
 	"overlayBlur",
 	"overlayCardOpacity",
@@ -54,13 +37,7 @@ const MIGRATION_KEYS: string[] = [
 	"gradientEnabled",
 	"bannerTitleEnabled",
 	"bannerCarouselEnabled",
-	"cardBorderEnabled",
-	"cardFollowThemeEnabled",
-	"postListLayout",
-	"music-player-volume",
-];
-
-// ─── 核心类 ───────────────────────────────────────────────────
+] as const;
 
 export class SettingsCache {
 	private manager: CacheManager;
@@ -72,37 +49,21 @@ export class SettingsCache {
 		this.migrateLegacyKeys();
 	}
 
-	/**
-	 * 读取用户偏好
-	 * 优先读新格式 (ff:settings:{version}:{key})，回退读旧格式 (裸 key)
-	 * 内联 <script> 在 CacheInit 之前执行，写的是裸 key，这里兜底兼容
-	 */
+	/** 优先读新格式（ff:settings:2:{key}），兼容回退裸 key；未设置返回 null。 */
 	get(key: SettingsKey): string | null {
-		// 1. 新格式优先
 		const newValue = this.manager.get<string>(key);
 		if (newValue !== null) return newValue;
 
-		// 2. 回退读旧格式裸 key
 		if (typeof localStorage !== "undefined") {
 			try {
-				const legacyValue = localStorage.getItem(key);
-				if (legacyValue !== null) {
-					// 异步迁移到新格式（不阻塞读取）
-					this.manager.set(key, legacyValue);
-					return legacyValue;
-				}
+				return localStorage.getItem(key);
 			} catch {
-				/* 静默 */
+				return null;
 			}
 		}
-
-		// 3. 返回默认值
-		return DEFAULTS[key] ?? null;
+		return null;
 	}
 
-	/**
-	 * 读取用户偏好（泛型版本，自动类型转换）
-	 */
 	getTyped<T>(key: SettingsKey, fallback: T): T {
 		const raw = this.get(key);
 		if (raw === null) return fallback;
@@ -117,90 +78,82 @@ export class SettingsCache {
 		return raw as T;
 	}
 
-	/**
-	 * 设置用户偏好（写入新格式，同时同步写旧格式以兼容内联 script）
-	 */
+	/** 写入新格式并双写裸 key（head/body 的内联防闪烁脚本直接读裸 key）。 */
 	set(key: SettingsKey, value: unknown): void {
 		const strValue = String(value);
-		// 写新格式
 		this.manager.set(key, strValue);
-		// 同步写旧格式，保证 Layout.astro 内联 script 读到最新值
 		if (typeof localStorage !== "undefined") {
 			try {
 				localStorage.setItem(key, strValue);
 			} catch {
-				/* 静默 */
+				/* 配额不足时静默忽略 */
 			}
 		}
 	}
 
-	/**
-	 * 批量设置
-	 */
 	setAll(entries: Partial<Record<SettingsKey, unknown>>): void {
 		for (const [k, v] of Object.entries(entries)) {
 			this.set(k, v);
 		}
 	}
 
-	/**
-	 * 删除指定偏好（恢复为默认值）
-	 */
 	remove(key: SettingsKey): void {
 		this.manager.remove(key);
+		if (typeof localStorage !== "undefined") {
+			try {
+				localStorage.removeItem(key);
+			} catch {
+				/* 静默 */
+			}
+		}
 	}
 
-	/**
-	 * 获取所有当前生效的偏好快照
-	 */
 	getAll(): Record<string, string | null> {
 		const result: Record<string, string | null> = {};
-		for (const key of Object.keys(DEFAULTS)) {
+		for (const key of KNOWN_SETTING_KEYS) {
 			result[key] = this.get(key);
 		}
 		return result;
 	}
 
-	/**
-	 * 清空所有自定义偏好（恢复全部默认）
-	 */
 	resetAll(): void {
 		this.manager.clear();
+		for (const key of KNOWN_SETTING_KEYS) {
+			this.remove(key);
+		}
 	}
 
-	// ── 迁移 ──
-
-	/**
-	 * 一次性迁移：将旧格式裸 key 的值同步到新格式
-	 * 之后裸 key 由 set() 双写保持同步，不再需要额外迁移
-	 */
 	private migrateLegacyKeys(): void {
 		if (typeof localStorage === "undefined") return;
 		const migrated = this.manager.get<boolean>("__migrated__");
 		if (migrated) return;
 
-		for (const key of MIGRATION_KEYS) {
-			try {
+		try {
+			for (const key of KNOWN_SETTING_KEYS) {
 				const legacyValue = localStorage.getItem(key);
 				if (legacyValue !== null && this.manager.get(key) === null) {
-					this.manager.set(key, legacyValue);
+					// 旧版本把 "auto" 当默认主题值，统一迁移为合法的 system
+					const normalized =
+						key === "theme" && legacyValue === "auto" ? "system" : legacyValue;
+					this.manager.set(key, normalized);
+					if (normalized !== legacyValue) {
+						localStorage.setItem(key, normalized);
+					}
 				}
-			} catch {
-				// 静默跳过
 			}
+			for (const key of REMOVED_LEGACY_KEYS) {
+				localStorage.removeItem(key);
+			}
+		} catch {
+			// localStorage 不可用时静默降级
 		}
 
 		this.manager.set("__migrated__", true);
 	}
 }
 
-// ─── 便捷工厂函数 ─────────────────────────────────────────────
-
 let _instance: SettingsCache | null = null;
 
-/**
- * 获取全局 SettingsCache 单例
- */
 export function getSettingsCache(): SettingsCache {
 	if (!_instance) {
 		_instance = new SettingsCache();
@@ -208,16 +161,10 @@ export function getSettingsCache(): SettingsCache {
 	return _instance;
 }
 
-/**
- * 快捷读取（代理 getSettingsCache().getTyped）
- */
 export function getSetting<T>(key: SettingsKey, fallback: T): T {
 	return getSettingsCache().getTyped(key, fallback);
 }
 
-/**
- * 快捷写入（代理 getSettingsCache().set）
- */
 export function setSetting(key: SettingsKey, value: unknown): void {
 	getSettingsCache().set(key, value);
 }

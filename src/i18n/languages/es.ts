@@ -31,7 +31,6 @@ export const es: Translation = {
 	[Key.postList]: "Lista de entradas",
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
-	[Key.music]: "Música",
 	[Key.dynamic]: "Momentos",
 	[Key.latestDynamics]: "Últimos momentos",
 	[Key.moreDynamics]: "Más momentos",
@@ -51,26 +50,6 @@ export const es: Translation = {
 	[Key.dynamicNextImage]: "Imagen siguiente",
 	[Key.dynamicViewImage]: "Ver imagen {index}",
 	[Key.dynamicSelectImage]: "Seleccionar imagen {index}",
-	[Key.musicNoPlaying]: "Nada en reproducción",
-	[Key.musicLyrics]: "Letra",
-	[Key.musicVolume]: "Volumen",
-	[Key.musicPlayMode]: "Cambiar modo de reproducción",
-	[Key.musicPrev]: "Anterior",
-	[Key.musicNext]: "Siguiente",
-	[Key.musicPlaylist]: "Lista de reproducción",
-	[Key.musicNoLyrics]: "Letra no disponible",
-	[Key.musicLoadingLyrics]: "Cargando letra...",
-	[Key.musicFailedLyrics]: "No se ha podido cargar la letra",
-	[Key.musicNoSongs]: "No hay canciones",
-	[Key.musicError]: "Error del reproductor",
-	[Key.musicPlay]: "Reproducir",
-	[Key.musicPause]: "Pausar",
-	[Key.musicProgress]: "Progreso de reproducción",
-	[Key.musicCover]: "Portada",
-	[Key.musicNoCover]: "Portada no disponible",
-	[Key.musicAudioPlayer]: "Reproductor de audio",
-	[Key.musicFloatingLyrics]: "Letra flotante",
-	[Key.musicCloseFloatingLyrics]: "Cerrar la letra flotante",
 
 	// Announcement
 	[Key.announcement]: "Anuncio",
@@ -121,6 +100,9 @@ export const es: Translation = {
 	[Key.noData]: "Aún no hay datos",
 
 	[Key.themeColor]: "Color del tema",
+	[Key.dynamicFlow]: "Flujo dinámico",
+	[Key.dynamicFlowDesc]:
+		"Los acentos cambian suavemente manteniendo el contraste",
 
 	[Key.lightMode]: "Claro",
 	[Key.darkMode]: "Oscuro",
@@ -386,32 +368,10 @@ export const es: Translation = {
 	[Key.postEncrypted]: "Esta entrada está cifrada",
 
 	// Wallpaper Mode
-	[Key.wallpaperMode]: "Modo de fondo",
-	[Key.wallpaperBannerMode]: "Fondo en banner",
-	[Key.wallpaperFullscreenMode]: "Fondo a pantalla completa",
-	[Key.fullscreenLayout]: "Diseño a pantalla completa",
-	[Key.fullscreenClassicLayout]: "Clásico",
-	[Key.fullscreenHeroLayout]: "Hero",
-	[Key.wallpaperOverlayMode]: "Fondo superpuesto",
-	[Key.wallpaperNoneMode]: "Sin fondo",
 
 	// Wallpaper Settings
-	[Key.wallpaperSettings]: "Ajustes del fondo",
-	[Key.wallpaperTitle]: "Título del fondo de inicio",
-	[Key.wallpaperCarousel]: "Carrusel de fondos",
-	[Key.wavesAnimation]: "Animación de olas",
-	[Key.gradientTransition]: "Transición degradada",
-	[Key.sakuraEffect]: "Efecto sakura",
-	[Key.effectsSettings]: "Ajustes de efectos",
-	[Key.overlaySettings]: "Ajustes de transparencia",
-	[Key.overlayOpacity]: "Opacidad del fondo",
-	[Key.overlayBlur]: "Desenfoque del fondo",
-	[Key.overlayCardOpacity]: "Opacidad de las tarjetas",
 
 	// Settings Panel Tabs
-	[Key.settingsTabAppearance]: "Apariencia",
-	[Key.settingsTabWallpaper]: "Fondo",
-	[Key.settingsTabEffects]: "Efectos",
 
 	// Card Style
 	[Key.cardSettings]: "Estilo de tarjetas",
@@ -531,11 +491,6 @@ export const es: Translation = {
 		"Este artículo está cifrado. Visita el sitio web para verlo.",
 
 	// Background video player
-	[Key.videoPlay]: "Reproducir vídeo de fondo",
-	[Key.videoPause]: "Pausar vídeo de fondo",
-	[Key.videoPrev]: "Vídeo anterior",
-	[Key.videoNext]: "Vídeo siguiente",
-	[Key.videoLoadError]: "No se ha podido cargar el vídeo",
 
 	// Immersive Reading
 	[Key.immersiveReading]: "Lectura inmersiva",

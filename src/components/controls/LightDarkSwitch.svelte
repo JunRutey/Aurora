@@ -62,14 +62,10 @@ onMount(() => {
 		}
 	}
 
-	// 如果是system模式，监听系统主题变化
-	if (storedTheme === SYSTEM_MODE) {
-		const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-		const handleSystemChange = () => {
-			updateDisplayedMode();
-		};
-		mediaQuery.addEventListener("change", handleSystemChange);
-	}
+	// 监听系统主题变化（updateDisplayedMode 内部会判断是否处于 system 模式）
+	const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+	const handleSystemChange = () => updateDisplayedMode();
+	mediaQuery.addEventListener("change", handleSystemChange);
 
 	// 添加Swup监听
 	const handleContentReplace = () => {
@@ -110,16 +106,17 @@ onMount(() => {
 	// 清理函数
 	return () => {
 		window.removeEventListener("theme-change", handleThemeChange);
+		mediaQuery.removeEventListener("change", handleSystemChange);
 	};
 });
 </script>
 
 <div class="z-50">
 	<button aria-label="Light/Dark Mode" aria-haspopup="menu" aria-controls="theme-mode-panel" aria-expanded="false" class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch">
-        <div class="absolute inset-0 flex items-center justify-center" class:opacity-0={displayedMode !== LIGHT_MODE}>
+        <div class={["absolute inset-0 flex items-center justify-center", { "opacity-0": displayedMode !== LIGHT_MODE }]}>
             <Icon icon="material-symbols:wb-sunny-outline-rounded" class="text-[1.25rem]"></Icon>
         </div>
-        <div class="absolute inset-0 flex items-center justify-center" class:opacity-0={displayedMode !== DARK_MODE}>
+        <div class={["absolute inset-0 flex items-center justify-center", { "opacity-0": displayedMode !== DARK_MODE }]}>
             <Icon icon="material-symbols:dark-mode-outline-rounded" class="text-[1.25rem]"></Icon>
         </div>
     </button>

@@ -27,8 +27,6 @@ enum I18nKey {
 	postList = "postList",
 	tableOfContents = "tableOfContents",
 	tocEmpty = "tocEmpty",
-	music = "music",
-
 	// 动态
 	dynamic = "dynamic",
 	latestDynamics = "latestDynamics",
@@ -74,28 +72,9 @@ enum I18nKey {
 	noData = "noData",
 
 	// Music Widget
-	musicNoPlaying = "musicNoPlaying",
-	musicLyrics = "musicLyrics",
-	musicVolume = "musicVolume",
-	musicPlayMode = "musicPlayMode",
-	musicPrev = "musicPrev",
-	musicNext = "musicNext",
-	musicPlaylist = "musicPlaylist",
-	musicNoLyrics = "musicNoLyrics",
-	musicLoadingLyrics = "musicLoadingLyrics",
-	musicFailedLyrics = "musicFailedLyrics",
-	musicNoSongs = "musicNoSongs",
-	musicError = "musicError",
-	musicPlay = "musicPlay",
-	musicPause = "musicPause",
-	musicProgress = "musicProgress",
-	musicCover = "musicCover",
-	musicNoCover = "musicNoCover",
-	musicAudioPlayer = "musicAudioPlayer",
-	musicFloatingLyrics = "musicFloatingLyrics",
-	musicCloseFloatingLyrics = "musicCloseFloatingLyrics",
-
 	themeColor = "themeColor",
+	dynamicFlow = "dynamicFlow",
+	dynamicFlowDesc = "dynamicFlowDesc",
 
 	lightMode = "lightMode",
 	darkMode = "darkMode",
@@ -371,33 +350,8 @@ enum I18nKey {
 	postEncrypted = "postEncrypted",
 
 	// 壁纸模式
-	wallpaperMode = "wallpaperMode",
-	wallpaperBannerMode = "wallpaperBannerMode",
-	wallpaperFullscreenMode = "wallpaperFullscreenMode",
-	fullscreenLayout = "fullscreenLayout",
-	fullscreenClassicLayout = "fullscreenClassicLayout",
-	fullscreenHeroLayout = "fullscreenHeroLayout",
-	wallpaperOverlayMode = "wallpaperOverlayMode",
-	wallpaperNoneMode = "wallpaperNoneMode",
-
 	// 壁纸设置
-	wallpaperSettings = "wallpaperSettings",
-	wallpaperTitle = "wallpaperTitle",
-	wallpaperCarousel = "wallpaperCarousel",
-	wavesAnimation = "wavesAnimation",
-	gradientTransition = "gradientTransition",
-	sakuraEffect = "sakuraEffect",
-	effectsSettings = "effectsSettings",
-	overlaySettings = "overlaySettings",
-	overlayOpacity = "overlayOpacity",
-	overlayBlur = "overlayBlur",
-	overlayCardOpacity = "overlayCardOpacity",
-
 	// 设置面板标签
-	settingsTabAppearance = "settingsTabAppearance",
-	settingsTabWallpaper = "settingsTabWallpaper",
-	settingsTabEffects = "settingsTabEffects",
-
 	// 卡片样式
 	cardSettings = "cardSettings",
 	cardBorder = "cardBorder",
@@ -511,12 +465,6 @@ enum I18nKey {
 	passwordProtectedRss = "passwordProtectedRss",
 
 	// 背景视频播放器
-	videoPlay = "videoPlay",
-	videoPause = "videoPause",
-	videoPrev = "videoPrev",
-	videoNext = "videoNext",
-	videoLoadError = "videoLoadError",
-
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",
 	enterImmersiveReading = "enterImmersiveReading",

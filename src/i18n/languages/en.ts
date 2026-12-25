@@ -31,7 +31,6 @@ export const en: Translation = {
 	[Key.postList]: "Post List",
 	[Key.tableOfContents]: "Table of Contents",
 	[Key.tocEmpty]: "No table of contents on this page",
-	[Key.music]: "Music",
 	[Key.dynamic]: "Moments",
 	[Key.latestDynamics]: "Latest Moments",
 	[Key.moreDynamics]: "More moments",
@@ -51,26 +50,6 @@ export const en: Translation = {
 	[Key.dynamicNextImage]: "Next image",
 	[Key.dynamicViewImage]: "View image {index}",
 	[Key.dynamicSelectImage]: "Select image {index}",
-	[Key.musicNoPlaying]: "No playing",
-	[Key.musicLyrics]: "Lyrics",
-	[Key.musicVolume]: "Volume",
-	[Key.musicPlayMode]: "Switch Play Mode",
-	[Key.musicPrev]: "Previous",
-	[Key.musicNext]: "Next",
-	[Key.musicPlaylist]: "Playlist",
-	[Key.musicNoLyrics]: "No lyrics available",
-	[Key.musicLoadingLyrics]: "Loading lyrics...",
-	[Key.musicFailedLyrics]: "Failed to load lyrics",
-	[Key.musicNoSongs]: "No songs",
-	[Key.musicError]: "Player Error",
-	[Key.musicPlay]: "Play",
-	[Key.musicPause]: "Pause",
-	[Key.musicProgress]: "Playback Progress",
-	[Key.musicCover]: "Cover",
-	[Key.musicNoCover]: "No cover available",
-	[Key.musicAudioPlayer]: "Audio Player",
-	[Key.musicFloatingLyrics]: "Floating Lyrics",
-	[Key.musicCloseFloatingLyrics]: "Close floating lyrics",
 
 	// Announcement
 	[Key.announcement]: "Announcement",
@@ -121,6 +100,8 @@ export const en: Translation = {
 	[Key.noData]: "No data yet",
 
 	[Key.themeColor]: "Theme Color",
+	[Key.dynamicFlow]: "Dynamic Flow",
+	[Key.dynamicFlowDesc]: "Theme accents drift slowly while preserving contrast",
 
 	[Key.lightMode]: "Light",
 	[Key.darkMode]: "Dark",
@@ -385,32 +366,10 @@ export const en: Translation = {
 	[Key.postEncrypted]: "This post is encrypted",
 
 	// Wallpaper Mode
-	[Key.wallpaperMode]: "Wallpaper Mode",
-	[Key.wallpaperBannerMode]: "Banner Wallpaper",
-	[Key.wallpaperFullscreenMode]: "Fullscreen Wallpaper",
-	[Key.fullscreenLayout]: "Fullscreen Layout",
-	[Key.fullscreenClassicLayout]: "Classic",
-	[Key.fullscreenHeroLayout]: "Hero",
-	[Key.wallpaperOverlayMode]: "Overlay Wallpaper",
-	[Key.wallpaperNoneMode]: "None Wallpaper",
 
 	// Wallpaper Settings
-	[Key.wallpaperSettings]: "Wallpaper Settings",
-	[Key.wallpaperTitle]: "Home Wallpaper Title",
-	[Key.wallpaperCarousel]: "Wallpaper Carousel",
-	[Key.wavesAnimation]: "Waves Animation",
-	[Key.gradientTransition]: "Gradient Transition",
-	[Key.sakuraEffect]: "Sakura Effect",
-	[Key.effectsSettings]: "Effects Settings",
-	[Key.overlaySettings]: "Transparency Settings",
-	[Key.overlayOpacity]: "Wallpaper Opacity",
-	[Key.overlayBlur]: "Background Blur",
-	[Key.overlayCardOpacity]: "Card Opacity",
 
 	// Settings Panel Tabs
-	[Key.settingsTabAppearance]: "Appearance",
-	[Key.settingsTabWallpaper]: "Wallpaper",
-	[Key.settingsTabEffects]: "Effects",
 
 	// Card Style
 	[Key.cardSettings]: "Card Style",
@@ -530,11 +489,6 @@ export const en: Translation = {
 		"This article is encrypted. Please visit the website to view it.",
 
 	// Background video player
-	[Key.videoPlay]: "Play background video",
-	[Key.videoPause]: "Pause background video",
-	[Key.videoPrev]: "Previous video",
-	[Key.videoNext]: "Next video",
-	[Key.videoLoadError]: "Video failed to load",
 
 	// Immersive Reading
 	[Key.immersiveReading]: "Immersive Reading",

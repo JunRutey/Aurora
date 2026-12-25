@@ -10,7 +10,7 @@ interface Props {
 	class?: string;
 }
 
-const { style = "text", class: className } = Astro.props;
+const { class: className } = Astro.props;
 
 const statsConfig = analyticsConfig?.umamiAnalytics?.stats;
 const websiteId = analyticsConfig?.umamiAnalytics?.websiteId;

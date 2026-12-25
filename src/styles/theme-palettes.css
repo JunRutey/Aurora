@@ -1,0 +1,450 @@
+/* Meteor 六套主题色映射到 Firefly CSS 变量（默认纯色背景，无壁纸/视频）
+ * 动态流光开启时由 theme-flow.ts 覆写 --primary 等强调变量；此处同时提供静态基色与 --hue 回退。 */
+:root[data-palette="mist-blue"] {
+	--hue: 222;
+	--primary: #3B589B;
+	--on-primary: #FFFFFF;
+	--primary-container: #D9E0F2;
+	--on-primary-container: #1C2D54;
+	--secondary: #307E79;
+	--tertiary: #9F5738;
+	--page-bg: #FAFBFC;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #1C263B;
+	--content-meta: #525F7A;
+	--btn-content: #1C2D54;
+	--btn-regular-bg: #D9E0F2;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #EFF1F4;
+	--selection-bg: #D9E0F2;
+	--link-underline: #D9E0F2;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #D4DBE8;
+	--line-color: #D4DBE8;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="mist-blue"] {
+	--hue: 223;
+	--primary: #9CAFDE;
+	--on-primary: #141D34;
+	--primary-container: #2B395A;
+	--on-primary-container: #D9E0F2;
+	--secondary: #9CDED9;
+	--tertiary: #DEAF9C;
+	--page-bg: #0F141C;
+	--card-bg: #141924;
+	--float-panel-bg: #141924;
+	--deep-text: #E6E9F0;
+	--content-meta: #ACB6C8;
+	--btn-content: #D9E0F2;
+	--btn-regular-bg: #2B395A;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #1F2737;
+	--selection-bg: #2B395A;
+	--link-underline: #2B395A;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #303A50;
+	--line-color: #303A50;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette="coral-dawn"] {
+	--hue: 8;
+	--primary: #A24739;
+	--on-primary: #FFFFFF;
+	--primary-container: #F2DCD9;
+	--on-primary-container: #54241C;
+	--secondary: #96642C;
+	--tertiary: #337E7C;
+	--page-bg: #FCFBFA;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #3B271C;
+	--content-meta: #7A6152;
+	--btn-content: #54241C;
+	--btn-regular-bg: #F2DCD9;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #F5F1EF;
+	--selection-bg: #F2DCD9;
+	--link-underline: #F2DCD9;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #E8DBD4;
+	--line-color: #E8DBD4;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="coral-dawn"] {
+	--hue: 7;
+	--primary: #DEA49C;
+	--on-primary: #341814;
+	--primary-container: #5A312B;
+	--on-primary-container: #F2DCD9;
+	--secondary: #DEBF9C;
+	--tertiary: #9CDEDC;
+	--page-bg: #1C140F;
+	--card-bg: #241A14;
+	--float-panel-bg: #241A14;
+	--deep-text: #F0E9E6;
+	--content-meta: #C8B6AC;
+	--btn-content: #F2DCD9;
+	--btn-regular-bg: #5A312B;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #37281F;
+	--selection-bg: #5A312B;
+	--link-underline: #5A312B;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #503C30;
+	--line-color: #503C30;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette="forest"] {
+	--hue: 148;
+	--primary: #397F5A;
+	--on-primary: #FFFFFF;
+	--primary-container: #D9F2E5;
+	--on-primary-container: #1C5436;
+	--secondary: #347B89;
+	--tertiary: #956A2B;
+	--page-bg: #FBFCFB;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #1C3B26;
+	--content-meta: #4C7259;
+	--btn-content: #1C5436;
+	--btn-regular-bg: #D9F2E5;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #F0F4F1;
+	--selection-bg: #D9F2E5;
+	--link-underline: #D9F2E5;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #D4E8DB;
+	--line-color: #D4E8DB;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="forest"] {
+	--hue: 147;
+	--primary: #9CDEBA;
+	--on-primary: #143423;
+	--primary-container: #2B5A41;
+	--on-primary-container: #E2F5EB;
+	--secondary: #9CD3DE;
+	--tertiary: #DEC39C;
+	--page-bg: #0F1C14;
+	--card-bg: #142419;
+	--float-panel-bg: #142419;
+	--deep-text: #E6F0E9;
+	--content-meta: #ACC8B6;
+	--btn-content: #E2F5EB;
+	--btn-regular-bg: #2B5A41;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #1F3727;
+	--selection-bg: #2B5A41;
+	--link-underline: #2B5A41;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #30503A;
+	--line-color: #30503A;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette="dusk-violet"] {
+	--hue: 262;
+	--primary: #61409C;
+	--on-primary: #FFFFFF;
+	--primary-container: #E2D9F2;
+	--on-primary-container: #311C54;
+	--secondary: #347B89;
+	--tertiary: #9C4066;
+	--page-bg: #FBFAFC;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #251C3B;
+	--content-meta: #5E527A;
+	--btn-content: #311C54;
+	--btn-regular-bg: #E2D9F2;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #F1EFF4;
+	--selection-bg: #E2D9F2;
+	--link-underline: #E2D9F2;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #DAD4E8;
+	--line-color: #DAD4E8;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="dusk-violet"] {
+	--hue: 262;
+	--primary: #B49CDE;
+	--on-primary: #1F1434;
+	--primary-container: #3C2B5A;
+	--on-primary-container: #E2D9F2;
+	--secondary: #9CD3DE;
+	--tertiary: #DE9CB7;
+	--page-bg: #130F1C;
+	--card-bg: #191424;
+	--float-panel-bg: #191424;
+	--deep-text: #E9E6F0;
+	--content-meta: #B5ACC8;
+	--btn-content: #E2D9F2;
+	--btn-regular-bg: #3C2B5A;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #261F37;
+	--selection-bg: #3C2B5A;
+	--link-underline: #3C2B5A;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #393050;
+	--line-color: #393050;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette="ocean"] {
+	--hue: 195;
+	--primary: #307891;
+	--on-primary: #FFFFFF;
+	--primary-container: #D9EBF2;
+	--on-primary-container: #1C4554;
+	--secondary: #307F6F;
+	--tertiary: #9F6138;
+	--page-bg: #FAFBFC;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #1C303B;
+	--content-meta: #516C79;
+	--btn-content: #1C4554;
+	--btn-regular-bg: #D9EBF2;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #EFF3F4;
+	--selection-bg: #D9EBF2;
+	--link-underline: #D9EBF2;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #D4E1E8;
+	--line-color: #D4E1E8;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="ocean"] {
+	--hue: 196;
+	--primary: #9CCCDE;
+	--on-primary: #142B34;
+	--primary-container: #2B4D5A;
+	--on-primary-container: #D9EBF2;
+	--secondary: #9CDED1;
+	--tertiary: #DEB69C;
+	--page-bg: #0F181C;
+	--card-bg: #141F24;
+	--float-panel-bg: #141F24;
+	--deep-text: #E6ECF0;
+	--content-meta: #ACBFC8;
+	--btn-content: #D9EBF2;
+	--btn-regular-bg: #2B4D5A;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #1F2F37;
+	--selection-bg: #2B4D5A;
+	--link-underline: #2B4D5A;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #304550;
+	--line-color: #304550;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette="ink-gold"] {
+	--hue: 215;
+	--primary: #445874;
+	--on-primary: #FFFFFF;
+	--primary-container: #D9E3F2;
+	--on-primary-container: #1C3354;
+	--secondary: #8F6D2A;
+	--tertiary: #3B7D72;
+	--page-bg: #FCFBFB;
+	--card-bg: #FFFFFF;
+	--float-panel-bg: #FFFFFF;
+	--deep-text: #3B311C;
+	--content-meta: #73684D;
+	--btn-content: #1C3354;
+	--btn-regular-bg: #D9E3F2;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #F4F3F0;
+	--selection-bg: #D9E3F2;
+	--link-underline: #D9E3F2;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #E8E2D4;
+	--line-color: #E8E2D4;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root.dark[data-palette="ink-gold"] {
+	--hue: 215;
+	--primary: #9CB7DE;
+	--on-primary: #142134;
+	--primary-container: #2B3E5A;
+	--on-primary-container: #D9E3F2;
+	--secondary: #DEC89C;
+	--tertiary: #9CDED3;
+	--page-bg: #1C180F;
+	--card-bg: #241F14;
+	--float-panel-bg: #241F14;
+	--deep-text: #F0EDE6;
+	--content-meta: #C8C0AC;
+	--btn-content: #D9E3F2;
+	--btn-regular-bg: #2B3E5A;
+	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
+	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
+	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
+	--btn-plain-bg-active: color-mix(in srgb, var(--primary) 18%, var(--card-bg));
+	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
+	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
+	--title-active: var(--primary);
+	--muted: #37301F;
+	--selection-bg: #2B3E5A;
+	--link-underline: #2B3E5A;
+	--link-hover: var(--btn-plain-bg-hover);
+	--link-active: var(--btn-plain-bg-active);
+	--line-divider: #504630;
+	--line-color: #504630;
+	--toc-badge-bg: var(--btn-regular-bg);
+	--toc-btn-hover: var(--btn-plain-bg-hover);
+	--toc-btn-active: var(--btn-regular-bg-hover);
+	--toc-indicator-bg: var(--line-divider);
+	--toc-item-active: var(--primary);
+}
+
+:root[data-palette] body {
+	background-color: var(--page-bg);
+	color: var(--deep-text);
+}
+
+/* 卡片与浮动面板统一使用 Meteor 的不透明 surface，保证正文对比度不被背景流光影响 */
+:root[data-palette] .card-base,
+:root[data-palette] .float-panel {
+	background-color: var(--card-bg);
+}
+
+/* 实心主题色按钮：onPrimary 由色板求解/流光同步保持亮度，替换原本暗色下白字浅底的低对比组合 */
+.bg-\(--primary\).text-white,
+.post-list-layout-switch button.active {
+	color: var(--on-primary) !important;
+}

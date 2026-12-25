@@ -31,7 +31,6 @@ export const zh_TW: Translation = {
 	[Key.postList]: "文章列表",
 	[Key.tableOfContents]: "文章目錄",
 	[Key.tocEmpty]: "目前頁面沒有目錄",
-	[Key.music]: "音樂",
 	[Key.dynamic]: "動態",
 	[Key.latestDynamics]: "最新動態",
 	[Key.moreDynamics]: "更多動態",
@@ -51,26 +50,6 @@ export const zh_TW: Translation = {
 	[Key.dynamicNextImage]: "下一張圖片",
 	[Key.dynamicViewImage]: "查看圖片 {index}",
 	[Key.dynamicSelectImage]: "切換到圖片 {index}",
-	[Key.musicNoPlaying]: "暫未播放",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "切換播放模式",
-	[Key.musicPrev]: "上一首",
-	[Key.musicNext]: "下一首",
-	[Key.musicPlaylist]: "列表",
-	[Key.musicNoLyrics]: "暫無歌詞",
-	[Key.musicLoadingLyrics]: "正在加載歌詞...",
-	[Key.musicFailedLyrics]: "歌詞加載失敗",
-	[Key.musicNoSongs]: "暫無歌曲",
-	[Key.musicError]: "播放器錯誤",
-	[Key.musicPlay]: "播放",
-	[Key.musicPause]: "暫停",
-	[Key.musicProgress]: "播放進度",
-	[Key.musicCover]: "封面",
-	[Key.musicNoCover]: "暫無封面",
-	[Key.musicAudioPlayer]: "音頻播放器",
-	[Key.musicFloatingLyrics]: "懸浮歌詞",
-	[Key.musicCloseFloatingLyrics]: "關閉懸浮歌詞",
 
 	// 公告欄
 	[Key.announcement]: "公告",
@@ -118,6 +97,8 @@ export const zh_TW: Translation = {
 	[Key.noData]: "暫無資料",
 
 	[Key.themeColor]: "主題色相",
+	[Key.dynamicFlow]: "動態流光",
+	[Key.dynamicFlowDesc]: "主題色彩緩慢流轉，保持明暗對比",
 
 	[Key.lightMode]: "亮色",
 	[Key.darkMode]: "暗色",
@@ -377,32 +358,10 @@ export const zh_TW: Translation = {
 	[Key.postEncrypted]: "本文已加密",
 
 	// 壁紙模式
-	[Key.wallpaperMode]: "壁紙模式",
-	[Key.wallpaperBannerMode]: "橫幅壁紙",
-	[Key.wallpaperFullscreenMode]: "全屏壁紙",
-	[Key.fullscreenLayout]: "全屏佈局",
-	[Key.fullscreenClassicLayout]: "經典模式",
-	[Key.fullscreenHeroLayout]: "Hero 模式",
-	[Key.wallpaperOverlayMode]: "覆蓋透明",
-	[Key.wallpaperNoneMode]: "純色背景",
 
 	// 壁紙設置
-	[Key.wallpaperSettings]: "壁紙設置",
-	[Key.wallpaperTitle]: "首頁壁紙標題",
-	[Key.wallpaperCarousel]: "壁紙輪播",
-	[Key.wavesAnimation]: "水波紋動畫",
-	[Key.gradientTransition]: "漸變過渡",
-	[Key.sakuraEffect]: "櫻花特效",
-	[Key.effectsSettings]: "特效設定",
-	[Key.overlaySettings]: "透明設定",
-	[Key.overlayOpacity]: "桌布透明度",
-	[Key.overlayBlur]: "背景模糊度",
-	[Key.overlayCardOpacity]: "卡片透明度",
 
 	// 設定面板標籤
-	[Key.settingsTabAppearance]: "外觀",
-	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "特效",
 
 	// 卡片樣式
 	[Key.cardSettings]: "卡片樣式",
@@ -519,11 +478,6 @@ export const zh_TW: Translation = {
 	[Key.passwordProtectedRss]: "本文已加密保護，請訪問網站查看。",
 
 	// 背景影片播放器
-	[Key.videoPlay]: "播放背景影片",
-	[Key.videoPause]: "暫停背景影片",
-	[Key.videoPrev]: "上一個影片",
-	[Key.videoNext]: "下一個影片",
-	[Key.videoLoadError]: "影片載入失敗",
 
 	// 沉浸閱讀
 	[Key.immersiveReading]: "沉浸閱讀",

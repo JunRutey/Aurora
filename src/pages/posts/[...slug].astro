@@ -8,7 +8,6 @@ import License from "@components/misc/License.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import "@/styles/banner-post.css";
 import {
 	getRelatedPosts,
 	getSeriesPosts,
@@ -65,18 +64,14 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
-const { remarkPluginFrontmatter } = await render(entry);
-
-const bannerPostMeta = {
-	title: entry.data.title,
-	description: entry.data.description,
-	published: entry.data.published,
-	updated: entry.data.updated,
-	words: remarkPluginFrontmatter.words,
-	minutes: remarkPluginFrontmatter.minutes,
-};
+// 仅当正文包含 LaTeX 数学标记时才打包 KaTeX CSS（避免所有文章页白拉 KaTeX 样式与字体）
+const bodySource = entry.body ?? "";
+const hasMath =
+	/\$\$[\s\S]*?\$\$|\\\(|\\\[|\\(?:frac|begin|sqrt|sum|int)\b/.test(
+		bodySource,
+	) || /(?<!\$)\$(?=\S)[^\n$]+?\S\$(?!\$)/.test(bodySource);
 
 // 处理随机图：如果image为"api"，则从配置的API获取随机图
 const processedImage = processCoverImageSync(entry.data.image, entry.id);
@@ -213,10 +208,8 @@ const seriesData = await getSeriesPosts(entry);
   ogImageAlt={entry.data.title}
   headings={headings}
   encrypted={!!entry.data.password}
-  bannerPostMeta={bannerPostMeta}
 >
-  <!-- KaTeX 按需加载 - 仅在文章页面 -->
-  <KatexManager slot="head" />
+  {hasMath && <KatexManager slot="head" />}
 
   <!-- og:article 结构化元数据 -->
   <meta slot="head" property="article:published_time" content={entry.data.published.toISOString()} />
