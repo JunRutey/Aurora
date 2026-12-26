@@ -248,7 +248,7 @@ pnpm preview
 - **博客主页：** https://aurora-go.ccwu.cc/
 - **评论服务：** https://luoliloli.ccwu.cc/
 - **评论管理面板：** https://luoliloli.ccwu.cc/ui
-- **Umami 仪表板：** https://cloud.umami.is/share/Qpo5oYVQZZZsodHO
+- **Umami 仪表板：** https://cloud.umami.is/share/B3oF7PXoN3rSuMeH
 
 ---
 

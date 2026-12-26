@@ -8,7 +8,7 @@ export const analyticsConfig: AnalyticsConfig = {
 	// Umami 统计配置
 	umamiAnalytics: {
 		// Umami Website ID
-		websiteId: "12d68a2d-a2c2-44fd-97de-e12455beab58",
+		websiteId: "fb00cc7c-bdea-49f5-b7e3-d5a9addfe5ad",
 		// Umami JS地址，支持使用自建
 		scriptUrl: "https://cloud.umami.is/script.js",
 		// Umami 会话回放脚本地址，支持使用自建
@@ -37,7 +37,7 @@ export const analyticsConfig: AnalyticsConfig = {
 			// 显示方式："link"=链接跳转
 			mode: "link",
 			// Umami Cloud Share URL
-			shareUrl: "https://cloud.umami.is/share/Qpo5oYVQZZZsodHO",
+			shareUrl: "https://cloud.umami.is/share/B3oF7PXoN3rSuMeH",
 		},
 	},
 	// 51la 统计配置
