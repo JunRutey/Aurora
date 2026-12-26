@@ -107,6 +107,10 @@ export const es: Translation = {
 	[Key.glassEffectDesc]: "Desenfoque translúcido en tarjetas y barra",
 	[Key.glassBlur]: "Intensidad del desenfoque",
 	[Key.glassCardOpacity]: "Opacidad de tarjetas",
+	[Key.effectsSettings]: "Efectos",
+	[Key.sakuraEffect]: "Sakura",
+	[Key.sakuraWindSpeed]: "Velocidad del viento",
+	[Key.sakuraFallSpeed]: "Velocidad de caída",
 
 	[Key.lightMode]: "Claro",
 	[Key.darkMode]: "Oscuro",

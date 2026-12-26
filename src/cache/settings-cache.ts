@@ -25,6 +25,9 @@ const KNOWN_SETTING_KEYS = [
 	"glassCardOpacity",
 	"cardBorderEnabled",
 	"cardFollowThemeEnabled",
+	"sakuraEnabled",
+	"sakuraWind",
+	"sakuraFallSpeed",
 	"postListLayout",
 ] as const;
 

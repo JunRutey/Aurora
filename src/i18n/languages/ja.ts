@@ -106,6 +106,10 @@ export const ja: Translation = {
 	[Key.glassEffectDesc]: "カードとナビゲーションを半透明ぼかし",
 	[Key.glassBlur]: "ぼかし強度",
 	[Key.glassCardOpacity]: "カードの不透明度",
+	[Key.effectsSettings]: "エフェクト",
+	[Key.sakuraEffect]: "桜",
+	[Key.sakuraWindSpeed]: "風速",
+	[Key.sakuraFallSpeed]: "落下速度",
 
 	[Key.lightMode]: "ライト",
 	[Key.darkMode]: "ダーク",

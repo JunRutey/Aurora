@@ -13,4 +13,6 @@ export type DisplaySettingsConfig = {
 	cardBorderSwitchable: boolean;
 	/** 卡片风格跟随主题色开关 */
 	cardFollowThemeSwitchable: boolean;
+	/** 特效设置（樱花开关、风速与下落速度） */
+	effectsSwitchable: boolean;
 };

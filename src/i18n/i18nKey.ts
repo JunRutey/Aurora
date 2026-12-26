@@ -79,6 +79,10 @@ enum I18nKey {
 	glassEffectDesc = "glassEffectDesc",
 	glassBlur = "glassBlur",
 	glassCardOpacity = "glassCardOpacity",
+	effectsSettings = "effectsSettings",
+	sakuraEffect = "sakuraEffect",
+	sakuraWindSpeed = "sakuraWindSpeed",
+	sakuraFallSpeed = "sakuraFallSpeed",
 
 	lightMode = "lightMode",
 	darkMode = "darkMode",

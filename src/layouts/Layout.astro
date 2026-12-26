@@ -7,6 +7,7 @@ import CacheBootstrap from "@components/features/CacheBootstrap.astro";
 import CacheInit from "@components/features/CacheInit.astro";
 import CodeGroupManager from "@components/features/CodeGroupManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
+import SakuraEffect from "@components/features/SakuraEffect.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
 import {
@@ -304,6 +305,7 @@ const atomUrl = new URL("atom.xml", siteBaseUrl).toString();
     ]}
   >
     <BrowserChrome />
+    <SakuraEffect />
 
     <div id="progress-bar"></div>
 

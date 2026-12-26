@@ -25,6 +25,7 @@ const DISABLED_SETTINGS: DisplaySettingsConfig = {
 	glassSwitchable: false,
 	cardBorderSwitchable: false,
 	cardFollowThemeSwitchable: false,
+	effectsSwitchable: false,
 };
 
 // 读取总开关环境变量

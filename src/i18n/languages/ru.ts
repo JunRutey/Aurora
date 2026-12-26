@@ -106,6 +106,10 @@ export const ru: Translation = {
 	[Key.glassEffectDesc]: "Полупрозрачное размытие карточек и панели",
 	[Key.glassBlur]: "Сила размытия",
 	[Key.glassCardOpacity]: "Непрозрачность карточек",
+	[Key.effectsSettings]: "Эффекты",
+	[Key.sakuraEffect]: "Сакура",
+	[Key.sakuraWindSpeed]: "Скорость ветра",
+	[Key.sakuraFallSpeed]: "Скорость падения",
 
 	[Key.lightMode]: "Светлая",
 	[Key.darkMode]: "Тёмная",

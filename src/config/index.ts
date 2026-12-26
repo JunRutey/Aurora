@@ -29,6 +29,7 @@ export type {
 	CoverImageConfig,
 	DisplaySettingsConfig,
 	DynamicConfig,
+	EffectsConfig,
 	ExpressiveCodeConfig,
 	GalleryAlbum,
 	GalleryConfig,
@@ -37,6 +38,7 @@ export type {
 	NavBarConfig,
 	PlantUMLConfig,
 	ProfileConfig,
+	SakuraEffectConfig,
 	SidebarLayoutConfig,
 	SiteConfig,
 	SponsorConfig,
@@ -55,6 +57,7 @@ export { commentConfig } from "./commentConfig"; // 评论系统配置
 export { coverImageConfig } from "./coverImageConfig"; // 封面图配置
 export { displaySettingsConfig } from "./displaySettingsConfig"; // 显示设置面板开关配置
 export { dynamicConfig } from "./dynamicConfig"; // 动态页面配置
+export { effectsConfig } from "./effectsConfig"; // 动画特效配置
 export { expressiveCodeConfig } from "./expressiveCodeConfig"; // 代码高亮配置
 export { friendsPageConfig, getEnabledFriends } from "./friendsConfig"; // 友链配置
 export { galleryConfig } from "./galleryConfig"; // 相册配置

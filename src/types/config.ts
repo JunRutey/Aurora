@@ -10,6 +10,7 @@ export type { CommentConfig } from "./commentConfig";
 export type { CoverImageConfig } from "./coverImageConfig";
 export type { DisplaySettingsConfig } from "./displaySettingsConfig";
 export type { DynamicConfig } from "./dynamicConfig";
+export type { EffectsConfig, SakuraEffectConfig } from "./effectsConfig";
 
 export type {
 	ExpressiveCodeConfig,

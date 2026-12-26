@@ -103,6 +103,10 @@ export const zh_CN: Translation = {
 	[Key.glassEffectDesc]: "卡片与导航栏半透明模糊",
 	[Key.glassBlur]: "模糊强度",
 	[Key.glassCardOpacity]: "卡片通透度",
+	[Key.effectsSettings]: "特效",
+	[Key.sakuraEffect]: "樱花",
+	[Key.sakuraWindSpeed]: "风速",
+	[Key.sakuraFallSpeed]: "下落速度",
 
 	[Key.lightMode]: "亮色",
 	[Key.darkMode]: "暗色",
