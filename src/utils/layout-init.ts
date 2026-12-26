@@ -1,8 +1,8 @@
+import { initColumnScrollIsolation } from "@/utils/column-scroll-utils";
 import {
 	registerContentOverflowListeners,
 	scheduleContentOverflowEnhancements,
 } from "@/utils/content-overflow-utils";
-import { initColumnScrollIsolation } from "@/utils/column-scroll-utils";
 import {
 	initializeFloatingPanels,
 	setClickOutsideToClose,
