@@ -8,7 +8,7 @@ import type { EffectsConfig } from "../types/effectsConfig";
  */
 export const effectsConfig: EffectsConfig = {
 	sakura: {
-		enable: true,
+		enable: false,
 		// 原版默认风速 16
 		wind: 16,
 		// 原版默认下落速度 68；此档位映射为 50 + (19 - 1) / 99 * 100 ≈ 68.18

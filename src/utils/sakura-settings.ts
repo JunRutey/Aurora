@@ -8,7 +8,7 @@ export const SAKURA_MIN_FALL_SPEED = 1;
 export const SAKURA_MAX_FALL_SPEED = 100;
 export const SAKURA_DEFAULT_WIND = 16;
 export const SAKURA_DEFAULT_FALL_SPEED = 19;
-export const SAKURA_DEFAULT_ENABLED = true;
+export const SAKURA_DEFAULT_ENABLED = false;
 export const SAKURA_SOURCE_FALL_MIN = 50;
 export const SAKURA_SOURCE_FALL_MAX = 150;
 
@@ -20,6 +20,8 @@ export const SAKURA_PARTICLE_COUNT = 85;
 
 /** 设置变更时在 window 上派发，事件 detail 为完整运行时设置 */
 export const SAKURA_SETTINGS_EVENT = "sakura:settings-change";
+/** 樱花开始/停止逐帧渲染时在 window 上派发，供动态流光让出帧预算 */
+export const SAKURA_RUNNING_EVENT = "sakura:running-change";
 
 export interface SakuraRuntimeSettings {
 	enabled: boolean;

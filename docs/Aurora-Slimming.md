@@ -61,10 +61,10 @@ Meteor 是 Android Compose 项目（不是网页主题）。本次直接移植�
 ### 动态流光算法（移植自 `DynamicFlow.kt`）
 
 - 文件：`src/utils/theme-flow.ts`、`src/utils/palette-utils.ts`。
-- 周期 **40 秒**一圈色相轮，步进量化 **2.25°**，即每 **250 ms（4 Hz）** 最多更新一次，只在跨过台阶时写 CSS 变量；没有 `requestAnimationFrame`、没有 Canvas、没有逐帧重绘。
+- 周期 **160 秒**一圈色相轮，步进量化 **2.25°**，即每 **1 秒（1 Hz）** 最多更新一次，只在跨过台阶时写 CSS 变量；改色由定时器驱动，不用 `requestAnimationFrame` 逐帧插值。
 - 对每个参与流转的颜色：转 HSL → 若饱和度 `< 0.06` 判为中性色原样不动 → 加色相偏移 → 对 HSL 明度做 **12 步二分查找**恢复原始 **WCAG 相对亮度**。
 - 只旋转强调角色并同步到 `--primary`、`--on-primary`、`--btn-content`、`--btn-regular-bg`、`--secondary`、`--tertiary` 与兼容 `--hue`；**页面背景、卡片底色、正文墨色不流动**。
-- 三重门控：设置面板「动态流光」开关关闭即停止并恢复静态色板；浏览器标签页隐藏（`document.hidden`）时暂停计时器；系统开启 `prefers-reduced-motion: reduce` 时自动保持静态色板。
+- 性能门控：设置面板「动态流光」开关关闭即停止并恢复静态色板；浏览器标签页隐藏（`document.hidden`）、系统开启 `prefers-reduced-motion: reduce`、打开显示设置面板或樱花逐帧动画运行时暂停计时器并撤掉内联色值，关闭后自动恢复。改色的那一帧会短暂屏蔽颜色过渡并在两帧后恢复；纯白等中性色板旋转后色值不变，不写内联变量、不触发整页样式重算。
 - 默认值在 `src/config/siteConfig.ts` 的 `themeColor.palette` 与 `themeColor.dynamicFlow` 修改；访客可在右上角「显示设置」面板切换六套色板和开关流光，选择持久化在本地。
 
 ### 对比度实测（全 160 步周期枚举验证）

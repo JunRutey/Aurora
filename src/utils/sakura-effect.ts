@@ -8,7 +8,7 @@
  * 博客交互差异：
  * - 完整花瓣固定为全部粒子的 35%，重生时保持原类别；
  * - 点击处以小圆形范围向外推开已有花瓣，不再额外撒花；
- * - 按住拖动保留原版的阵风；
+ * - 鼠标只要在页面上滑动就会带动阵风，不需要按住左键；
  * - 页面隐藏或系统开启“减少动态效果”时停止渲染。
  */
 
@@ -20,6 +20,7 @@ import {
 	normalizeSakuraSlider,
 	SAKURA_INTACT_RATIO,
 	SAKURA_PARTICLE_COUNT,
+	SAKURA_RUNNING_EVENT,
 	SAKURA_SETTINGS_EVENT,
 	type SakuraRuntimeSettings,
 } from "./sakura-settings";
@@ -249,6 +250,22 @@ function softFocus(
 	return small;
 }
 
+function resampleSprite(
+	source: HTMLCanvasElement,
+	width: number,
+	height: number,
+): HTMLCanvasElement {
+	const canvas = document.createElement("canvas");
+	canvas.width = width;
+	canvas.height = height;
+	const g = canvas.getContext("2d");
+	if (!g) throw new Error("Unable to create sakura resampled sprite context");
+	g.imageSmoothingEnabled = true;
+	g.imageSmoothingQuality = "high";
+	g.drawImage(source, 0, 0, width, height);
+	return canvas;
+}
+
 interface SakuraSprites {
 	petals: [front: HTMLCanvasElement, back: HTMLCanvasElement][];
 	flowers: HTMLCanvasElement[];
@@ -264,10 +281,15 @@ function getSprites(): SakuraSprites {
 	spriteCache = {
 		petals: [
 			[softFocus(front, 6), softFocus(back, 6)], // 远景柔焦
-			[front, back], // 中景清晰
+			// 中景清晰：预缩到接近实际绘制尺寸，避免每帧从 3x 大图高质量降采样
+			[resampleSprite(front, 300, 360), resampleSprite(back, 300, 360)],
 			[softFocus(front, 3.6), softFocus(back, 3.6)], // 近景微虚
 		],
-		flowers: [softFocus(flower, 6), flower, softFocus(flower, 3.4)],
+		flowers: [
+			softFocus(flower, 6),
+			resampleSprite(flower, 450, 450),
+			softFocus(flower, 3.4),
+		],
 	};
 	return spriteCache;
 }
@@ -338,6 +360,7 @@ let motionQuery: MediaQueryList | null = null;
 let currentSettings: SakuraRuntimeSettings = getDefaultSakuraSettings();
 let particles: SakuraParticle[] = [];
 let particlesReady = false;
+let lastNotifiedRunning: boolean | null = null;
 let width = 0;
 let height = 0;
 let devicePixelRatio = 1;
@@ -345,8 +368,7 @@ let rafId: number | null = null;
 let lastFrameTime = 0;
 let elapsed = 0;
 let gust = 0;
-let dragPointerId: number | null = null;
-let lastPointerX = 0;
+let lastPointerX: number | null = null;
 
 function normalizeRuntimeSettings(
 	input: Partial<SakuraRuntimeSettings> | undefined,
@@ -362,13 +384,20 @@ function normalizeRuntimeSettings(
 
 function updateSettingsDataset(): void {
 	if (!canvas) return;
+	const running = rafId !== null;
 	canvas.dataset.sakuraEnabled = String(currentSettings.enabled);
 	canvas.dataset.sakuraWind = String(currentSettings.wind);
 	canvas.dataset.sakuraFallSpeed = String(currentSettings.fallSpeed);
 	canvas.dataset.sakuraSourceFallSpeed = getSourceFallSpeed(
 		currentSettings.fallSpeed,
 	).toFixed(3);
-	canvas.dataset.sakuraRunning = String(rafId !== null);
+	canvas.dataset.sakuraRunning = String(running);
+	if (lastNotifiedRunning !== running) {
+		lastNotifiedRunning = running;
+		window.dispatchEvent(
+			new CustomEvent(SAKURA_RUNNING_EVENT, { detail: { running } }),
+		);
+	}
 }
 
 function updateCountDataset(): void {
@@ -399,7 +428,9 @@ function ensureCanvasSize(): void {
 	}
 	ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 	ctx.imageSmoothingEnabled = true;
-	ctx.imageSmoothingQuality = "high";
+	// 精灵已离线高质量绘制；主画布逐帧缩放用 low（双线性）即可，
+	// high 会在每帧对 85 个旋转精灵做昂贵的重采样并明显掉帧。
+	ctx.imageSmoothingQuality = "low";
 }
 
 function clearCanvas(): void {
@@ -545,7 +576,7 @@ function startLoop(): void {
 }
 
 function resetInteraction(): void {
-	dragPointerId = null;
+	lastPointerX = null;
 	gust = 0;
 }
 
@@ -565,6 +596,7 @@ function syncRunningState(): void {
 
 	canvas.style.visibility = "visible";
 	if (document.visibilityState === "hidden") {
+		resetInteraction();
 		stopLoop();
 		return;
 	}
@@ -579,7 +611,7 @@ function applySettings(
 	syncRunningState();
 }
 
-// ── 交互：点击推开 + 按住拖动造风 ─────────────────────────────────────────
+// ── 交互：点击推开 + 鼠标滑动造风 ─────────────────────────────────────────
 function handlePointerDown(event: PointerEvent): void {
 	if (
 		!currentSettings.enabled ||
@@ -594,30 +626,35 @@ function handlePointerDown(event: PointerEvent): void {
 	const result = pushSakuraParticles(particles, event.clientX, event.clientY);
 	canvas.dataset.sakuraLastPushAffected = String(result.affected);
 	canvas.dataset.sakuraLastPushRadius = String(result.radius);
-	if (dragPointerId === null) {
-		dragPointerId = event.pointerId;
-		lastPointerX = event.clientX;
-	}
-}
-
-function handlePointerMove(event: PointerEvent): void {
-	if (
-		!currentSettings.enabled ||
-		dragPointerId === null ||
-		event.pointerId !== dragPointerId
-	) {
-		return;
-	}
-	gust += (event.clientX - lastPointerX) * 2.2;
+	// 触屏没有悬停：按下后从该点开始累计拖动风向
 	lastPointerX = event.clientX;
 }
 
-function releasePointer(event: PointerEvent): void {
-	if (event.pointerId === dragPointerId) dragPointerId = null;
+function handlePointerMove(event: PointerEvent): void {
+	if (!currentSettings.enabled || !canAnimate()) return;
+	// 触屏没有悬停移动；只有按住拖动时才产生风
+	if (event.pointerType === "touch" && event.buttons === 0) return;
+	const previousX = lastPointerX;
+	lastPointerX = event.clientX;
+	if (previousX === null) return;
+	gust += (event.clientX - previousX) * 2.2;
+}
+
+function handlePointerCancel(): void {
+	lastPointerX = null;
+}
+
+function handlePointerUp(event: PointerEvent): void {
+	// 触屏抬手后清空参照点，避免之后换成鼠标时第一下移动产生跳变阵风
+	if (event.pointerType === "touch") lastPointerX = null;
+}
+
+function handlePointerLeave(event: PointerEvent): void {
+	if (event.pointerType !== "touch") lastPointerX = null;
 }
 
 function handleWindowBlur(): void {
-	dragPointerId = null;
+	lastPointerX = null;
 }
 
 function handleResize(): void {
@@ -652,7 +689,7 @@ export function initSakuraEffect(): void {
 	canvas = element;
 	ctx = context;
 	ctx.imageSmoothingEnabled = true;
-	ctx.imageSmoothingQuality = "high";
+	ctx.imageSmoothingQuality = "low";
 	motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 	currentSettings = normalizeRuntimeSettings(getStoredSakuraSettings());
 
@@ -662,8 +699,17 @@ export function initSakuraEffect(): void {
 		capture: true,
 	});
 	window.addEventListener("pointermove", handlePointerMove, { passive: true });
-	window.addEventListener("pointerup", releasePointer, { passive: true });
-	window.addEventListener("pointercancel", releasePointer, { passive: true });
+	window.addEventListener("pointerup", handlePointerUp, { passive: true });
+	window.addEventListener("pointercancel", handlePointerCancel, {
+		passive: true,
+	});
+	document.documentElement.addEventListener(
+		"pointerleave",
+		handlePointerLeave,
+		{
+			passive: true,
+		},
+	);
 	window.addEventListener("blur", handleWindowBlur);
 	window.addEventListener(SAKURA_SETTINGS_EVENT, handleSettingsEvent);
 	document.addEventListener("visibilitychange", handleVisibilityChange);

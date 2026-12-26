@@ -15,6 +15,7 @@ import {
 	updateMainGridCols,
 	updateSidebarComponentsVisibility,
 } from "@/utils/grid-layout-utils";
+import { initHoverMenus } from "@/utils/hover-menu-utils";
 import { initIconLoader } from "@/utils/icon-loader";
 import { initImageLoadFadeIn } from "@/utils/lqip-utils";
 import { initScroll } from "@/utils/scroll-utils";
@@ -44,6 +45,7 @@ export function initLayout(): void {
 		"theme-mode-panel",
 		"scheme-switch",
 	]);
+	initHoverMenus();
 
 	setupSwupTransitions();
 	registerContentOverflowListeners();

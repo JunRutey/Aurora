@@ -437,6 +437,16 @@
 	color: var(--deep-text);
 }
 
+/* 动态流光改色的那一帧屏蔽颜色过渡，避免整页过渡动画持续触发样式重算；
+   两帧后由 theme-flow 自行移除该标记，正常悬停与面板过渡随即恢复。 */
+:root[data-theme-flow-updating],
+:root[data-theme-flow-updating] *,
+:root[data-theme-flow-updating] *::before,
+:root[data-theme-flow-updating] *::after {
+	transition-duration: 0s !important;
+	transition-delay: 0s !important;
+}
+
 /* 实心主题色按钮：onPrimary 由色板求解/流光同步保持亮度，替换原本暗色下白字浅底的低对比组合 */
 .bg-\(--primary\).text-white {
 	color: var(--on-primary) !important;

@@ -5,17 +5,23 @@
  * 1. 只旋转强调色角色，页面背景、卡片、正文墨色不动；
  * 2. 保持相对亮度（WCAG relative luminance）不变，因此色板求解好的对比度不随流转失效；
  * 3. HSL 饱和度 < 0.06 的中性色不旋转；
- * 4. 40 秒一圈、每 2.25°（250ms，约 4 Hz）量化步进一次，而不是每帧刷新；
- * 5. 后台标签页（document.hidden）或系统开启“减少动态效果”时完全停止计时器。
+ * 4. 160 秒一圈、每 2.25°（1s，1 Hz）量化步进一次，而不是每帧刷新；
+ *    改色时短暂屏蔽颜色过渡，避免整页过渡动画把一次样式重算拖成连续重算；
+ * 5. 后台标签页（document.hidden）、系统开启“减少动态效果”或打开显示设置面板时停止计时器。
  */
 import { getSettingsCache } from "@/cache/settings-cache";
 import { siteConfig } from "@/config/siteConfig";
 import { getMeteorPalette } from "@/config/themePaletteConfig";
+import {
+	FLOATING_PANEL_CLOSE_EVENT,
+	FLOATING_PANEL_OPEN_EVENT,
+} from "./floating-panel-utils";
 import { getStoredPalette, syncBrowserThemeColor } from "./palette-utils";
+import { SAKURA_RUNNING_EVENT } from "./sakura-settings";
 
-export const FLOW_CYCLE_MS = 40_000;
+export const FLOW_CYCLE_MS = 160_000;
 export const FLOW_STEP_DEGREES = 2.25;
-export const FLOW_INTERVAL_MS = 250;
+export const FLOW_INTERVAL_MS = 1_000;
 const NEUTRAL_SATURATION = 0.06;
 const BISECTION_STEPS = 12;
 
@@ -36,6 +42,19 @@ const FLOWED_STYLE_PROPS = [
 
 function clampByte(value: number): number {
 	return Math.min(255, Math.max(0, Math.round(value)));
+}
+
+/** 计算样式会把 #FFFFFF 规范化成 #fff，比较前统一成可比较的 6 位大写形式。 */
+function normalizeComparableToken(value: string): string {
+	const normalized = value.trim().toUpperCase();
+	if (/^#[0-9A-F]{3}$/.test(normalized)) {
+		return `#${normalized
+			.slice(1)
+			.split("")
+			.map((channel) => channel + channel)
+			.join("")}`;
+	}
+	return normalized;
 }
 
 function hexToRgb(hex: string): Rgb {
@@ -157,6 +176,9 @@ let timer: ReturnType<typeof setInterval> | undefined;
 let startedAt = 0;
 let accumulatedMs = 0;
 let lastAppliedShift = -1;
+let flowOverridesActive = false;
+let batchFrameA: number | null = null;
+let batchFrameB: number | null = null;
 
 function prefersReducedMotion(): boolean {
 	return (
@@ -168,17 +190,49 @@ function prefersReducedMotion(): boolean {
 function clearFlowOverrides(): void {
 	if (typeof document === "undefined") return;
 	const root = document.documentElement;
+	cancelFlowBatchRelease();
 	for (const prop of FLOWED_STYLE_PROPS) {
 		root.style.removeProperty(prop);
 	}
+	delete root.dataset.themeFlow;
+	delete root.dataset.themeFlowUpdating;
 	lastAppliedShift = -1;
+	flowOverridesActive = false;
 	syncBrowserThemeColor();
+}
+
+function cancelFlowBatchRelease(): void {
+	if (batchFrameA !== null) {
+		cancelAnimationFrame(batchFrameA);
+		batchFrameA = null;
+	}
+	if (batchFrameB !== null) {
+		cancelAnimationFrame(batchFrameB);
+		batchFrameB = null;
+	}
+}
+
+/**
+ * 改色那一帧用 data-theme-flow-updating 临时关闭颜色过渡；
+ * 等新计算样式至少提交一帧后再恢复，避免 CSS 过渡在每次改色后继续
+ * 逐帧重算整页样式。正常情况下悬停、面板等过渡不受影响。
+ */
+function scheduleFlowBatchRelease(): void {
+	cancelFlowBatchRelease();
+	batchFrameA = requestAnimationFrame(() => {
+		batchFrameA = null;
+		batchFrameB = requestAnimationFrame(() => {
+			batchFrameB = null;
+			delete document.documentElement.dataset.themeFlowUpdating;
+		});
+	});
 }
 
 function applyShift(shift: number): void {
 	if (typeof document === "undefined") return;
 	const palette = getMeteorPalette(getStoredPalette());
-	const tokens = document.documentElement.classList.contains("dark")
+	const rootElement = document.documentElement;
+	const tokens = rootElement.classList.contains("dark")
 		? palette.dark
 		: palette.light;
 
@@ -195,17 +249,38 @@ function applyShift(shift: number): void {
 	const secondary = rotateHueKeepingLuminance(tokens.secondary, shift);
 	const tertiary = rotateHueKeepingLuminance(tokens.tertiary, shift);
 
-	const root = document.documentElement.style;
-	root.setProperty("--primary", primary);
-	root.setProperty("--on-primary", onPrimary);
-	root.setProperty("--primary-container", primaryContainer);
-	root.setProperty("--on-primary-container", onPrimaryContainer);
-	root.setProperty("--btn-regular-bg", primaryContainer);
-	root.setProperty("--btn-content", onPrimaryContainer);
-	root.setProperty("--secondary", secondary);
-	root.setProperty("--tertiary", tertiary);
-	root.setProperty("--hue", String(Math.round(rgbToHsl(hexToRgb(primary))[0])));
 	lastAppliedShift = shift;
+
+	const nextValues: [string, string][] = [
+		["--primary", primary],
+		["--on-primary", onPrimary],
+		["--primary-container", primaryContainer],
+		["--on-primary-container", onPrimaryContainer],
+		["--btn-regular-bg", primaryContainer],
+		["--btn-content", onPrimaryContainer],
+		["--secondary", secondary],
+		["--tertiary", tertiary],
+		["--hue", String(Math.round(rgbToHsl(hexToRgb(primary))[0]))],
+	];
+
+	// 纯白等中性色板旋转后色值不变：不写内联变量，也就不触发整页样式重算。
+	const computed = getComputedStyle(rootElement);
+	const changed = nextValues.filter(([prop, value]) => {
+		const inline = rootElement.style.getPropertyValue(prop).trim();
+		const current = inline || computed.getPropertyValue(prop).trim();
+		return (
+			normalizeComparableToken(current) !== normalizeComparableToken(value)
+		);
+	});
+	if (changed.length === 0) return;
+
+	rootElement.dataset.themeFlowUpdating = "";
+	for (const [prop, value] of changed) {
+		rootElement.style.setProperty(prop, value);
+	}
+	rootElement.dataset.themeFlow = "on";
+	flowOverridesActive = true;
+	scheduleFlowBatchRelease();
 }
 
 function currentShift(): number {
@@ -216,12 +291,30 @@ function currentShift(): number {
 }
 
 function canRun(): boolean {
+	const settingsPanel =
+		typeof document === "undefined"
+			? null
+			: document.getElementById("display-setting");
+	const settingsPanelOpen =
+		settingsPanel !== null &&
+		!settingsPanel.classList.contains("float-panel-closed");
+	const sakuraCanvas =
+		typeof document === "undefined"
+			? null
+			: document.getElementById("sakura-effect");
+	// 樱花逐帧动画运行时暂停后台强调色流转：一次改色会让整页样式重算约数十毫秒，
+	// 两者同时运行会让花瓣周期性掉帧。关闭樱花（默认关闭）后流光会自动恢复。
+	const sakuraAnimating =
+		sakuraCanvas instanceof HTMLCanvasElement &&
+		sakuraCanvas.dataset.sakuraRunning === "true";
 	return (
 		initialized &&
 		flowEnabled &&
 		typeof document !== "undefined" &&
 		document.visibilityState !== "hidden" &&
-		!prefersReducedMotion()
+		!prefersReducedMotion() &&
+		!settingsPanelOpen &&
+		!sakuraAnimating
 	);
 }
 
@@ -238,7 +331,7 @@ function stopTimer(): void {
 
 function tick(): void {
 	if (!canRun()) {
-		stopTimer();
+		syncFlowState();
 		return;
 	}
 	const shift = currentShift();
@@ -254,10 +347,12 @@ function syncFlowState(): void {
 		timer = setInterval(tick, FLOW_INTERVAL_MS);
 	} else if (!shouldRun && timer !== undefined) {
 		stopTimer();
-		if (!flowEnabled || prefersReducedMotion()) {
-			accumulatedMs = 0;
-			clearFlowOverrides();
-		}
+	}
+	if (!shouldRun) {
+		if (!flowEnabled || prefersReducedMotion()) accumulatedMs = 0;
+		// 在设置面板打开、樱花运行等暂停期间撤掉内联色值，
+		// 确保此时切换色板/深浅模式能立即显示新色板的原始强调色。
+		if (flowOverridesActive) clearFlowOverrides();
 	}
 }
 
@@ -288,8 +383,14 @@ export function initThemeFlow(): void {
 		motionQuery.addListener(handleEnvironmentChange);
 	}
 	document.addEventListener("visibilitychange", handleEnvironmentChange);
+	document.addEventListener(FLOATING_PANEL_OPEN_EVENT, handleEnvironmentChange);
+	document.addEventListener(
+		FLOATING_PANEL_CLOSE_EVENT,
+		handleEnvironmentChange,
+	);
+	window.addEventListener(SAKURA_RUNNING_EVENT, handleEnvironmentChange);
 
-	// 深/浅色类名或色板变化时立即按新色板重算一次，避免等下一个 250ms 台阶时出现旧色闪烁。
+	// 深/浅色类名或色板变化时立即按新色板重算一次，避免等下一个刻度时出现旧色闪烁。
 	const html = document.documentElement;
 	let lastPalette = html.dataset.palette;
 	let lastDark = html.classList.contains("dark");
