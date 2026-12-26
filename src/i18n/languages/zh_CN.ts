@@ -99,6 +99,10 @@ export const zh_CN: Translation = {
 	[Key.themeColor]: "主题色相",
 	[Key.dynamicFlow]: "动态流光",
 	[Key.dynamicFlowDesc]: "主题色彩缓慢流转，保持明暗对比",
+	[Key.glassEffect]: "毛玻璃通透",
+	[Key.glassEffectDesc]: "卡片与导航栏半透明模糊",
+	[Key.glassBlur]: "模糊强度",
+	[Key.glassCardOpacity]: "卡片通透度",
 
 	[Key.lightMode]: "亮色",
 	[Key.darkMode]: "暗色",
@@ -367,9 +371,6 @@ export const zh_CN: Translation = {
 	[Key.cardFollowTheme]: "卡片跟随主题色",
 
 	// 文章布局
-	[Key.postListLayout]: "文章布局",
-	[Key.postListLayoutList]: "列表",
-	[Key.postListLayoutGrid]: "网格",
 
 	// 打赏页面
 	[Key.sponsor]: "打赏",

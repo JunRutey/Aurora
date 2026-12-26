@@ -102,6 +102,10 @@ export const ru: Translation = {
 	[Key.themeColor]: "Цвет темы",
 	[Key.dynamicFlow]: "Динамический поток",
 	[Key.dynamicFlowDesc]: "Плавное изменение акцентов с сохранением контраста",
+	[Key.glassEffect]: "Матовое стекло",
+	[Key.glassEffectDesc]: "Полупрозрачное размытие карточек и панели",
+	[Key.glassBlur]: "Сила размытия",
+	[Key.glassCardOpacity]: "Непрозрачность карточек",
 
 	[Key.lightMode]: "Светлая",
 	[Key.darkMode]: "Тёмная",
@@ -378,9 +382,6 @@ export const ru: Translation = {
 	[Key.cardFollowTheme]: "Карточки跟随主题色",
 
 	// Макет списка сообщений
-	[Key.postListLayout]: "Макет списка сообщений",
-	[Key.postListLayoutList]: "Список",
-	[Key.postListLayoutGrid]: "Сетка",
 
 	// Страница спонсоров
 	[Key.sponsor]: "Спонсор",

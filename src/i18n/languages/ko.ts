@@ -101,6 +101,10 @@ export const ko: Translation = {
 	[Key.themeColor]: "테마 색상",
 	[Key.dynamicFlow]: "다이낵믹 플로우",
 	[Key.dynamicFlowDesc]: "명암 대비를 유지하며 테마 강조색이 천천히 순환",
+	[Key.glassEffect]: "유리 효과",
+	[Key.glassEffectDesc]: "카드와 내비게이션 반투명 흐림",
+	[Key.glassBlur]: "흐림 강도",
+	[Key.glassCardOpacity]: "카드 불투명도",
 
 	[Key.lightMode]: "라이트",
 	[Key.darkMode]: "다크",
@@ -375,9 +379,6 @@ export const ko: Translation = {
 	[Key.cardFollowTheme]: "카드 테마 색상 따르기",
 
 	// Post List Layout
-	[Key.postListLayout]: "게시글 목록 레이아웃",
-	[Key.postListLayoutList]: "목록형",
-	[Key.postListLayoutGrid]: "격자형",
 
 	// Sponsor Page
 	[Key.sponsor]: "후원",

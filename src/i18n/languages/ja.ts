@@ -102,6 +102,10 @@ export const ja: Translation = {
 	[Key.dynamicFlow]: "ダイナミックフロー",
 	[Key.dynamicFlowDesc]:
 		"テーマのアクセントカラーがコントラストを保ちながら緩やかに変化",
+	[Key.glassEffect]: "すりガラス",
+	[Key.glassEffectDesc]: "カードとナビゲーションを半透明ぼかし",
+	[Key.glassBlur]: "ぼかし強度",
+	[Key.glassCardOpacity]: "カードの不透明度",
 
 	[Key.lightMode]: "ライト",
 	[Key.darkMode]: "ダーク",
@@ -375,9 +379,6 @@ export const ja: Translation = {
 	[Key.cardFollowTheme]: "カードのテーマカラー追随",
 
 	// 投稿リストレイアウト
-	[Key.postListLayout]: "投稿リストレイアウト",
-	[Key.postListLayoutList]: "リスト",
-	[Key.postListLayoutGrid]: "グリッド",
 
 	// スポンサーページ
 	[Key.sponsor]: "スポンサー",

@@ -2,6 +2,7 @@ import {
 	registerContentOverflowListeners,
 	scheduleContentOverflowEnhancements,
 } from "@/utils/content-overflow-utils";
+import { initColumnScrollIsolation } from "@/utils/column-scroll-utils";
 import {
 	initializeFloatingPanels,
 	setClickOutsideToClose,
@@ -43,6 +44,7 @@ export function initLayout(): void {
 
 	setupSwupTransitions();
 	registerContentOverflowListeners();
+	initColumnScrollIsolation();
 	refreshSidebarStickyState();
 	initScroll();
 	initTouchCodeCopyReveal();

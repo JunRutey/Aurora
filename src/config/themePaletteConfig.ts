@@ -1,8 +1,13 @@
-// Meteor 六套求解配色（移植自 Meteor 的 MeteorPalettes.kt，色值经 WCAG 对比度求解，请勿手改单个色值）
+// 六套求解配色（前五套移植自 Meteor 的 MeteorPalettes.kt，纯白为中性极简配色；色值经 WCAG 对比度求解，请勿手改单个色值）
 // 预览色取浅色方案的 primary / secondary / tertiary，与 Meteor 的选择器一致。
 
 export type MeteorPaletteId =
-	"mist-blue" | "coral-dawn" | "forest" | "dusk-violet" | "ocean" | "ink-gold";
+	| "mist-blue"
+	| "coral-dawn"
+	| "forest"
+	| "dusk-violet"
+	| "ocean"
+	| "pure-white";
 
 export interface ThemeSchemeTokens {
 	primary: string;
@@ -278,51 +283,51 @@ export const meteorPalettes: readonly MeteorPalette[] = [
 		},
 	},
 	{
-		id: "ink-gold",
-		name: "墨金",
+		id: "pure-white",
+		name: "纯白",
 		light: {
-			primary: "#445874",
+			primary: "#1F1F1F",
 			onPrimary: "#FFFFFF",
-			primaryContainer: "#D9E3F2",
-			onPrimaryContainer: "#1C3354",
-			secondary: "#8F6D2A",
+			primaryContainer: "#EBEBEB",
+			onPrimaryContainer: "#1A1A1A",
+			secondary: "#3D3D3D",
 			onSecondary: "#FFFFFF",
-			secondaryContainer: "#F2EAD9",
-			onSecondaryContainer: "#54411C",
-			tertiary: "#3B7D72",
+			secondaryContainer: "#F0F0F0",
+			onSecondaryContainer: "#262626",
+			tertiary: "#595959",
 			onTertiary: "#FFFFFF",
-			tertiaryContainer: "#D9F2EE",
-			onTertiaryContainer: "#1C544B",
-			background: "#FCFBFB",
-			onBackground: "#3B311C",
+			tertiaryContainer: "#F5F5F5",
+			onTertiaryContainer: "#333333",
+			background: "#FFFFFF",
+			onBackground: "#1F1F1F",
 			surface: "#FFFFFF",
-			onSurface: "#3B311C",
-			surfaceVariant: "#F4F3F0",
-			onSurfaceVariant: "#73684D",
-			outline: "#A89F8A",
-			outlineVariant: "#E8E2D4",
+			onSurface: "#1F1F1F",
+			surfaceVariant: "#F5F5F5",
+			onSurfaceVariant: "#525252",
+			outline: "#8C8C8C",
+			outlineVariant: "#E0E0E0",
 		},
 		dark: {
-			primary: "#9CB7DE",
-			onPrimary: "#142134",
-			primaryContainer: "#2B3E5A",
-			onPrimaryContainer: "#D9E3F2",
-			secondary: "#DEC89C",
-			onSecondary: "#342914",
-			secondaryContainer: "#5A4A2B",
-			onSecondaryContainer: "#F2EAD9",
-			tertiary: "#9CDED3",
-			onTertiary: "#14342E",
-			tertiaryContainer: "#2B5A52",
-			onTertiaryContainer: "#E5F6F3",
-			background: "#1C180F",
-			onBackground: "#F0EDE6",
-			surface: "#241F14",
-			onSurface: "#F0EDE6",
-			surfaceVariant: "#37301F",
-			onSurfaceVariant: "#C8C0AC",
-			outline: "#A0967E",
-			outlineVariant: "#504630",
+			primary: "#FFFFFF",
+			onPrimary: "#141414",
+			primaryContainer: "#333333",
+			onPrimaryContainer: "#F5F5F5",
+			secondary: "#D4D4D4",
+			onSecondary: "#141414",
+			secondaryContainer: "#2B2B2B",
+			onSecondaryContainer: "#EBEBEB",
+			tertiary: "#B8B8B8",
+			onTertiary: "#141414",
+			tertiaryContainer: "#262626",
+			onTertiaryContainer: "#DEDEDE",
+			background: "#0D0D0D",
+			onBackground: "#F2F2F2",
+			surface: "#141414",
+			onSurface: "#F2F2F2",
+			surfaceVariant: "#1F1F1F",
+			onSurfaceVariant: "#BDBDBD",
+			outline: "#8C8C8C",
+			outlineVariant: "#333333",
 		},
 	},
 ];

@@ -10,7 +10,7 @@
 ![Node](https://img.shields.io/badge/Node.js-24+-green)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**🌐 [在线访问](https://lolicute.ccwu.cc/)**
+**🌐 [在线访问](https://aurora-go.ccwu.cc/)**
 
 </div>
 
@@ -245,7 +245,7 @@ pnpm preview
 - **DNS 托管：** [Cloudflare](https://www.cloudflare.com) — DNS 解析与安全防护
 
 ### 访问地址
-- **博客主页：** https://lolicute.ccwu.cc/
+- **博客主页：** https://aurora-go.ccwu.cc/
 - **评论服务：** https://luoliloli.ccwu.cc/
 - **评论管理面板：** https://luoliloli.ccwu.cc/ui
 - **Umami 仪表板：** https://cloud.umami.is/share/Qpo5oYVQZZZsodHO

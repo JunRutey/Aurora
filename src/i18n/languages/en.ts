@@ -102,6 +102,10 @@ export const en: Translation = {
 	[Key.themeColor]: "Theme Color",
 	[Key.dynamicFlow]: "Dynamic Flow",
 	[Key.dynamicFlowDesc]: "Theme accents drift slowly while preserving contrast",
+	[Key.glassEffect]: "Glassmorphism",
+	[Key.glassEffectDesc]: "Translucent blur on cards and navbar",
+	[Key.glassBlur]: "Blur strength",
+	[Key.glassCardOpacity]: "Card opacity",
 
 	[Key.lightMode]: "Light",
 	[Key.darkMode]: "Dark",
@@ -377,9 +381,6 @@ export const en: Translation = {
 	[Key.cardFollowTheme]: "Card Follow Theme Color",
 
 	// Post List Layout
-	[Key.postListLayout]: "Post List Layout",
-	[Key.postListLayoutList]: "List",
-	[Key.postListLayoutGrid]: "Grid",
 
 	// Sponsor Page
 	[Key.sponsor]: "Sponsor",

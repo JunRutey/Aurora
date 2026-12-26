@@ -28,7 +28,7 @@ export type SiteConfig = {
 	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko" | "es";
 
 	themeColor: {
-		/** Meteor 六套配色 id（mist-blue / coral-dawn / forest / dusk-violet / ocean / ink-gold） */
+		/** 六套配色 id（mist-blue / coral-dawn / forest / dusk-violet / ocean / pure-white） */
 		palette?: MeteorPaletteId;
 		/** 动态流光默认开关（强调色保亮度缓慢流转，可在显示设置中切换） */
 		dynamicFlow?: boolean;
@@ -105,10 +105,6 @@ export type SiteConfig = {
 
 	// 文章列表布局配置
 	postListLayout: {
-		defaultMode: "list" | "grid"; // 默认布局模式：list=列表模式，grid=网格模式
-		mobileDefaultMode?: "list" | "grid"; // 移动端默认布局模式（视口宽度<780px时使用），不设置则跟随 defaultMode
-		// 列表模式下封面图的位置："right"=右侧（默认），"left"=左侧。网格模式封面固定在顶部，不受此项影响
-		coverPosition?: "left" | "right";
 		descriptionLines?: number; // 文章简介显示行数，设为 0 则不截断，默认 2
 		showStatsIcons?: boolean; // 文章卡片底部统计是否显示图标
 		// 标签显示位置："meta"=跟随元数据行（默认），"bottom"=卡片底部独立一行（将替换stats显示，二者只能选其一）
@@ -131,7 +127,6 @@ export type SiteConfig = {
 			showReadingTime?: boolean; // 是否显示阅读时间
 		};
 		grid: {
-			// 网格布局配置，仅在 defaultMode 为 "grid" 或允许切换布局时生效
 			// 是否开启瀑布流布局
 			masonry: boolean;
 			// 网格模式卡片最小宽度(px)，浏览器根据容器宽度自动计算列数，默认 320

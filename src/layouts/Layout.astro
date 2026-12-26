@@ -312,14 +312,21 @@ const atomUrl = new URL("atom.xml", siteBaseUrl).toString();
       defaultFollowTheme: siteConfig.card?.followTheme ?? false,
     }}>
       (function() {
+        var root = document.documentElement;
         var getSetting = window.__cache && window.__cache.settings
           ? function(k, fb) { return window.__cache.settings.getTyped(k, fb); }
           : function(k, fb) {
               var v = localStorage.getItem(k);
               return v !== null ? (typeof fb === "boolean" ? v === "true" : v) : fb;
             };
+        var glassEnabled = getSetting("glassEnabled", true);
+        var glassBlur = Number(getSetting("glassBlur", 16));
+        var glassOpacity = Number(getSetting("glassCardOpacity", 0.66));
+        root.dataset.glass = glassEnabled ? "on" : "off";
+        if (Number.isFinite(glassBlur)) root.style.setProperty("--glass-blur", Math.min(24, Math.max(0, glassBlur)) + "px");
+        if (Number.isFinite(glassOpacity)) root.style.setProperty("--glass-card-opacity", String(Math.min(1, Math.max(0.3, glassOpacity))));
         if (getSetting("cardBorderEnabled", defaultBorder)) {
-          document.documentElement.classList.add("enable-card-border");
+          root.classList.add("enable-card-border");
         }
         if (getSetting("cardFollowThemeEnabled", defaultFollowTheme)) {
           document.body.classList.add("card-follow-theme-hue");

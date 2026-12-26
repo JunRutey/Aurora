@@ -22,7 +22,7 @@ const DISABLED_SETTINGS: DisplaySettingsConfig = {
 	enable: false,
 	themeColorSwitchable: false,
 	dynamicFlowSwitchable: false,
-	layoutSwitchable: false,
+	glassSwitchable: false,
 	cardBorderSwitchable: false,
 	cardFollowThemeSwitchable: false,
 };

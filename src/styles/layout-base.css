@@ -66,6 +66,43 @@
     }
   }
 
+  /* 桌面三栏滚动隔离：左右侧栏各自成为独立滚动列，文章列仍走文档滚动。
+     overscroll-behavior: contain 防止侧栏滚到边界后带动文章列；
+     内容不足以滚动时由 column-scroll-utils 阻止滚轮穿透。 */
+  @media (min-width: 1280px) {
+    body:not(.immersive-reading) #left-sidebar,
+    body:not(.immersive-reading) #right-sidebar {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      max-height: calc(100vh - 5.5rem - 1rem);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+      padding-right: 0.25rem;
+      transition: top 0.2s ease-out;
+    }
+
+    .dark body:not(.immersive-reading) #left-sidebar,
+    .dark body:not(.immersive-reading) #right-sidebar {
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    body:not(.immersive-reading).dynamic-navbar.dynamic-navbar-hidden #left-sidebar,
+    body:not(.immersive-reading).dynamic-navbar.dynamic-navbar-hidden #right-sidebar {
+      top: 0.5rem;
+      max-height: calc(100vh - 1rem);
+    }
+
+    /* 侧栏内部的 sticky 组件相对侧栏自身滚动区吸顶，不再按视口 5.5rem 偏移 */
+    body:not(.immersive-reading) #left-sidebar-sticky,
+    body:not(.immersive-reading) #right-sidebar-sticky {
+      top: 0.5rem !important;
+    }
+  }
+
   #content-panel-inner > .site-footer {
     width: calc(100% - 1rem);
     margin-inline: auto;
@@ -134,6 +171,14 @@
   body.dynamic-navbar.dynamic-navbar-hidden #left-sidebar-sticky,
   body.dynamic-navbar.dynamic-navbar-hidden #right-sidebar-sticky {
     top: 1rem !important;
+  }
+
+  /* 桌面三栏下由上层规则接管 sticky 偏移 */
+  @media (min-width: 1280px) {
+    body:not(.immersive-reading) #left-sidebar-sticky,
+    body:not(.immersive-reading) #right-sidebar-sticky {
+      top: 0.5rem !important;
+    }
   }
 }
 

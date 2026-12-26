@@ -8,6 +8,7 @@
 @import './categories.css';
 @import './layout-base.css';
 @import './theme-palettes.css';
+@import './glass-theme.css';
 
 @plugin '@tailwindcss/typography';
 
@@ -173,7 +174,8 @@ html {
     /* 导航栏主题切换保护 - 仅在非 View Transitions 模式下禁用过渡 */
     .is-theme-transitioning:not(.use-view-transition) #navbar > div,
     .is-theme-transitioning:not(.use-view-transition) #navbar[data-transparent-mode] > div,
-    .is-theme-transitioning:not(.use-view-transition) #navbar[data-transparent-mode].scrolled > div {
+    .is-theme-transitioning:not(.use-view-transition) #navbar[data-transparent-mode].scrolled > div,
+    .is-theme-transitioning:not(.use-view-transition) #navbar > div::before {
         transition: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -440,31 +442,6 @@ html {
 /* 浅色模式：使用更浅的主题色且完全不透明 */
 :root:not(.dark) .custom-md spoiler {
   --_spoiler-mask: color-mix(in oklch, var(--primary) 55%, white 45%);
-}
-
-/* 文章列表布局切换样式 */
-.post-list-layout-switch {
-  @apply flex items-center gap-2 mb-6 p-3 bg-(--card-bg) rounded-lg border border-(--line-divider);
-}
-
-.post-list-layout-switch span {
-   @apply text-sm text-(--content-meta);
-}
-
-.post-list-layout-switch .layout-buttons {
-  @apply flex gap-1;
-}
-
-.post-list-layout-switch button {
-  @apply px-3 py-1.5 text-sm rounded-md transition-colors;
-}
-
-.post-list-layout-switch button.active {
-  @apply bg-(--primary) text-white;
-}
-
-.post-list-layout-switch button:not(.active) {
-  @apply bg-(--btn-regular-bg) text-(--btn-content) hover:bg-(--btn-regular-bg-hover);
 }
 
 /* 网格模式下的文章卡片样式调整 */

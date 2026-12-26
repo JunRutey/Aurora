@@ -24,7 +24,7 @@ const hasDisplaySettings =
 	isDisplaySettingsEnabled &&
 	(displaySettingsConfig.themeColorSwitchable ||
 		displaySettingsConfig.dynamicFlowSwitchable ||
-		displaySettingsConfig.layoutSwitchable ||
+		displaySettingsConfig.glassSwitchable ||
 		displaySettingsConfig.cardBorderSwitchable ||
 		displaySettingsConfig.cardFollowThemeSwitchable);
 
@@ -84,7 +84,7 @@ const logoVariants = await Promise.all(
 );
 ---
 
-<div id="navbar" class="z-50" style="--navbar-glass-blur: 0px;" data-transparent-mode="none" data-full-width={navbarWidthFull}>
+<div id="navbar" class="z-50" style="--navbar-glass-blur: var(--glass-blur, 16px);" data-transparent-mode="none" data-full-width={navbarWidthFull}>
     <div class:list={[className, "overflow-visible! h-18 px-4"]}>
         <div class="mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[auto_minmax(0,1fr)_auto] items-center">
             <a href={url('/')} class="btn-plain scale-animation rounded-lg h-13 px-3 md:px-5 font-bold active:scale-95">

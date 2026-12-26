@@ -1,0 +1,57 @@
+/* 毛玻璃通透主题：静态主题柔光 + 半透明卡片 / 导航栏 / 浮动面板模糊采样
+ * 不引入壁纸、视频、canvas 或水波纹；柔光完全由当前色板强调色生成，随动态流光缓慢变化。 */
+
+:root[data-palette] {
+	--glass-blur: 16px;
+	--glass-card-opacity: 0.66;
+	--glass-saturate: 1.35;
+	--ambient-strength: 0.14;
+	--glass-highlight: rgba(255, 255, 255, 0.68);
+	--glass-hairline: rgba(0, 0, 0, 0.06);
+	--glass-border: rgba(255, 255, 255, 0.55);
+	--glass-shadow: 0 8px 30px rgba(20, 30, 50, 0.07);
+	--card-bg-transparent: color-mix(in srgb, var(--card-bg) calc(var(--glass-card-opacity) * 100%), transparent);
+	--float-panel-bg-transparent: color-mix(in srgb, var(--float-panel-bg) min(100%, calc(var(--glass-card-opacity) * 100% + 16%)), transparent);
+	--navbar-bg-transparent: color-mix(in srgb, var(--card-bg) min(100%, calc(var(--glass-card-opacity) * 100% + 10%)), transparent);
+
+	background-color: var(--page-bg);
+}
+
+:root.dark[data-palette] {
+	--ambient-strength: 0.2;
+	--glass-highlight: rgba(255, 255, 255, 0.1);
+	--glass-hairline: rgba(255, 255, 255, 0.1);
+	--glass-border: rgba(255, 255, 255, 0.12);
+	--glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.32);
+}
+
+/* 静态柔和色晕：给 backdrop-filter 提供可采样的层次，纯 CSS、零外部资源 */
+:root[data-palette]:not([data-glass="off"]) body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		radial-gradient(46rem 34rem at 12% 6%, color-mix(in srgb, var(--primary) calc(var(--ambient-strength) * 100%), transparent), transparent 72%),
+		radial-gradient(42rem 32rem at 88% 22%, color-mix(in srgb, var(--secondary) calc(var(--ambient-strength) * 85%), transparent), transparent 72%),
+		radial-gradient(50rem 38rem at 50% 92%, color-mix(in srgb, var(--tertiary) calc(var(--ambient-strength) * 75%), transparent), transparent 72%);
+}
+
+/* 卡片、按钮卡片、下拉与浮动面板统一毛玻璃 */
+:root[data-palette]:not([data-glass="off"]) .card-base,
+:root[data-palette]:not([data-glass="off"]) .card-base-transparent,
+:root[data-palette]:not([data-glass="off"]) .btn-card,
+:root[data-palette]:not([data-glass="off"]) .float-panel,
+:root[data-palette]:not([data-glass="off"]) .dropdown-content {
+	background-color: var(--card-bg-transparent);
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+}
+
+:root[data-palette]:not([data-glass="off"]) .float-panel,
+:root[data-palette]:not([data-glass="off"]) .dropdown-content {
+	background-color: var(--float-panel-bg-transparent);
+}

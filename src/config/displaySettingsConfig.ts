@@ -8,7 +8,7 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		enable: true,
 		themeColorSwitchable: true,
 		dynamicFlowSwitchable: true,
-		layoutSwitchable: true,
+		glassSwitchable: true,
 		cardBorderSwitchable: true,
 		cardFollowThemeSwitchable: true,
 	});

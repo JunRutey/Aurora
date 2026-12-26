@@ -1,15 +1,48 @@
-/* 纯色主题导航栏样式（无壁纸透明态，实色卡片底减少模糊采样开销） */
+/* 毛玻璃导航栏样式：底色半透明 + 独立 ::before 模糊层，避免祖先 backdrop root 截断下拉面板模糊 */
 
 @reference "tailwindcss";
 
+@property --navbar-surface-blur {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 #navbar > div {
-	background-color: var(--card-bg);
-	border: 1px solid var(--line-divider);
+	position: relative;
+	background-color: var(--navbar-bg-transparent);
+	border: 1px solid var(--glass-border);
 	border-radius: 0 0 0.75rem 0.75rem;
+	--navbar-surface-blur: var(--glass-blur, 16px);
 	transition:
-		background-color 0.2s ease,
-		border-color 0.2s ease,
-		box-shadow 0.2s ease;
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		box-shadow 0.3s ease,
+		--navbar-surface-blur 0.3s ease;
+}
+
+/* 模糊层挂在 ::before（z-index:-1）：导航栏底色之上、内容之下，
+   且不会让 #navbar > div 成为 backdrop root，内部下拉/浮动面板仍可采样真实页面。 */
+#navbar > div::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	backdrop-filter: blur(var(--navbar-surface-blur, 0px)) saturate(var(--glass-saturate, 1.35));
+	-webkit-backdrop-filter: blur(var(--navbar-surface-blur, 0px)) saturate(var(--glass-saturate, 1.35));
+}
+
+:root[data-palette]:not([data-glass="off"]) #navbar > div {
+	box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 0 var(--glass-hairline);
+}
+
+:root[data-palette][data-glass="off"] #navbar > div {
+	background-color: var(--card-bg);
+	border-color: var(--line-divider);
+	--navbar-surface-blur: 0px;
+	box-shadow: none;
 }
 
 #navbar {

@@ -3,12 +3,26 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { onMount } from "svelte";
 import { getSetting, setSetting } from "@/cache/settings-cache";
-import Icon from "@/components/common/Icon.svelte";
-import { displaySettingsConfig, siteConfig } from "@/config";
+import { displaySettingsConfig } from "@/config";
 import {
 	type MeteorPaletteId,
 	meteorPalettes,
 } from "@/config/themePaletteConfig";
+import {
+	DEFAULT_GLASS_BLUR,
+	DEFAULT_GLASS_CARD_OPACITY,
+	DEFAULT_GLASS_ENABLED,
+	getStoredGlassBlur,
+	getStoredGlassCardOpacity,
+	getStoredGlassEnabled,
+	MAX_GLASS_BLUR,
+	MAX_GLASS_CARD_OPACITY,
+	MIN_GLASS_BLUR,
+	MIN_GLASS_CARD_OPACITY,
+	setGlassBlur,
+	setGlassCardOpacity,
+	setGlassEnabled,
+} from "@/utils/glass-utils";
 import {
 	getDefaultPalette,
 	getStoredPalette,
@@ -30,39 +44,36 @@ import {
 
 const defaultPalette = getDefaultPalette();
 const defaultFlow = getDefaultDynamicFlow();
-const defaultPostLayout = siteConfig.postListLayout.defaultMode;
-const mobileDefaultLayout =
-	siteConfig.postListLayout.mobileDefaultMode || defaultPostLayout;
 
 const showPalette = displaySettingsConfig.themeColorSwitchable;
 const showFlow = displaySettingsConfig.dynamicFlowSwitchable;
-const allowLayoutSwitch = displaySettingsConfig.layoutSwitchable;
+const showGlass = displaySettingsConfig.glassSwitchable;
 const isCardBorderSwitchable = displaySettingsConfig.cardBorderSwitchable;
 const isCardFollowThemeSwitchable =
 	displaySettingsConfig.cardFollowThemeSwitchable;
 
 let palette = $state<MeteorPaletteId>(defaultPalette);
 let flowEnabled = $state(defaultFlow);
-let currentLayout = $state<"list" | "grid">(defaultPostLayout);
-let isMobileWidth = $state(false);
-let isSwitching = $state(false);
+let glassEnabled = $state(DEFAULT_GLASS_ENABLED);
+let glassBlur = $state(DEFAULT_GLASS_BLUR);
+let glassCardOpacity = $state(DEFAULT_GLASS_CARD_OPACITY);
 let cardBorderEnabled = $state(false);
 let cardFollowThemeEnabled = $state(false);
 
-const effectiveDefaultLayout = $derived(
-	isMobileWidth ? mobileDefaultLayout : defaultPostLayout,
-);
 const hasAnyContent = $derived(
 	showPalette ||
 		showFlow ||
-		allowLayoutSwitch ||
+		showGlass ||
 		isCardBorderSwitchable ||
 		isCardFollowThemeSwitchable,
 );
 const isDefault = $derived(
 	(!showPalette || palette === defaultPalette) &&
 		(!showFlow || flowEnabled === defaultFlow) &&
-		(!allowLayoutSwitch || currentLayout === effectiveDefaultLayout) &&
+		(!showGlass ||
+			(glassEnabled === DEFAULT_GLASS_ENABLED &&
+				glassBlur === DEFAULT_GLASS_BLUR &&
+				glassCardOpacity === DEFAULT_GLASS_CARD_OPACITY)) &&
 		(!isCardBorderSwitchable ||
 			cardBorderEnabled === getDefaultCardBorderEnabled()) &&
 		(!isCardFollowThemeSwitchable ||
@@ -79,19 +90,22 @@ function toggleFlow() {
 	setDynamicFlow(flowEnabled);
 }
 
-function applyLayout(layout: "list" | "grid") {
-	currentLayout = layout;
-	setSetting("postListLayout", layout === effectiveDefaultLayout ? "" : layout);
-	window.dispatchEvent(new CustomEvent("layoutChange", { detail: { layout } }));
+function toggleGlass() {
+	glassEnabled = !glassEnabled;
+	setGlassEnabled(glassEnabled);
 }
 
-function switchLayout(next: "list" | "grid") {
-	if (!allowLayoutSwitch || isSwitching || currentLayout === next) return;
-	isSwitching = true;
-	applyLayout(next);
-	setTimeout(() => {
-		isSwitching = false;
-	}, 400);
+function updateGlassBlur(value: number) {
+	glassBlur = Math.min(MAX_GLASS_BLUR, Math.max(MIN_GLASS_BLUR, value));
+	setGlassBlur(glassBlur);
+}
+
+function updateGlassCardOpacity(value: number) {
+	glassCardOpacity = Math.min(
+		MAX_GLASS_CARD_OPACITY,
+		Math.max(MIN_GLASS_CARD_OPACITY, value),
+	);
+	setGlassCardOpacity(glassCardOpacity);
 }
 
 function toggleCardBorder() {
@@ -110,7 +124,14 @@ function resetAll() {
 		flowEnabled = defaultFlow;
 		setDynamicFlow(defaultFlow);
 	}
-	if (allowLayoutSwitch) applyLayout(effectiveDefaultLayout);
+	if (showGlass) {
+		glassEnabled = DEFAULT_GLASS_ENABLED;
+		glassBlur = DEFAULT_GLASS_BLUR;
+		glassCardOpacity = DEFAULT_GLASS_CARD_OPACITY;
+		setGlassEnabled(DEFAULT_GLASS_ENABLED);
+		setGlassBlur(DEFAULT_GLASS_BLUR);
+		setGlassCardOpacity(DEFAULT_GLASS_CARD_OPACITY);
+	}
 	if (isCardBorderSwitchable) {
 		cardBorderEnabled = getDefaultCardBorderEnabled();
 		setCardBorderEnabled(cardBorderEnabled);
@@ -124,34 +145,14 @@ function resetAll() {
 onMount(() => {
 	palette = getStoredPalette();
 	flowEnabled = getStoredDynamicFlow();
+	glassEnabled = getStoredGlassEnabled();
+	glassBlur = getStoredGlassBlur();
+	glassCardOpacity = getStoredGlassCardOpacity();
 	cardBorderEnabled = getStoredCardBorderEnabled();
 	cardFollowThemeEnabled = getStoredCardFollowThemeEnabled();
 
-	const updateViewport = () => {
-		isMobileWidth = window.innerWidth < 780;
-	};
-	updateViewport();
-
-	const savedLayout = getSetting("postListLayout", "");
-	currentLayout =
-		savedLayout === "list" || savedLayout === "grid"
-			? savedLayout
-			: isMobileWidth
-				? mobileDefaultLayout
-				: defaultPostLayout;
-
-	const handleLayoutChange = (event: Event) => {
-		const layout = (event as CustomEvent<{ layout: "list" | "grid" }>).detail
-			?.layout;
-		if (layout === "list" || layout === "grid") currentLayout = layout;
-	};
-
-	window.addEventListener("resize", updateViewport, { passive: true });
-	window.addEventListener("layoutChange", handleLayoutChange);
-	return () => {
-		window.removeEventListener("resize", updateViewport);
-		window.removeEventListener("layoutChange", handleLayoutChange);
-	};
+	// 兼容旧版布局偏好缓存：文章列表已固定为网格瀑布流
+	if (getSetting("postListLayout", "")) setSetting("postListLayout", "");
 });
 </script>
 
@@ -203,33 +204,60 @@ onMount(() => {
 		</button>
 	{/if}
 
-	{#if allowLayoutSwitch}
+	{#if showGlass}
 		<div class="section-title">
-			{i18n(I18nKey.postListLayout)}
+			{i18n(I18nKey.glassEffect)}
 		</div>
-		<div class="flex gap-2">
+		<div class="space-y-2">
 			<button
 				type="button"
-				aria-label={i18n(I18nKey.postListLayoutList)}
-				aria-pressed={currentLayout === 'list'}
-				class="flex-1 btn-regular rounded-md py-2 px-3 flex items-center justify-center gap-2 transition-all {currentLayout === 'list' ? 'bg-(--btn-regular-bg-hover) opacity-100' : 'opacity-60'}"
-				disabled={isSwitching}
-				onclick={() => switchLayout('list')}
+				role="switch"
+				aria-checked={glassEnabled}
+				class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left transition-all"
+				onclick={toggleGlass}
 			>
-				<Icon icon="material-symbols:list-rounded" class="text-[1.25rem] shrink-0" />
-				<span class="text-xs font-medium">{i18n(I18nKey.postListLayoutList)}</span>
+				<span class="flex-1 min-w-0">
+					<span class="block text-sm">{i18n(I18nKey.glassEffect)}</span>
+					<span class="block text-xs opacity-70 leading-snug mt-0.5">{i18n(I18nKey.glassEffectDesc)}</span>
+				</span>
+				<span class="w-10 h-5 rounded-full shrink-0 transition-colors duration-200 relative {glassEnabled ? 'bg-(--primary)' : 'bg-(--btn-regular-bg-active)'}">
+					<span class="absolute top-0.5 w-4 h-4 bg-(--on-primary) rounded-full shadow transition-all duration-200 {glassEnabled ? 'left-5' : 'left-0.5'}"></span>
+				</span>
 			</button>
-			<button
-				type="button"
-				aria-label={i18n(I18nKey.postListLayoutGrid)}
-				aria-pressed={currentLayout === 'grid'}
-				class="flex-1 btn-regular rounded-md py-2 px-3 flex items-center justify-center gap-2 transition-all {currentLayout === 'grid' ? 'bg-(--btn-regular-bg-hover) opacity-100' : 'opacity-60'}"
-				disabled={isSwitching}
-				onclick={() => switchLayout('grid')}
-			>
-				<Icon icon="material-symbols:grid-view-rounded" class="text-[1.25rem] shrink-0" />
-				<span class="text-xs font-medium">{i18n(I18nKey.postListLayoutGrid)}</span>
-			</button>
+			{#if glassEnabled}
+				<label class="block px-1">
+					<span class="flex justify-between text-xs mb-1">
+						<span>{i18n(I18nKey.glassBlur)}</span>
+						<span>{glassBlur.toFixed(0)}px</span>
+					</span>
+					<input
+						type="range"
+						class="w-full"
+						aria-label={i18n(I18nKey.glassBlur)}
+						min={MIN_GLASS_BLUR}
+						max={MAX_GLASS_BLUR}
+						step="1"
+						value={glassBlur}
+						oninput={(event) => updateGlassBlur(Number(event.currentTarget.value))}
+					/>
+				</label>
+				<label class="block px-1">
+					<span class="flex justify-between text-xs mb-1">
+						<span>{i18n(I18nKey.glassCardOpacity)}</span>
+						<span>{Math.round(glassCardOpacity * 100)}%</span>
+					</span>
+					<input
+						type="range"
+						class="w-full"
+						aria-label={i18n(I18nKey.glassCardOpacity)}
+						min={Math.round(MIN_GLASS_CARD_OPACITY * 100)}
+						max={Math.round(MAX_GLASS_CARD_OPACITY * 100)}
+						step="1"
+						value={Math.round(glassCardOpacity * 100)}
+						oninput={(event) => updateGlassCardOpacity(Number(event.currentTarget.value) / 100)}
+					/>
+				</label>
+			{/if}
 		</div>
 	{/if}
 

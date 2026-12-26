@@ -103,6 +103,10 @@ export const es: Translation = {
 	[Key.dynamicFlow]: "Flujo dinámico",
 	[Key.dynamicFlowDesc]:
 		"Los acentos cambian suavemente manteniendo el contraste",
+	[Key.glassEffect]: "Efecto cristal",
+	[Key.glassEffectDesc]: "Desenfoque translúcido en tarjetas y barra",
+	[Key.glassBlur]: "Intensidad del desenfoque",
+	[Key.glassCardOpacity]: "Opacidad de tarjetas",
 
 	[Key.lightMode]: "Claro",
 	[Key.darkMode]: "Oscuro",
@@ -379,9 +383,6 @@ export const es: Translation = {
 	[Key.cardFollowTheme]: "Tarjetas con el color del tema",
 
 	// Post List Layout
-	[Key.postListLayout]: "Diseño de la lista de entradas",
-	[Key.postListLayoutList]: "Lista",
-	[Key.postListLayoutGrid]: "Cuadrícula",
 
 	// Sponsor Page
 	[Key.sponsor]: "Patrocinio",

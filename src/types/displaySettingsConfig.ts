@@ -7,8 +7,8 @@ export type DisplaySettingsConfig = {
 	themeColorSwitchable: boolean;
 	/** 动态流光开关 */
 	dynamicFlowSwitchable: boolean;
-	/** 文章列表布局切换开关 */
-	layoutSwitchable: boolean;
+	/** 毛玻璃通透效果开关（含模糊强度与卡片通透度调节） */
+	glassSwitchable: boolean;
 	/** 卡片边框和阴影开关 */
 	cardBorderSwitchable: boolean;
 	/** 卡片风格跟随主题色开关 */

@@ -75,6 +75,10 @@ enum I18nKey {
 	themeColor = "themeColor",
 	dynamicFlow = "dynamicFlow",
 	dynamicFlowDesc = "dynamicFlowDesc",
+	glassEffect = "glassEffect",
+	glassEffectDesc = "glassEffectDesc",
+	glassBlur = "glassBlur",
+	glassCardOpacity = "glassCardOpacity",
 
 	lightMode = "lightMode",
 	darkMode = "darkMode",
@@ -358,9 +362,6 @@ enum I18nKey {
 	cardFollowTheme = "cardFollowTheme",
 
 	// 文章布局
-	postListLayout = "postListLayout",
-	postListLayoutList = "postListLayoutList",
-	postListLayoutGrid = "postListLayoutGrid",
 
 	// 打赏页面
 	sponsor = "sponsor",

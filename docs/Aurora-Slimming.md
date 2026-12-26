@@ -54,9 +54,9 @@ Meteor 是 Android Compose 项目（不是网页主题）。本次直接移植�
 | `forest` | 森屿 | `#397F5A` / `#347B89` / `#956A2B` | `#FBFCFB` / `#0F1C14` |
 | `dusk-violet` | 暮紫 | `#61409C` / `#347B89` / `#9C4066` | `#FBFAFC` / `#130F1C` |
 | `ocean` | 海岸 | `#307891` / `#307F6F` / `#9F6138` | `#FAFBFC` / `#0F181C` |
-| `ink-gold` | 墨金 | `#445874` / `#8F6D2A` / `#3B7D72` | `#FCFBFB` / `#1C180F` |
+| `pure-white` | 纯白 | `#1F1F1F` / `#3D3D3D` / `#595959` | `#FFFFFF` / `#0D0D0D` |
 
-背景严格使用各套配色的纯色 `background` 作为 `--page-bg`、不透明 `surface` 作为卡片底色（`--card-bg`），没有壁纸、光团视频、canvas 或 `backdrop-filter` 大模糊。全站字体统一为系统默认无衬线/等宽字体栈。
+背景以各套配色的 `background` 作为 `--page-bg`，并叠加一层纯 CSS 的柔和主题色晕（无壁纸、视频、canvas、水波纹）；卡片、导航栏与浮动面板使用半透明 `surface` + `backdrop-filter` 毛玻璃，可在显示设置中开关并调节模糊与通透度。全站字体统一为系统默认无衬线/等宽字体栈。
 
 ### 动态流光算法（移植自 `DynamicFlow.kt`）
 
@@ -89,7 +89,7 @@ Meteor 是 Android Compose 项目（不是网页主题）。本次直接移植�
 8. **子路径（`/Aurora/`）下的 URL 错误**：
    - RSS/Atom `<link>` 由字符串拼接 `${Astro.site}rss.xml`（拼出 `.../Auroraatom.xml`）改为 `new URL("rss.xml", siteBaseUrl)`。
    - `schema-image.ts` 对 Astro 已带 base 的 `img.src` 再调 `url()` 导致 `/Aurora/Aurora/_astro/...`，现已判断避免重复拼接。
-   - `getCanonicalUrl` 与 sitemap 过滤现在先剥离 `basePath` 再匹配 `/archive/`、`/search/`、`/dynamic/` 等路径；`astro.config.mjs` 的 `site` 与 `siteConfig.site_url` 统一，并支持 `PUBLIC_SITE_URL` 环境变量覆盖，非 GitHub Pages/Vercel 默认对齐 README 的 `https://lolicute.ccwu.cc`。
+   - `getCanonicalUrl` 与 sitemap 过滤现在先剥离 `basePath` 再匹配 `/archive/`、`/search/`、`/dynamic/` 等路径；`astro.config.mjs` 的 `site` 与 `siteConfig.site_url` 统一，并支持 `PUBLIC_SITE_URL` 环境变量覆盖，非 GitHub Pages/Vercel 默认对齐 README 的 `https://aurora-go.ccwu.cc`。
 9. **配置与样式细节**：MAL `clientId` 前导制表符清除；三处使用了从未定义的 CSS 变量（`--text-secondary`、`--bg-secondary`、`--bg-hover`）已替换为有效主题变量；删除硬编码粉蓝渐变覆盖样式 `custom-gradient.css`，标签/分页/分类恢复跟随当前 Meteor 主题色；`LightDarkSwitch` 补上媒体查询监听器清理并迁移到 Svelte 5.63 推荐的 `class` 对象写法。
 10. **后台工具防误写**：`admin-server/server.js` 的 `syncWallpaperToTS`（原正则误改 JSDoc 示例 `desktop:` 而非真实配置）和 `syncMusicToTS` 已改为不再改写已删文件的空操作，后台侧栏与友链页的壁纸/视频/音乐入口已移除；`node --check` 通过。
 11. **过期类型、全局声明与 i18n**：删除 `global.d.ts` 对已删 `types/waves`、Spine、水波纹、音乐管理器的声明，清理 48 个零引用的壁纸/音乐/樱花/视频 i18n 键（`tsc` 与 `astro check` 0 hint）。

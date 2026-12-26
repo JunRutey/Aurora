@@ -1,4 +1,4 @@
-/* Meteor 六套主题色映射到 Firefly CSS 变量（默认纯色背景，无壁纸/视频）
+/* 六套主题色映射到 Firefly CSS 变量（默认纯色背景，无壁纸/视频）
  * 动态流光开启时由 theme-flow.ts 覆写 --primary 等强调变量；此处同时提供静态基色与 --hue 回退。 */
 :root[data-palette="mist-blue"] {
 	--hue: 222;
@@ -360,21 +360,21 @@
 	--toc-item-active: var(--primary);
 }
 
-:root[data-palette="ink-gold"] {
-	--hue: 215;
-	--primary: #445874;
+:root[data-palette="pure-white"] {
+	--hue: 0;
+	--primary: #1F1F1F;
 	--on-primary: #FFFFFF;
-	--primary-container: #D9E3F2;
-	--on-primary-container: #1C3354;
-	--secondary: #8F6D2A;
-	--tertiary: #3B7D72;
-	--page-bg: #FCFBFB;
+	--primary-container: #EBEBEB;
+	--on-primary-container: #1A1A1A;
+	--secondary: #3D3D3D;
+	--tertiary: #595959;
+	--page-bg: #FFFFFF;
 	--card-bg: #FFFFFF;
 	--float-panel-bg: #FFFFFF;
-	--deep-text: #3B311C;
-	--content-meta: #73684D;
-	--btn-content: #1C3354;
-	--btn-regular-bg: #D9E3F2;
+	--deep-text: #1F1F1F;
+	--content-meta: #525252;
+	--btn-content: #1A1A1A;
+	--btn-regular-bg: #EBEBEB;
 	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
 	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
 	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
@@ -382,13 +382,13 @@
 	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
 	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
 	--title-active: var(--primary);
-	--muted: #F4F3F0;
-	--selection-bg: #D9E3F2;
-	--link-underline: #D9E3F2;
+	--muted: #F5F5F5;
+	--selection-bg: #EBEBEB;
+	--link-underline: #EBEBEB;
 	--link-hover: var(--btn-plain-bg-hover);
 	--link-active: var(--btn-plain-bg-active);
-	--line-divider: #E8E2D4;
-	--line-color: #E8E2D4;
+	--line-divider: #E0E0E0;
+	--line-color: #E0E0E0;
 	--toc-badge-bg: var(--btn-regular-bg);
 	--toc-btn-hover: var(--btn-plain-bg-hover);
 	--toc-btn-active: var(--btn-regular-bg-hover);
@@ -396,21 +396,21 @@
 	--toc-item-active: var(--primary);
 }
 
-:root.dark[data-palette="ink-gold"] {
-	--hue: 215;
-	--primary: #9CB7DE;
-	--on-primary: #142134;
-	--primary-container: #2B3E5A;
-	--on-primary-container: #D9E3F2;
-	--secondary: #DEC89C;
-	--tertiary: #9CDED3;
-	--page-bg: #1C180F;
-	--card-bg: #241F14;
-	--float-panel-bg: #241F14;
-	--deep-text: #F0EDE6;
-	--content-meta: #C8C0AC;
-	--btn-content: #D9E3F2;
-	--btn-regular-bg: #2B3E5A;
+:root.dark[data-palette="pure-white"] {
+	--hue: 0;
+	--primary: #FFFFFF;
+	--on-primary: #141414;
+	--primary-container: #333333;
+	--on-primary-container: #F5F5F5;
+	--secondary: #D4D4D4;
+	--tertiary: #B8B8B8;
+	--page-bg: #0D0D0D;
+	--card-bg: #141414;
+	--float-panel-bg: #141414;
+	--deep-text: #F2F2F2;
+	--content-meta: #BDBDBD;
+	--btn-content: #F5F5F5;
+	--btn-regular-bg: #333333;
 	--btn-regular-bg-hover: color-mix(in srgb, var(--primary-container) 72%, var(--primary) 28%);
 	--btn-regular-bg-active: color-mix(in srgb, var(--primary-container) 52%, var(--primary) 48%);
 	--btn-plain-bg-hover: color-mix(in srgb, var(--primary) 11%, var(--card-bg));
@@ -418,13 +418,13 @@
 	--btn-card-bg-hover: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
 	--btn-card-bg-active: color-mix(in srgb, var(--primary) 12%, var(--card-bg));
 	--title-active: var(--primary);
-	--muted: #37301F;
-	--selection-bg: #2B3E5A;
-	--link-underline: #2B3E5A;
+	--muted: #1F1F1F;
+	--selection-bg: #333333;
+	--link-underline: #333333;
 	--link-hover: var(--btn-plain-bg-hover);
 	--link-active: var(--btn-plain-bg-active);
-	--line-divider: #504630;
-	--line-color: #504630;
+	--line-divider: #333333;
+	--line-color: #333333;
 	--toc-badge-bg: var(--btn-regular-bg);
 	--toc-btn-hover: var(--btn-plain-bg-hover);
 	--toc-btn-active: var(--btn-regular-bg-hover);
@@ -433,18 +433,11 @@
 }
 
 :root[data-palette] body {
-	background-color: var(--page-bg);
+	background-color: transparent;
 	color: var(--deep-text);
 }
 
-/* 卡片与浮动面板统一使用 Meteor 的不透明 surface，保证正文对比度不被背景流光影响 */
-:root[data-palette] .card-base,
-:root[data-palette] .float-panel {
-	background-color: var(--card-bg);
-}
-
 /* 实心主题色按钮：onPrimary 由色板求解/流光同步保持亮度，替换原本暗色下白字浅底的低对比组合 */
-.bg-\(--primary\).text-white,
-.post-list-layout-switch button.active {
+.bg-\(--primary\).text-white {
 	color: var(--on-primary) !important;
 }
