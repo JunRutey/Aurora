@@ -105,6 +105,10 @@ export const ko: Translation = {
 	[Key.glassEffectDesc]: "카드와 내비게이션 반투명 흐림",
 	[Key.glassBlur]: "흐림 강도",
 	[Key.glassCardOpacity]: "카드 불투명도",
+	[Key.effectsSettings]: "효과",
+	[Key.sakuraEffect]: "벚꽃",
+	[Key.sakuraWindSpeed]: "바람 세기",
+	[Key.sakuraFallSpeed]: "낙하 속도",
 
 	[Key.lightMode]: "라이트",
 	[Key.darkMode]: "다크",

@@ -11,4 +11,5 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		glassSwitchable: true,
 		cardBorderSwitchable: true,
 		cardFollowThemeSwitchable: true,
+		effectsSwitchable: true,
 	});

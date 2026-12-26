@@ -1,0 +1,30 @@
+---
+// 透明樱花飘落画布：全站唯一，挂在 Layout 的 body 直系节点上，
+// 不随 Swup 替换；动画与用户设置由 sakura-effect.ts 管理。
+---
+
+<canvas
+	id="sakura-effect"
+	class="sakura-effect"
+	aria-hidden="true"
+></canvas>
+
+<style>
+	.sakura-effect {
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		display: block;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		background: transparent;
+		visibility: hidden;
+	}
+</style>
+
+<script>
+	import { initSakuraEffect } from "@/utils/sakura-effect";
+
+	initSakuraEffect();
+</script>

@@ -68,6 +68,9 @@ export type SettingsKey =
 	| "glassCardOpacity"
 	| "cardBorderEnabled"
 	| "cardFollowThemeEnabled"
+	| "sakuraEnabled"
+	| "sakuraWind"
+	| "sakuraFallSpeed"
 	| "postListLayout"
 	| (string & {}); // 允许扩展
 

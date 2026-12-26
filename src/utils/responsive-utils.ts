@@ -105,9 +105,10 @@ export interface GridColumnVars {
 	"--cols-md": string;
 	"--cols-xl": string;
 	"--left-display-md": "contents" | "none";
-	"--left-display-xl": "contents" | "none";
+	/** 1280px+ 侧栏改为 fixed，包裹层仅作占位列，故用 block 而非 contents */
+	"--left-display-xl": "block" | "none";
 	"--right-display-md": "contents" | "none";
-	"--right-display-xl": "contents" | "none";
+	"--right-display-xl": "block" | "none";
 	/** 侧栏列宽。不能叫 --sidebar-width，那会遮蔽 variables.styl 里的同名全局变量 */
 	"--grid-sidebar-width": string;
 	/** 内容栏占包裹层总宽的比例（无单位，1 = 不收窄），按断点各自判定 */
@@ -178,9 +179,9 @@ export function computeGridColumns(input: GridColumnsInput): GridColumnVars {
 		"--cols-md": trackSegments(mdLeft, mdRight),
 		"--cols-xl": trackSegments(leftIn, rightIn),
 		"--left-display-md": mdLeft ? "contents" : "none",
-		"--left-display-xl": leftIn ? "contents" : "none",
+		"--left-display-xl": leftIn ? "block" : "none",
 		"--right-display-md": mdRight ? "contents" : "none",
-		"--right-display-xl": rightIn ? "contents" : "none",
+		"--right-display-xl": rightIn ? "block" : "none",
 		"--grid-sidebar-width": SIDEBAR_WIDTH,
 		"--content-ratio-md": ratioMd,
 		"--content-ratio-xl": ratioXl,

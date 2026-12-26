@@ -1,4 +1,7 @@
-import { initColumnScrollIsolation } from "@/utils/column-scroll-utils";
+import {
+	initColumnScrollIsolation,
+	syncFixedSidebarPositions,
+} from "@/utils/column-scroll-utils";
 import {
 	registerContentOverflowListeners,
 	scheduleContentOverflowEnhancements,
@@ -58,6 +61,7 @@ export function initLayout(): void {
 			() => {
 				updateMainGridCols();
 				updateSidebarComponentsVisibility();
+				syncFixedSidebarPositions();
 				scheduleContentOverflowEnhancements();
 			},
 			{ once: true },
@@ -65,6 +69,7 @@ export function initLayout(): void {
 	} else {
 		updateMainGridCols();
 		updateSidebarComponentsVisibility();
+		syncFixedSidebarPositions();
 		scheduleContentOverflowEnhancements();
 	}
 

@@ -106,6 +106,10 @@ export const en: Translation = {
 	[Key.glassEffectDesc]: "Translucent blur on cards and navbar",
 	[Key.glassBlur]: "Blur strength",
 	[Key.glassCardOpacity]: "Card opacity",
+	[Key.effectsSettings]: "Effects",
+	[Key.sakuraEffect]: "Sakura",
+	[Key.sakuraWindSpeed]: "Wind speed",
+	[Key.sakuraFallSpeed]: "Fall speed",
 
 	[Key.lightMode]: "Light",
 	[Key.darkMode]: "Dark",

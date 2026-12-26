@@ -1,6 +1,11 @@
-/** 桌面三栏滚动隔离：侧栏内容不足或已滚到边界时，阻止滚轮穿透到文章列 */
+/** 桌面三栏滚动独立：侧栏 fixed 定位并同步到网格列位置，滚到边界时阻止滚轮穿透 */
 const SIDEBAR_SELECTOR = "#left-sidebar, #right-sidebar";
 const DESKTOP_QUERY = "(min-width: 1280px)";
+
+const SIDEBAR_WRAPPERS = [
+	{ sidebar: "#left-sidebar", wrapper: "#left-sidebar-wrapper" },
+	{ sidebar: "#right-sidebar", wrapper: "#right-sidebar-static" },
+] as const;
 
 function canScrollVertically(el: HTMLElement, deltaY: number): boolean {
 	const style = getComputedStyle(el);
@@ -17,6 +22,22 @@ function canScrollVertically(el: HTMLElement, deltaY: number): boolean {
 	return deltaY > 0
 		? el.scrollTop + el.clientHeight < el.scrollHeight - 1
 		: el.scrollTop > 1;
+}
+
+/** 按网格占位列的实际位置同步 fixed 侧栏的 left，避免滚动条宽度带来的偏差 */
+export function syncFixedSidebarPositions(): void {
+	if (!window.matchMedia(DESKTOP_QUERY).matches) return;
+	for (const { sidebar, wrapper } of SIDEBAR_WRAPPERS) {
+		const sidebarEl = document.querySelector<HTMLElement>(sidebar);
+		const wrapperEl = document.querySelector<HTMLElement>(wrapper);
+		if (!sidebarEl || !wrapperEl) continue;
+		if (sidebarEl.getClientRects().length === 0) continue;
+		if (wrapperEl.getClientRects().length === 0) continue;
+		sidebarEl.style.setProperty(
+			"--fixed-sidebar-left",
+			`${wrapperEl.getBoundingClientRect().left}px`,
+		);
+	}
 }
 
 export function initColumnScrollIsolation(): void {
@@ -36,7 +57,8 @@ export function initColumnScrollIsolation(): void {
 
 			const sidebar = target.closest(SIDEBAR_SELECTOR) as HTMLElement | null;
 			if (!sidebar || sidebar.getClientRects().length === 0) return;
-			if (getComputedStyle(sidebar).position !== "sticky") return;
+			const position = getComputedStyle(sidebar).position;
+			if (position !== "sticky" && position !== "fixed") return;
 
 			// 从事件目标向上查找侧栏内部可沿本次滚轮方向继续滚动的容器
 			let el: HTMLElement | null = target as HTMLElement;
@@ -51,4 +73,17 @@ export function initColumnScrollIsolation(): void {
 		},
 		{ passive: false },
 	);
+
+	let resizeFrame = 0;
+	window.addEventListener("resize", () => {
+		if (resizeFrame) cancelAnimationFrame(resizeFrame);
+		resizeFrame = requestAnimationFrame(syncFixedSidebarPositions);
+	});
+	document.addEventListener("astro:page-load", () =>
+		requestAnimationFrame(syncFixedSidebarPositions),
+	);
+	document.addEventListener("swup:contentReplaced", () =>
+		requestAnimationFrame(syncFixedSidebarPositions),
+	);
+	requestAnimationFrame(syncFixedSidebarPositions);
 }

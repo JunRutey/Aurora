@@ -29,6 +29,19 @@ import {
 	setPalette,
 } from "@/utils/palette-utils";
 import {
+	getDefaultSakuraSettings,
+	getStoredSakuraSettings,
+	normalizeSakuraSlider,
+	resetSakuraSettings,
+	SAKURA_MAX_FALL_SPEED,
+	SAKURA_MAX_WIND,
+	SAKURA_MIN_FALL_SPEED,
+	SAKURA_MIN_WIND,
+	setSakuraEnabled,
+	setSakuraFallSpeed,
+	setSakuraWind,
+} from "@/utils/sakura-settings";
+import {
 	getDefaultCardBorderEnabled,
 	getDefaultCardFollowThemeEnabled,
 	getStoredCardBorderEnabled,
@@ -44,6 +57,7 @@ import {
 
 const defaultPalette = getDefaultPalette();
 const defaultFlow = getDefaultDynamicFlow();
+const defaultSakura = getDefaultSakuraSettings();
 
 const showPalette = displaySettingsConfig.themeColorSwitchable;
 const showFlow = displaySettingsConfig.dynamicFlowSwitchable;
@@ -51,6 +65,7 @@ const showGlass = displaySettingsConfig.glassSwitchable;
 const isCardBorderSwitchable = displaySettingsConfig.cardBorderSwitchable;
 const isCardFollowThemeSwitchable =
 	displaySettingsConfig.cardFollowThemeSwitchable;
+const showEffects = displaySettingsConfig.effectsSwitchable;
 
 let palette = $state<MeteorPaletteId>(defaultPalette);
 let flowEnabled = $state(defaultFlow);
@@ -59,13 +74,17 @@ let glassBlur = $state(DEFAULT_GLASS_BLUR);
 let glassCardOpacity = $state(DEFAULT_GLASS_CARD_OPACITY);
 let cardBorderEnabled = $state(false);
 let cardFollowThemeEnabled = $state(false);
+let sakuraEnabled = $state(defaultSakura.enabled);
+let sakuraWind = $state(defaultSakura.wind);
+let sakuraFallSpeed = $state(defaultSakura.fallSpeed);
 
 const hasAnyContent = $derived(
 	showPalette ||
 		showFlow ||
 		showGlass ||
 		isCardBorderSwitchable ||
-		isCardFollowThemeSwitchable,
+		isCardFollowThemeSwitchable ||
+		showEffects,
 );
 const isDefault = $derived(
 	(!showPalette || palette === defaultPalette) &&
@@ -77,7 +96,11 @@ const isDefault = $derived(
 		(!isCardBorderSwitchable ||
 			cardBorderEnabled === getDefaultCardBorderEnabled()) &&
 		(!isCardFollowThemeSwitchable ||
-			cardFollowThemeEnabled === getDefaultCardFollowThemeEnabled()),
+			cardFollowThemeEnabled === getDefaultCardFollowThemeEnabled()) &&
+		(!showEffects ||
+			(sakuraEnabled === defaultSakura.enabled &&
+				sakuraWind === defaultSakura.wind &&
+				sakuraFallSpeed === defaultSakura.fallSpeed)),
 );
 
 function choosePalette(id: MeteorPaletteId) {
@@ -118,6 +141,21 @@ function toggleCardFollowTheme() {
 	setCardFollowThemeEnabled(cardFollowThemeEnabled);
 }
 
+function toggleSakura() {
+	sakuraEnabled = !sakuraEnabled;
+	setSakuraEnabled(sakuraEnabled);
+}
+
+function updateSakuraWind(value: number) {
+	sakuraWind = normalizeSakuraSlider(value, sakuraWind);
+	setSakuraWind(sakuraWind);
+}
+
+function updateSakuraFallSpeed(value: number) {
+	sakuraFallSpeed = normalizeSakuraSlider(value, sakuraFallSpeed);
+	setSakuraFallSpeed(sakuraFallSpeed);
+}
+
 function resetAll() {
 	if (showPalette && palette !== defaultPalette) choosePalette(defaultPalette);
 	if (showFlow && flowEnabled !== defaultFlow) {
@@ -140,6 +178,12 @@ function resetAll() {
 		cardFollowThemeEnabled = getDefaultCardFollowThemeEnabled();
 		setCardFollowThemeEnabled(cardFollowThemeEnabled);
 	}
+	if (showEffects) {
+		sakuraEnabled = defaultSakura.enabled;
+		sakuraWind = defaultSakura.wind;
+		sakuraFallSpeed = defaultSakura.fallSpeed;
+		resetSakuraSettings();
+	}
 }
 
 onMount(() => {
@@ -150,6 +194,10 @@ onMount(() => {
 	glassCardOpacity = getStoredGlassCardOpacity();
 	cardBorderEnabled = getStoredCardBorderEnabled();
 	cardFollowThemeEnabled = getStoredCardFollowThemeEnabled();
+	const storedSakura = getStoredSakuraSettings();
+	sakuraEnabled = storedSakura.enabled;
+	sakuraWind = storedSakura.wind;
+	sakuraFallSpeed = storedSakura.fallSpeed;
 
 	// 兼容旧版布局偏好缓存：文章列表已固定为网格瀑布流
 	if (getSetting("postListLayout", "")) setSetting("postListLayout", "");
@@ -255,6 +303,62 @@ onMount(() => {
 						step="1"
 						value={Math.round(glassCardOpacity * 100)}
 						oninput={(event) => updateGlassCardOpacity(Number(event.currentTarget.value) / 100)}
+					/>
+				</label>
+			{/if}
+		</div>
+	{/if}
+
+	{#if showEffects}
+		<div class="section-title">
+			{i18n(I18nKey.effectsSettings)}
+		</div>
+		<div class="space-y-2">
+			<button
+				type="button"
+				role="switch"
+				aria-checked={sakuraEnabled}
+				class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left transition-all"
+				onclick={toggleSakura}
+			>
+				<span class="flex-1 min-w-0">
+					<span class="block text-sm">{i18n(I18nKey.sakuraEffect)}</span>
+				</span>
+				<span class="w-10 h-5 rounded-full shrink-0 transition-colors duration-200 relative {sakuraEnabled ? 'bg-(--primary)' : 'bg-(--btn-regular-bg-active)'}">
+					<span class="absolute top-0.5 w-4 h-4 bg-(--on-primary) rounded-full shadow transition-all duration-200 {sakuraEnabled ? 'left-5' : 'left-0.5'}"></span>
+				</span>
+			</button>
+			{#if sakuraEnabled}
+				<label class="block px-1">
+					<span class="flex justify-between text-xs mb-1">
+						<span>{i18n(I18nKey.sakuraWindSpeed)}</span>
+						<span>{sakuraWind}</span>
+					</span>
+					<input
+						type="range"
+						class="w-full"
+						aria-label={i18n(I18nKey.sakuraWindSpeed)}
+						min={SAKURA_MIN_WIND}
+						max={SAKURA_MAX_WIND}
+						step="1"
+						value={sakuraWind}
+						oninput={(event) => updateSakuraWind(Number(event.currentTarget.value))}
+					/>
+				</label>
+				<label class="block px-1">
+					<span class="flex justify-between text-xs mb-1">
+						<span>{i18n(I18nKey.sakuraFallSpeed)}</span>
+						<span>{sakuraFallSpeed}</span>
+					</span>
+					<input
+						type="range"
+						class="w-full"
+						aria-label={i18n(I18nKey.sakuraFallSpeed)}
+						min={SAKURA_MIN_FALL_SPEED}
+						max={SAKURA_MAX_FALL_SPEED}
+						step="1"
+						value={sakuraFallSpeed}
+						oninput={(event) => updateSakuraFallSpeed(Number(event.currentTarget.value))}
 					/>
 				</label>
 			{/if}
