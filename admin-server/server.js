@@ -404,17 +404,23 @@ function syncFriendsToTS(cfg) {
 function syncAnnouncementToTS(cfg) {
   var file = path.join(CONFIG_DIR, "announcementConfig.ts");
   try {
-    var a = cfg.announcement;
+    var a = cfg.announcement || {};
+    var link = a.link && typeof a.link === "object" ? a.link : {};
+    var serializeString = function(value) {
+      return JSON.stringify(typeof value === "string" ? value : "")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
+    };
     var content = 'import type { AnnouncementConfig } from "../types/announcementConfig";\n\n';
     content += 'export const announcementConfig: AnnouncementConfig = {\n';
-    content += '\ttitle: "' + (a.title || "").replace(/"/g, '\\"') + '",\n';
-    content += '\tcontent: "' + (a.content || "").replace(/"/g, '\\"') + '",\n';
+    content += '\ttitle: ' + serializeString(a.title) + ',\n';
+    content += '\tcontent: ' + serializeString(a.content) + ',\n';
     content += '\tclosable: ' + (a.closable !== false) + ',\n';
     content += '\tlink: {\n';
-    content += '\t\tenable: ' + (a.link && a.link.enable) + ',\n';
-    content += '\t\ttext: "' + ((a.link && a.link.text) || "").replace(/"/g, '\\"') + '",\n';
-    content += '\t\turl: "' + ((a.link && a.link.url) || "").replace(/"/g, '\\"') + '",\n';
-    content += '\t\texternal: ' + (a.link && !!a.link.external) + ',\n';
+    content += '\t\tenable: ' + !!link.enable + ',\n';
+    content += '\t\ttext: ' + serializeString(link.text) + ',\n';
+    content += '\t\turl: ' + serializeString(link.url) + ',\n';
+    content += '\t\texternal: ' + !!link.external + ',\n';
     content += '\t},\n';
     content += '};\n';
     fs.writeFileSync(file, content, "utf-8");
