@@ -20,7 +20,7 @@ Use `pnpm`; the `preinstall` script enforces it.
 ## Current Simplified Theme Constraints
 
 - Background wallpapers, background videos, waves, custom fonts (use system font stacks), the audio/music player, OG image generation, GitHub-card fetching, and Live2D/Spine widgets have been **removed** — do not reintroduce them without an explicit request.
-- Background is a pure theme color (`--page-bg` in `src/styles/theme-palettes.css`) driven by six Meteor palettes in `src/config/themePaletteConfig.ts`. Dynamic flow in `src/utils/theme-flow.ts` rotates accent hues only, preserves relative luminance, and stays quantized at 2.25° per 250 ms (never per-frame rAF; pause when `document.hidden` or `prefers-reduced-motion: reduce`).
+- Background is a pure theme color (`--page-bg` in `src/styles/theme-palettes.css`) driven by six Meteor palettes in `src/config/themePaletteConfig.ts`. Dynamic flow in `src/utils/theme-flow.ts` rotates accent hues only, preserves relative luminance, and stays quantized at 2.25° per 1 s (160 s cycle; never per-frame rAF). It pauses when hidden, on reduced motion, while the display settings panel is open, or while the sakura effect is animating. Sakura is pure-code transparent Canvas 2D and is disabled by default (`src/config/effectsConfig.ts`).
 - `siteConfig.site_url` supports the `PUBLIC_SITE_URL` override and already resolves Vercel, GitHub Pages (`/Aurora`), and root-domain deployments.
 
 ## Coding Style & Naming Conventions

@@ -2,6 +2,7 @@ const CLOSED_CLASS = "float-panel-closed";
 const PANEL_SELECTOR = "[data-floating-panel]";
 const FOCUS_RETURN_ATTRIBUTE = "data-floating-panel-focus-return";
 export const FLOATING_PANEL_CLOSE_EVENT = "floating-panel:close";
+export const FLOATING_PANEL_OPEN_EVENT = "floating-panel:open";
 
 const panelObservers = new Map<HTMLElement, MutationObserver>();
 const panelOpenStates = new WeakMap<HTMLElement, boolean>();
@@ -85,8 +86,14 @@ function syncFloatingPanelState(panel: HTMLElement): void {
 	}
 
 	panelOpenStates.set(panel, isOpen);
-	if (wasOpen === true && !isOpen) {
-		panel.dispatchEvent(new Event(FLOATING_PANEL_CLOSE_EVENT));
+	if (isOpen && wasOpen !== true) {
+		panel.dispatchEvent(
+			new Event(FLOATING_PANEL_OPEN_EVENT, { bubbles: true }),
+		);
+	} else if (wasOpen === true && !isOpen) {
+		panel.dispatchEvent(
+			new Event(FLOATING_PANEL_CLOSE_EVENT, { bubbles: true }),
+		);
 	}
 
 	// 带 data-floating-panel-scroll-lock 的面板打开时锁定背景滚动（app drawer 行为）；

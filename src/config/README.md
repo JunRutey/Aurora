@@ -13,8 +13,9 @@ src/config/
 ├── announcementConfig.ts       # 公告配置
 ├── commentConfig.ts            # 评论系统配置（Waline / Giscus；Waline 已改为接近视口才懒加载）
 ├── coverImageConfig.ts         # 文章封面图配置
-├── displaySettingsConfig.ts    # 外观设置面板开关（主题色、动态流光、毛玻璃通透、卡片）
+├── displaySettingsConfig.ts    # 外观设置面板开关（主题色、动态流光、毛玻璃通透、特效、卡片）
 ├── dynamicConfig.ts            # 动态页面配置
+├── effectsConfig.ts            # 动画特效配置（透明樱花默认关闭、默认风速/下落速度）
 ├── expressiveCodeConfig.ts     # 代码高亮配置
 ├── friendsConfig.ts            # 友链配置
 ├── galleryConfig.ts            # 相册配置
@@ -39,7 +40,7 @@ import { siteConfig } from "@/config/siteConfig";
 ## 主题色与动态流光
 
 - 默认配色在 `siteConfig.ts` 的 `themeColor.palette` 配置（可选 `"mist-blue" | "coral-dawn" | "forest" | "dusk-violet" | "ocean" | "pure-white"`），也可以在网页右上角「显示设置」面板实时切换。
-- `themeColor.dynamicFlow` 控制动态流光默认开关。流光只旋转强调色并保持 WCAG 相对亮度不变，页面纯色背景、卡片与正文墨色不流动；标签页切到后台或系统开启「减少动态效果」时自动停止。
+- `themeColor.dynamicFlow` 控制动态流光默认开关。流光只旋转强调色并保持 WCAG 相对亮度不变，页面纯色背景、卡片与正文墨色不流动；标签页切到后台、系统开启「减少动态效果」、打开显示设置面板或樱花逐帧动画运行时自动暂停，关闭后恢复。
 - `themeColor.defaultMode` 控制亮色 / 暗色 / 跟随系统（`"light" | "dark" | "system"`）。
 
 ## 设置面板与字体
