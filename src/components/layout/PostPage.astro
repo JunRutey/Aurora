@@ -47,7 +47,7 @@ const columnWidth = siteConfig.postListLayout.grid.columnWidth || 280;
 </div>
 
 <script>
-  // 网格瀑布流：按最短列放置卡片，仅在初始化、窗口尺寸变化与图片加载时重排
+  // 网格瀑布流：按时间蛇形分列 + 相邻列垂直错位，避免按高度选列造成「大的聚一起、小的聚一起」
   function applyMasonryLayout() {
     const container = document.getElementById("post-list-container");
     if (!container) return;
@@ -73,17 +73,24 @@ const columnWidth = siteConfig.postListLayout.grid.columnWidth || 280;
     );
     const itemWidth = (containerWidth - (colCount - 1) * gap) / colCount;
     const colHeights = new Array<number>(colCount).fill(0);
+    // 列间固定错位：即使所有卡片等高，也不会出现横向对齐的整齐网格
+    const staggerStep = Math.min(48, Math.round(columnWidth * 0.14));
+    const colOffsets = colHeights.map((_, col) => col * staggerStep);
 
-    items.forEach((item) => {
+    items.forEach((item, index) => {
       const htmlItem = item as HTMLElement;
-      const colIndex = colHeights.indexOf(Math.min(...colHeights));
+      // 按时间顺序蛇形分列：0→左、1→右、2→右（紧接在 1 下面）、3→左……
+      // 不读取卡片高度决定列，保持大小卡交错的时间流
+      const row = Math.floor(index / colCount);
+      const withinRow = index % colCount;
+      const colIndex = row % 2 === 0 ? withinRow : colCount - 1 - withinRow;
 
       htmlItem.style.position = "absolute";
       htmlItem.style.width = `${itemWidth}px`;
       htmlItem.style.setProperty("height", "auto", "important");
 
       const height = htmlItem.offsetHeight;
-      const top = colHeights[colIndex];
+      const top = colHeights[colIndex] + colOffsets[colIndex];
       const left = colIndex * (itemWidth + gap);
 
       htmlItem.style.top = `${top}px`;
@@ -92,7 +99,10 @@ const columnWidth = siteConfig.postListLayout.grid.columnWidth || 280;
       colHeights[colIndex] += height + gap;
     });
 
-    container.style.height = `${Math.max(...colHeights)}px`;
+    const maxBottom = Math.max(
+      ...colHeights.map((height, col) => height + colOffsets[col]),
+    );
+    container.style.height = `${Math.max(0, maxBottom - gap)}px`;
   }
 
   function bindImageLoadListeners() {

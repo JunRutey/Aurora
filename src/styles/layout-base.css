@@ -64,15 +64,22 @@
     body:not(.immersive-reading) #main-grid > #content-column {
       max-width: calc(100% * var(--content-ratio-xl, 1));
     }
+
+    /* 侧栏本体 fixed 后由包裹层保留网格列宽 */
+    #main-grid > #left-sidebar-wrapper,
+    #main-grid > #right-sidebar-static {
+      width: var(--grid-sidebar-width);
+    }
   }
 
-  /* 桌面三栏滚动隔离：左右侧栏各自成为独立滚动列，文章列仍走文档滚动。
-     overscroll-behavior: contain 防止侧栏滚到边界后带动文章列；
-     内容不足以滚动时由 column-scroll-utils 阻止滚轮穿透。 */
+  /* 桌面三栏滚动完全独立：左右侧栏 fixed 定位，只滚动各自内部；
+     文章列滚到底继续滚动时侧栏保持不动，overscroll-behavior: contain 阻止滚轮穿透。 */
   @media (min-width: 1280px) {
     body:not(.immersive-reading) #left-sidebar,
     body:not(.immersive-reading) #right-sidebar {
-      position: sticky;
+      position: fixed;
+      left: var(--fixed-sidebar-left, calc(50% - min(46%, var(--page-width) / 2) + 1rem));
+      width: var(--grid-sidebar-width);
       top: 5.5rem;
       align-self: start;
       max-height: calc(100vh - 5.5rem - 1rem);
@@ -83,6 +90,10 @@
       scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
       padding-right: 0.25rem;
       transition: top 0.2s ease-out;
+    }
+
+    body:not(.immersive-reading) #right-sidebar {
+      left: var(--fixed-sidebar-left, calc(50% + min(46%, var(--page-width) / 2) - var(--grid-sidebar-width) - 1rem));
     }
 
     .dark body:not(.immersive-reading) #left-sidebar,
