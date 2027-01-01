@@ -1,5 +1,4 @@
 import { createNodeEngine } from "@mermanjs/node";
-import { assertSelfContainedSvgForDom } from "@mermanjs/web";
 import { fromHtml } from "hast-util-from-html";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
@@ -14,9 +13,9 @@ import {
 	MERMAID_WRAPPER,
 } from "./utils/diagramConstants.js";
 import { extractText } from "./utils/extractText.js";
+import { assertSelfContainedSvgForDom } from "./utils/svg-safety.mjs";
 
-// @mermanjs/web 自 0.9 起仅支持浏览器运行时，构建期渲染改用 Node 原生引擎；
-// @mermanjs/web 仅用于校验输出的 SVG 可以安全插入 DOM
+// 构建期渲染使用 Node 原生引擎；输出 SVG 由本地轻量校验器检查可安全内联。
 const mermanEngine = await createNodeEngine();
 
 /**
@@ -35,11 +34,11 @@ function removeSvgMaxWidth(svg) {
 	return svg.replace(/(<svg[^>]*style="[^"]*?)max-width:\s*[^;]+;?/, "$1");
 }
 
-// merman 0.10 起使用 Options JSON schema 3：主题 = preset（设计组）× appearance（light/dark）
+// merman 0.12+ 使用 Options JSON schema 4：主题 = preset（设计组）× appearance（light/dark）
 function renderMermaidSvg(mermaidCode, preset, appearance, diagramId) {
 	return mermanEngine.renderSvgSync(mermaidCode, {
 		optionsJson: JSON.stringify({
-			version: 3,
+			version: 4,
 			theme: { preset, appearance },
 			svg: { diagram_id: diagramId, pipeline: "parity" },
 		}),

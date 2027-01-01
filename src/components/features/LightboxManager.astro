@@ -1,0 +1,129 @@
+---
+// 自研轻量灯箱管理器
+// 仅事件委托脚本随页面加载；首次点击图片或相关元素时才动态加载 lightbox 模块与样式。
+// 替换原 @fancyapps/ui Fancybox（约 107KB JS + 32KB CSS）。
+---
+
+<script>
+  const CONTENT_SELECTOR =
+    ".custom-md img:not(.card-wiki-link img), #post-cover img, .moment-images img";
+  const GROUP_SELECTOR = "[data-fancybox]";
+
+  type LightboxModule = typeof import("@/utils/lightbox");
+  type Trigger =
+    | { kind: "content"; element: HTMLImageElement }
+    | { kind: "group"; element: HTMLElement };
+
+  let lightbox: LightboxModule | null = null;
+  let loading: Promise<LightboxModule> | null = null;
+
+  function loadLightbox(): Promise<LightboxModule> {
+    if (lightbox) return Promise.resolve(lightbox);
+    if (!loading) {
+      loading = import("@/utils/lightbox")
+        .then((mod) => {
+          lightbox = mod;
+          return mod;
+        })
+        .catch((err) => {
+          loading = null;
+          throw err;
+        });
+    }
+    return loading;
+  }
+
+  function inDynamicGallery(el: Element): boolean {
+    return el.closest("dynamic-gallery") !== null;
+  }
+
+  function collectContentImages(): HTMLImageElement[] {
+    return [...document.querySelectorAll<HTMLImageElement>(CONTENT_SELECTOR)].filter(
+      (img) => !inDynamicGallery(img),
+    );
+  }
+
+  function groupSelector(trigger: Element): string {
+    const group = trigger.getAttribute("data-fancybox") || "";
+    return group ? `[data-fancybox="${CSS.escape(group)}"]` : GROUP_SELECTOR;
+  }
+
+  function collectGroupItems(trigger: Element): HTMLElement[] {
+    return [...document.querySelectorAll<HTMLElement>(groupSelector(trigger))].filter(
+      (el) =>
+        !inDynamicGallery(el) &&
+        Boolean(
+          el.getAttribute("data-src") ||
+            el.getAttribute("href") ||
+            el.querySelector("img"),
+        ),
+    );
+  }
+
+  function toGroupItem(el: HTMLElement) {
+    const img = el.querySelector<HTMLImageElement>("img");
+    const src =
+      el.getAttribute("data-src") ||
+      el.getAttribute("href") ||
+      img?.currentSrc ||
+      img?.src ||
+      "";
+    const alt = el.getAttribute("data-caption") || img?.alt || "";
+    return { src, alt };
+  }
+
+  function findTrigger(target: EventTarget | null): Trigger | null {
+    if (!(target instanceof Element)) return null;
+    if (target.closest(".aurora-lightbox") || inDynamicGallery(target)) return null;
+    const group = target.closest<HTMLElement>(GROUP_SELECTOR);
+    if (group) return { kind: "group", element: group };
+    const img = target.closest<HTMLImageElement>(CONTENT_SELECTOR);
+    if (img) return { kind: "content", element: img };
+    return null;
+  }
+
+  async function openFor(trigger: Trigger): Promise<void> {
+    const mod = await loadLightbox();
+    if (trigger.kind === "content") {
+      const images = collectContentImages();
+      const list = images
+        .map((img) => ({ src: img.currentSrc || img.src, alt: img.alt }))
+        .filter((item) => item.src);
+      mod.openLightbox(list, { startIndex: Math.max(0, images.indexOf(trigger.element)) });
+      return;
+    }
+    const elements = collectGroupItems(trigger.element);
+    const list = elements.map(toGroupItem).filter((item) => item.src);
+    mod.openLightbox(list, {
+      startIndex: Math.max(0, elements.indexOf(trigger.element)),
+    });
+  }
+
+  // 捕获阶段接管首次点击：阻止默认跳转，动态加载模块后立即打开对应图片/分组。
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const trigger = findTrigger(event.target);
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      void openFor(trigger).catch((err) => console.debug("[Lightbox] open failed:", err));
+    },
+    true,
+  );
+
+  // 意图预热：鼠标移入图片/链接或键盘聚焦时提前加载灯箱模块与样式。
+  const warmOnIntent = (event: Event) => {
+    if (lightbox || loading) return;
+    if (!findTrigger(event.target)) return;
+    void loadLightbox().catch(() => {});
+  };
+  document.addEventListener("pointerover", warmOnIntent, { capture: true, passive: true });
+  document.addEventListener("focusin", warmOnIntent, { capture: true });
+
+  // Swup 换页时关闭灯箱，避免遮罩残留。
+  document.addEventListener("swup:visit:start", () => {
+    lightbox?.closeLightbox();
+  });
+</script>

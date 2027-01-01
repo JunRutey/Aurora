@@ -1,32 +1,11 @@
 <script lang="ts">
 import { onMount, tick } from "svelte";
 import ClientPagination from "@/components/common/ClientPagination.svelte";
-import { fetchMemos } from "@/services";
+import { loadDynamicEntries } from "@/services/dynamic-source";
+import type { DynamicEntry, MemosConfig } from "@/types/dynamic";
 import { formatTimezoneOffset } from "@/utils/date-utils";
 import { registerDynamicGallery } from "./dynamic-gallery";
 import { registerDynamicInlineComments } from "./dynamic-inline-comments";
-
-type DynamicImage = {
-	alt: string;
-	src: string;
-	title?: string;
-};
-
-type DynamicData = {
-	id: string;
-	published: number;
-	html: string;
-	images: DynamicImage[];
-	searchText: string;
-	pinned?: boolean;
-	location?: string;
-};
-
-interface MemosConfig {
-	enable: boolean;
-	apiUrl: string;
-	parent?: string;
-}
 
 interface Props {
 	source: string;
@@ -52,8 +31,8 @@ const {
 	memos,
 }: Props = $props();
 
-let entries = $state<DynamicData[]>([]);
-let filtered = $state<DynamicData[]>([]);
+let entries = $state<DynamicEntry[]>([]);
+let filtered = $state<DynamicEntry[]>([]);
 let currentPage = $state(1);
 let loading = $state(true);
 let failed = $state(false);
@@ -118,7 +97,7 @@ function populateYears() {
 	}
 }
 
-function createItem(entry: DynamicData) {
+function createItem(entry: DynamicEntry) {
 	if (!template) return null;
 	const fragment = template.content.cloneNode(true) as DocumentFragment;
 	const root = fragment.querySelector<HTMLElement>("[data-dynamic-entry]");
@@ -237,7 +216,7 @@ function createItem(entry: DynamicData) {
 	return fragment;
 }
 
-async function renderItems(items: DynamicData[]) {
+async function renderItems(items: DynamicEntry[]) {
 	await tick();
 	if (!list || !template) return;
 	list.replaceChildren();
@@ -285,13 +264,7 @@ onMount(() => {
 
 	const load = async () => {
 		try {
-			if (memos?.enable) {
-				entries = await fetchMemos(memos.apiUrl, { parent: memos.parent });
-			} else {
-				const response = await fetch(source);
-				if (!response.ok) throw new Error(`HTTP ${response.status}`);
-				entries = (await response.json()) as DynamicData[];
-			}
+			entries = await loadDynamicEntries({ source, memos });
 			// 更新页面计数
 			const countEl = document.querySelector("[data-dynamic-page-count]");
 			if (countEl) countEl.textContent = String(entries.length);

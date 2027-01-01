@@ -9,10 +9,8 @@ export const es: Translation = {
 	[Key.searchNoResults]: "No se han encontrado resultados.",
 	[Key.searchTypeSomething]: "Escribe algo para buscar...",
 	[Key.searchLoading]: "Buscando...",
-	[Key.searchSummary]: "Resumen",
 	[Key.searchContent]: "Contenido",
 	[Key.searchViewMore]: "Ver más resultados ({count} más)",
-	[Key.other]: "Otros",
 
 	// Navbar menu groups
 	[Key.navArticles]: "Artículos",
@@ -27,7 +25,6 @@ export const es: Translation = {
 	[Key.allCategories]: "Todas las categorías",
 	[Key.allTags]: "Todas las etiquetas",
 	[Key.allSeries]: "Todas las series",
-	[Key.recentPosts]: "Entradas recientes",
 	[Key.postList]: "Lista de entradas",
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
@@ -40,10 +37,7 @@ export const es: Translation = {
 	[Key.dynamicNoResults]: "No se han encontrado momentos",
 	[Key.dynamicLoading]: "Cargando momentos",
 	[Key.dynamicAllYears]: "Todos los años",
-	[Key.dynamicLoadMore]: "Cargar más",
-	[Key.dynamicBackToList]: "Volver a los momentos",
 	[Key.dynamicProfile]: "Ver el perfil de {name}",
-	[Key.dynamicPermalink]: "Enlace permanente a este momento",
 	[Key.dynamicCollapseGallery]: "Contraer",
 	[Key.dynamicViewOriginal]: "Ver a tamaño completo",
 	[Key.dynamicPreviousImage]: "Imagen anterior",
@@ -86,7 +80,6 @@ export const es: Translation = {
 	[Key.guestbook]: "Libro de visitas",
 	[Key.guestbookDescription]:
 		"Deja aquí tu huella y comparte tus ideas y sugerencias",
-	[Key.untitled]: "Sin título",
 	[Key.uncategorized]: "Sin categoría",
 	[Key.noTags]: "Sin etiquetas",
 
@@ -121,182 +114,12 @@ export const es: Translation = {
 
 	[Key.author]: "Autor",
 	[Key.publishedAt]: "Publicado el",
-	[Key.updatedAt]: "Actualizado el",
-	[Key.readTime]: "Tiempo de lectura",
 	[Key.license]: "Licencia",
-	[Key.bangumi]: "Bangumi",
-
-	// Bangumi Filter and Status Text
-	[Key.bangumiTitle]: "Mi Bangumi",
-	[Key.bangumiSubtitle]: "Registro de mi viaje por el mundo ACG",
-	[Key.bangumiFilterAll]: "Todo",
-	[Key.bangumiFilterWatched]: "Visto",
-	[Key.bangumiFilterWatching]: "Viendo",
-	[Key.bangumiFilterWish]: "Quiero ver",
-	[Key.bangumiFilterOnHold]: "En pausa",
-	[Key.bangumiFilterDropped]: "Abandonado",
-	[Key.bangumiFilterGamePlayed]: "Jugado",
-	[Key.bangumiFilterGamePlaying]: "Jugando",
-	[Key.bangumiFilterGameWish]: "Quiero jugar",
-	[Key.bangumiFilterBookRead]: "Leído",
-	[Key.bangumiFilterBookReading]: "Leyendo",
-	[Key.bangumiFilterBookWish]: "Quiero leer",
-	[Key.bangumiFilterMusicListened]: "Escuchado",
-	[Key.bangumiFilterMusicListening]: "Escuchando",
-	[Key.bangumiFilterMusicWish]: "Quiero escuchar",
-	[Key.bangumiStatusWish]: "Quiero ver",
-	[Key.bangumiStatusWatched]: "Visto",
-	[Key.bangumiStatusWatching]: "Viendo",
-	[Key.bangumiStatusOnHold]: "En pausa",
-	[Key.bangumiStatusDropped]: "Abandonado",
-	[Key.bangumiStatusGameWish]: "Quiero jugar",
-	[Key.bangumiStatusGamePlayed]: "Jugado",
-	[Key.bangumiStatusGamePlaying]: "Jugando",
-	[Key.bangumiStatusBookWish]: "Quiero leer",
-	[Key.bangumiStatusBookRead]: "Leído",
-	[Key.bangumiStatusBookReading]: "Leyendo",
-	[Key.bangumiStatusMusicWish]: "Quiero escuchar",
-	[Key.bangumiStatusMusicListened]: "Escuchado",
-	[Key.bangumiStatusMusicListening]: "Escuchando",
-	[Key.bangumiStatusUnknown]: "Desconocido",
-	[Key.bangumiNoData]: "Sin datos",
-	[Key.bangumiNoDataDescription]: "No hay elementos en esta categoría",
-	[Key.bangumiEmpty]: "Sin datos",
-	[Key.bangumiEmptyReason]:
-		"Posibles causas: el nombre de usuario no existe, hay un problema de conexión o se ha alcanzado el límite de la API",
-	[Key.bangumiFetchError]: "Error al obtener los datos de Bangumi",
-	[Key.bangumiFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de Bangumi durante la compilación. Esta página no está disponible temporalmente.",
-	[Key.bangumiUsername]: "Nombre de usuario",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"Consejo: indica el nombre de usuario correcto de Bangumi en la configuración de la página",
-	[Key.bangumiPrevPage]: "Anterior",
-	[Key.bangumiNextPage]: "Siguiente",
-	[Key.bangumiCurrentPage]: "Página",
-	[Key.bangumiTotalPages]: "de",
-	[Key.bangumiPage]: "página",
-
-	// Bangumi Categories
-	[Key.bangumiCategoryBook]: "Libros",
-	[Key.bangumiCategoryAnime]: "Anime",
-	[Key.bangumiCategoryMusic]: "Música",
-	[Key.bangumiCategoryGame]: "Juegos",
-	[Key.bangumiCategoryReal]: "Imagen real",
-
-	// Bangumi Data Update
-	[Key.bangumiLastUpdated]: "Datos actualizados el",
-	[Key.bangumiUpdatedAt]: "Fecha de compilación",
-	[Key.bangumiDataStatic]: "Datos estáticos",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Mi lista de novelas visuales en VNDB",
-	[Key.vndbFilterAll]: "Todo",
-	[Key.vndbFilterVoted]: "Con voto",
-	[Key.vndbFilterUnvoted]: "Sin voto",
-	[Key.vndbFilterNotes]: "Con notas",
-	[Key.vndbStatusWishlist]: "Lista de deseos",
-	[Key.vndbStatusPlaying]: "Jugando",
-	[Key.vndbStatusFinished]: "Terminado",
-	[Key.vndbStatusStalled]: "Estancado",
-	[Key.vndbStatusDropped]: "Abandonado",
-	[Key.vndbStatusUnknown]: "Desconocido",
-	[Key.vndbNoData]: "Sin datos",
-	[Key.vndbNoDataDescription]: "No hay elementos en esta categoría",
-	[Key.vndbEmpty]: "Sin datos",
-	[Key.vndbEmptyReason]:
-		"Posibles causas: el ID de usuario no existe, la lista es privada, hay un problema de red o se ha alcanzado el límite de la API",
-	[Key.vndbFetchError]: "Error al obtener los datos de VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de VNDB durante la compilación. Esta página no está disponible temporalmente.",
-	[Key.vndbNotConfigured]: "ID de usuario de VNDB no configurado",
-	[Key.vndbNotConfiguredDesc]:
-		"Configura tu ID de usuario de VNDB en src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Datos actualizados el",
-	[Key.vndbVotes]: "votos",
-	[Key.vndbLengthVeryShort]: "Muy corta",
-	[Key.vndbLengthShort]: "Corta",
-	[Key.vndbLengthMedium]: "Media",
-	[Key.vndbLengthLong]: "Larga",
-	[Key.vndbLengthVeryLong]: "Muy larga",
-
-	// Anime Tracking - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "Lo que sigo en Bilibili (anime y series)",
-	[Key.bilibiliNotConfigured]: "Bilibili no configurado",
-	[Key.bilibiliNotConfiguredDesc]:
-		"Configura bilibili.uid en src/config/siteConfig.ts",
-
-	// Anime Tracking - Shared components
-	[Key.animeTotal]: "Total",
-	[Key.animeAverageRating]: "Nota media",
-	[Key.animeSearch]: "Buscar anime...",
-	[Key.animeAllTypes]: "Todo",
-	[Key.animeTV]: "Anime de TV",
-	[Key.animeMovie]: "Película",
-	[Key.animeRatingDesc]: "Mayor puntuación",
-	[Key.animeRatingAsc]: "Menor puntuación",
-	[Key.animeDateDesc]: "Más recientes",
-	[Key.animeDateAsc]: "Más antiguos",
-	[Key.animeNoResults]: "No se ha encontrado ningún anime",
-	[Key.animeLastUpdated]: "Datos actualizados el",
-	[Key.animeEpStatus]: "Progreso",
-	[Key.animeViewDetails]: "Ver detalles",
-	[Key.animeBilibiliAvg]: "Media en Bilibili",
-	[Key.animeNoOverview]: "Sinopsis no disponible",
-	[Key.animeClose]: "Cerrar",
-	[Key.animeSynopsis]: "Sinopsis",
-	[Key.animeWatchNow]: "Ver ahora",
-	[Key.animeAllWithCount]: "Todo ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "Películas ({count})",
-	[Key.animeTypeAnime]: "Anime",
-	[Key.animeTypeMovie]: "Película",
-	[Key.animeTypeDocumentary]: "Documental",
-	[Key.animeTypeChinese]: "Animación china",
-	[Key.animeTypeDrama]: "Serie de TV",
-	[Key.animeTypeConcert]: "Concierto",
-
-	// MyAnimeList
-	[Key.mal]: "MyAnimeList",
-	[Key.malSubtitle]: "Mis listas de anime y manga en MyAnimeList",
-	[Key.malCategoryAnime]: "Anime",
-	[Key.malCategoryManga]: "Manga",
-	[Key.malFilterAll]: "Todo",
-	[Key.malStatusWatching]: "Viendo",
-	[Key.malStatusReading]: "Leyendo",
-	[Key.malStatusCompleted]: "Completado",
-	[Key.malStatusOnHold]: "En pausa",
-	[Key.malStatusDropped]: "Abandonado",
-	[Key.malStatusPlanToWatch]: "Pendiente de ver",
-	[Key.malStatusPlanToRead]: "Pendiente de leer",
-	[Key.malNoData]: "Sin datos",
-	[Key.malNoDataDescription]: "No hay elementos en esta categoría",
-	[Key.malEmpty]: "Sin datos",
-	[Key.malEmptyReason]:
-		"Posibles causas: el nombre de usuario no existe, la lista es privada, el Client ID no es válido o hay un problema de red",
-	[Key.malFetchError]: "Error al obtener los datos de MyAnimeList",
-	[Key.malFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de MyAnimeList durante la compilación. Comprueba el nombre de usuario y el Client ID, y asegúrate de que la lista sea pública.",
-	[Key.malNotConfigured]: "MyAnimeList no configurado",
-	[Key.malNotConfiguredDesc]:
-		"Configura tu nombre de usuario y el Client ID de MyAnimeList en src/config/siteConfig.ts. La lista debe ser pública.",
-	[Key.malLastUpdated]: "Datos actualizados el",
-	[Key.malSeasonWinter]: "Invierno",
-	[Key.malSeasonSpring]: "Primavera",
-	[Key.malSeasonSummer]: "Verano",
-	[Key.malSeasonFall]: "Otoño",
 
 	// Pagination
-	[Key.paginationFirst]: "Primera",
 	[Key.paginationPrev]: "Anterior",
 	[Key.paginationNext]: "Siguiente",
-	[Key.paginationLast]: "Última",
 	[Key.paginationPage]: "Página",
-	[Key.paginationOf]: "de",
-	[Key.paginationTotal]: ", total",
-	[Key.paginationRecords]: " registros",
 	[Key.paginationJump]: "Ir a la página",
 
 	// 404 Page
@@ -343,16 +166,6 @@ export const es: Translation = {
 	[Key.lastModifiedOutdated]: "Parte del contenido puede estar desactualizado",
 	[Key.lastModifiedDaysAgo]: "hace {days} días",
 	[Key.year]: "año",
-	[Key.month]: "mes",
-	[Key.day]: "día",
-	[Key.hour]: "hora",
-	[Key.minute]: "minuto",
-	[Key.second]: "segundo",
-
-	// Page Views Statistics
-	[Key.pageViews]: "Visitas",
-	[Key.pageViewsLoading]: "Cargando...",
-	[Key.pageViewsError]: "Estadísticas no disponibles",
 
 	// Pinned
 	[Key.pinned]: "Fijado",
@@ -375,31 +188,18 @@ export const es: Translation = {
 	// Encrypted
 	[Key.postEncrypted]: "Esta entrada está cifrada",
 
-	// Wallpaper Mode
-
-	// Wallpaper Settings
-
-	// Settings Panel Tabs
-
 	// Card Style
 	[Key.cardSettings]: "Estilo de tarjetas",
 	[Key.cardBorder]: "Borde y sombra de tarjetas",
 	[Key.cardFollowTheme]: "Tarjetas con el color del tema",
-
-	// Post List Layout
 
 	// Sponsor Page
 	[Key.sponsor]: "Patrocinio",
 	[Key.sponsorTitle]: "Apóyame",
 	[Key.sponsorDescription]:
 		"Si mi contenido te ha resultado útil, puedes apoyarme a través de los siguientes métodos. ¡Tu apoyo me anima a seguir creando!",
-	[Key.sponsorMethods]: "Métodos de pago",
 	[Key.sponsorList]: "Patrocinadores",
 	[Key.sponsorEmpty]: "Aún no hay patrocinadores",
-	[Key.sponsorAmount]: "Importe",
-	[Key.sponsorDate]: "Fecha",
-	[Key.sponsorMessage]: "Mensaje",
-	[Key.sponsorAnonymous]: "Anónimo",
 	[Key.scanToSponsor]: "Escanea para apoyar",
 	[Key.sponsorGoTo]: "Ir a patrocinar",
 	[Key.sponsorButton]: "Apoyar y compartir",
@@ -413,7 +213,6 @@ export const es: Translation = {
 	// Site Statistics
 	[Key.siteStats]: "Estadísticas del sitio",
 	[Key.siteStatsPostCount]: "Entradas",
-	[Key.siteStatsDynamicCount]: "Momentos",
 	[Key.siteStatsCategoryCount]: "Categorías",
 	[Key.siteStatsTagCount]: "Etiquetas",
 	[Key.siteStatsTotalWords]: "Total de palabras",
@@ -478,7 +277,6 @@ export const es: Translation = {
 	[Key.gallery]: "Galería",
 	[Key.galleryDescription]: "Capturando los momentos bonitos de la vida",
 	[Key.galleryPhotos]: "fotos",
-	[Key.galleryAlbums]: "álbumes",
 	[Key.galleryNoAlbums]: "Aún no hay álbumes",
 	[Key.galleryBackToAlbums]: "Volver a los álbumes",
 	[Key.galleryEnterAlbum]: "Abrir álbum",
@@ -494,8 +292,6 @@ export const es: Translation = {
 	[Key.passwordError]: "Contraseña incorrecta. Inténtalo de nuevo.",
 	[Key.passwordProtectedRss]:
 		"Este artículo está cifrado. Visita el sitio web para verlo.",
-
-	// Background video player
 
 	// Immersive Reading
 	[Key.immersiveReading]: "Lectura inmersiva",

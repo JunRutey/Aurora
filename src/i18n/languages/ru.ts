@@ -9,10 +9,8 @@ export const ru: Translation = {
 	[Key.searchNoResults]: "Результаты не найдены.",
 	[Key.searchTypeSomething]: "Введите ключевое слово для поиска...",
 	[Key.searchLoading]: "Поиск...",
-	[Key.searchSummary]: "Резюме",
 	[Key.searchContent]: "Содержание",
 	[Key.searchViewMore]: "Показать еще ({count} шт)",
-	[Key.other]: "Прочее",
 
 	// Группы меню навигации
 	[Key.navArticles]: "Статьи",
@@ -27,7 +25,6 @@ export const ru: Translation = {
 	[Key.allCategories]: "Все категории",
 	[Key.allTags]: "Все теги",
 	[Key.allSeries]: "Все серии",
-	[Key.recentPosts]: "Последние посты",
 	[Key.postList]: "Список постов",
 	[Key.tableOfContents]: "Содержание",
 	[Key.tocEmpty]: "На этой странице нет оглавления",
@@ -40,10 +37,7 @@ export const ru: Translation = {
 	[Key.dynamicNoResults]: "Подходящие публикации не найдены",
 	[Key.dynamicLoading]: "Загрузка публикаций",
 	[Key.dynamicAllYears]: "Все годы",
-	[Key.dynamicLoadMore]: "Загрузить ещё",
-	[Key.dynamicBackToList]: "Назад к публикациям",
 	[Key.dynamicProfile]: "Открыть профиль {name}",
-	[Key.dynamicPermalink]: "Постоянная ссылка на публикацию",
 	[Key.dynamicCollapseGallery]: "Свернуть",
 	[Key.dynamicViewOriginal]: "Открыть оригинал",
 	[Key.dynamicPreviousImage]: "Предыдущее изображение",
@@ -86,7 +80,6 @@ export const ru: Translation = {
 	[Key.guestbook]: "Гостевая книга",
 	[Key.guestbookDescription]:
 		"Добро пожаловать, оставьте свой след здесь, поделитесь своими мыслями и предложениями",
-	[Key.untitled]: "Без названия",
 	[Key.uncategorized]: "Без категории",
 	[Key.noTags]: "Нет тегов",
 
@@ -120,182 +113,14 @@ export const ru: Translation = {
 
 	[Key.author]: "Автор",
 	[Key.publishedAt]: "Опубликовано",
-	[Key.updatedAt]: "Обновлено",
-	[Key.readTime]: "Время чтения",
 	[Key.license]: "Лицензия",
-	[Key.bangumi]: "Bangumi",
-
-	// Фильтр и статус Бангуми текст
-	[Key.bangumiTitle]: "Мой Bangumi",
-	[Key.bangumiSubtitle]: "Запись моего аниме путешествия",
-	[Key.bangumiFilterAll]: "Все",
-	[Key.bangumiFilterWatched]: "Просмотрено",
-	[Key.bangumiFilterWatching]: "Смотрю",
-	[Key.bangumiFilterWish]: "Хочу",
-	[Key.bangumiFilterOnHold]: "Отложено",
-	[Key.bangumiFilterDropped]: "Брошено",
-	[Key.bangumiFilterGamePlayed]: "Пройдено",
-	[Key.bangumiFilterGamePlaying]: "Играю",
-	[Key.bangumiFilterGameWish]: "Хочу сыграть",
-	[Key.bangumiFilterBookRead]: "Прочитано",
-	[Key.bangumiFilterBookReading]: "Читаю",
-	[Key.bangumiFilterBookWish]: "Хочу прочитать",
-	[Key.bangumiFilterMusicListened]: "Прослушано",
-	[Key.bangumiFilterMusicListening]: "Слушаю",
-	[Key.bangumiFilterMusicWish]: "Хочу послушать",
-	[Key.bangumiStatusWish]: "Хочу",
-	[Key.bangumiStatusWatched]: "Просмотрено",
-	[Key.bangumiStatusWatching]: "Смотрю",
-	[Key.bangumiStatusOnHold]: "Отложено",
-	[Key.bangumiStatusDropped]: "Брошено",
-	[Key.bangumiStatusGameWish]: "Хочу сыграть",
-	[Key.bangumiStatusGamePlayed]: "Пройдено",
-	[Key.bangumiStatusGamePlaying]: "Играю",
-	[Key.bangumiStatusBookWish]: "Хочу прочитать",
-	[Key.bangumiStatusBookRead]: "Прочитано",
-	[Key.bangumiStatusBookReading]: "Читаю",
-	[Key.bangumiStatusMusicWish]: "Хочу послушать",
-	[Key.bangumiStatusMusicListened]: "Прослушано",
-	[Key.bangumiStatusMusicListening]: "Слушаю",
-	[Key.bangumiStatusUnknown]: "Неизвестно",
-	[Key.bangumiNoData]: "Нет данных",
-	[Key.bangumiNoDataDescription]: "В этой категории нет элементов",
-	[Key.bangumiEmpty]: "Нет данных",
-	[Key.bangumiEmptyReason]:
-		"Возможные причины: имя пользователя не существует, проблема с подключением к сети или ограничение API",
-	[Key.bangumiFetchError]: "Ошибка загрузки данных Bangumi",
-	[Key.bangumiFetchErrorDesc]:
-		"Не удалось загрузить данные из Bangumi API при сборке. Эта страница временно недоступна.",
-	[Key.bangumiUsername]: "Имя пользователя",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"Подсказка: установите правильное имя пользователя Bangumi в конфигурации страницы",
-	[Key.bangumiPrevPage]: "Предыдущая",
-	[Key.bangumiNextPage]: "Следующая",
-	[Key.bangumiCurrentPage]: "Страница",
-	[Key.bangumiTotalPages]: "из",
-	[Key.bangumiPage]: "страница",
-
-	// Категории Бангуми
-	[Key.bangumiCategoryBook]: "Книга",
-	[Key.bangumiCategoryAnime]: "Аниме",
-	[Key.bangumiCategoryMusic]: "Музыка",
-	[Key.bangumiCategoryGame]: "Игра",
-	[Key.bangumiCategoryReal]: "Реальный",
-
-	// Обновление данных Бангуми
-	[Key.bangumiLastUpdated]: "Дата обновления данных",
-	[Key.bangumiUpdatedAt]: "Время сборки",
-	[Key.bangumiDataStatic]: "Статические данные",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Мой список визуальных новелл VNDB",
-	[Key.vndbFilterAll]: "Все",
-	[Key.vndbFilterVoted]: "Оценено",
-	[Key.vndbFilterUnvoted]: "Без оценки",
-	[Key.vndbFilterNotes]: "С заметками",
-	[Key.vndbStatusWishlist]: "Хочу сыграть",
-	[Key.vndbStatusPlaying]: "Играю",
-	[Key.vndbStatusFinished]: "Пройдено",
-	[Key.vndbStatusStalled]: "Отложено",
-	[Key.vndbStatusDropped]: "Брошено",
-	[Key.vndbStatusUnknown]: "Неизвестно",
-	[Key.vndbNoData]: "Нет данных",
-	[Key.vndbNoDataDescription]: "В этой категории нет элементов",
-	[Key.vndbEmpty]: "Нет данных",
-	[Key.vndbEmptyReason]:
-		"Возможные причины: ID пользователя не существует, список закрыт, проблемы с сетью или ограничение API",
-	[Key.vndbFetchError]: "Ошибка загрузки данных VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"Не удалось загрузить данные из VNDB API при сборке. Эта страница временно недоступна.",
-	[Key.vndbNotConfigured]: "ID пользователя VNDB не настроен",
-	[Key.vndbNotConfiguredDesc]:
-		"Укажите ID пользователя VNDB в src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Дата обновления данных",
-	[Key.vndbVotes]: "голосов",
-	[Key.vndbLengthVeryShort]: "Очень короткая",
-	[Key.vndbLengthShort]: "Короткая",
-	[Key.vndbLengthMedium]: "Средняя",
-	[Key.vndbLengthLong]: "Длинная",
-	[Key.vndbLengthVeryLong]: "Очень длинная",
-
-	// Отслеживание аниме - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "Мой список Bilibili (аниме и сериалы)",
-	[Key.bilibiliNotConfigured]: "Источник данных Bilibili не настроен",
-	[Key.bilibiliNotConfiguredDesc]:
-		"Настройте bilibili.uid в src/config/siteConfig.ts",
 
 	// Отслеживание аниме - общие компоненты
-	[Key.animeTotal]: "Всего",
-	[Key.animeAverageRating]: "Средний рейтинг",
-	[Key.animeSearch]: "Поиск аниме...",
-	[Key.animeAllTypes]: "Все",
-	[Key.animeTV]: "TV Аниме",
-	[Key.animeMovie]: "Фильм",
-	[Key.animeRatingDesc]: "По рейтингу ↓",
-	[Key.animeRatingAsc]: "По рейтингу ↑",
-	[Key.animeDateDesc]: "Сначала новые",
-	[Key.animeDateAsc]: "Сначала старые",
-	[Key.animeNoResults]: "Аниме не найдено",
-	[Key.animeLastUpdated]: "Дата обновления данных",
-	[Key.animeEpStatus]: "Прогресс",
-	[Key.animeViewDetails]: "Подробнее",
-	[Key.animeBilibiliAvg]: "Bilibili ср.",
-	[Key.animeNoOverview]: "Нет описания",
-	[Key.animeClose]: "Закрыть",
-	[Key.animeSynopsis]: "Описание",
-	[Key.animeWatchNow]: "Смотреть",
-	[Key.animeAllWithCount]: "Все ({count})",
-	[Key.animeTVWithCount]: "ТВ ({count})",
-	[Key.animeMovieWithCount]: "Фильм ({count})",
-	[Key.animeTypeAnime]: "Аниме",
-	[Key.animeTypeMovie]: "Фильм",
-	[Key.animeTypeDocumentary]: "Документальный",
-	[Key.animeTypeChinese]: "Китайское аниме",
-	[Key.animeTypeDrama]: "Сериал",
-	[Key.animeTypeConcert]: "Концерт",
-
-	// MyAnimeList
-	[Key.mal]: "MyAnimeList",
-	[Key.malSubtitle]: "Мои списки аниме и манги из MyAnimeList",
-	[Key.malCategoryAnime]: "Аниме",
-	[Key.malCategoryManga]: "Манга",
-	[Key.malFilterAll]: "Все",
-	[Key.malStatusWatching]: "Смотрю",
-	[Key.malStatusReading]: "Читаю",
-	[Key.malStatusCompleted]: "Просмотрено",
-	[Key.malStatusOnHold]: "Отложено",
-	[Key.malStatusDropped]: "Брошено",
-	[Key.malStatusPlanToWatch]: "Хочу посмотреть",
-	[Key.malStatusPlanToRead]: "Хочу прочитать",
-	[Key.malNoData]: "Нет данных",
-	[Key.malNoDataDescription]: "В этой категории нет элементов",
-	[Key.malEmpty]: "Нет данных",
-	[Key.malEmptyReason]:
-		"Возможные причины: имя пользователя не существует, список закрыт, неверный Client ID или проблема с сетью",
-	[Key.malFetchError]: "Ошибка загрузки данных MyAnimeList",
-	[Key.malFetchErrorDesc]:
-		"Не удалось загрузить данные из MyAnimeList API при сборке. Проверьте имя пользователя и Client ID, а также убедитесь, что список открыт.",
-	[Key.malNotConfigured]: "MyAnimeList не настроен",
-	[Key.malNotConfiguredDesc]:
-		"Укажите имя пользователя и Client ID MyAnimeList в src/config/siteConfig.ts (список должен быть открытым)",
-	[Key.malLastUpdated]: "Дата обновления данных",
-	[Key.malSeasonWinter]: "Зима",
-	[Key.malSeasonSpring]: "Весна",
-	[Key.malSeasonSummer]: "Лето",
-	[Key.malSeasonFall]: "Осень",
 
 	// Пагинация
-	[Key.paginationFirst]: "Первая",
 	[Key.paginationPrev]: "Предыдущая",
 	[Key.paginationNext]: "Следующая",
-	[Key.paginationLast]: "Последняя",
 	[Key.paginationPage]: "Страница",
-	[Key.paginationOf]: "из",
-	[Key.paginationTotal]: ", всего",
-	[Key.paginationRecords]: " записей",
 	[Key.paginationJump]: "Перейти к странице",
 
 	// 404 Страница
@@ -342,16 +167,6 @@ export const ru: Translation = {
 	[Key.lastModifiedOutdated]: "Некоторый контент может быть устаревшим",
 	[Key.lastModifiedDaysAgo]: "{days} дней назад",
 	[Key.year]: "год",
-	[Key.month]: "месяц",
-	[Key.day]: "день",
-	[Key.hour]: "час",
-	[Key.minute]: "минута",
-	[Key.second]: "секунда",
-
-	// Статистика просмотров
-	[Key.pageViews]: "Просмотры",
-	[Key.pageViewsLoading]: "Загрузка...",
-	[Key.pageViewsError]: "Статистика недоступна",
 
 	// Закреплено
 	[Key.pinned]: "Закреплено",
@@ -374,31 +189,18 @@ export const ru: Translation = {
 	// Зашифровано
 	[Key.postEncrypted]: "Эта статья зашифрована",
 
-	// Режим обоев
-
-	// Настройки обоев
-
-	// Вкладки панели настроек
-
 	// Стиль карточек
 	[Key.cardSettings]: "Стиль карточек",
 	[Key.cardBorder]: "Рамка и тень карточек",
 	[Key.cardFollowTheme]: "Карточки跟随主题色",
-
-	// Макет списка сообщений
 
 	// Страница спонсоров
 	[Key.sponsor]: "Спонсор",
 	[Key.sponsorTitle]: "Поддержать меня",
 	[Key.sponsorDescription]:
 		"Если мой контент был полезен для вас, добро пожаловать поддержать меня следующими способами. Ваша поддержка - это движущая сила моего постоянного творчества!",
-	[Key.sponsorMethods]: "Способы оплаты",
 	[Key.sponsorList]: "Спонсоры",
 	[Key.sponsorEmpty]: "Пока нет спонсоров",
-	[Key.sponsorAmount]: "Сумма",
-	[Key.sponsorDate]: "Дата",
-	[Key.sponsorMessage]: "Сообщение",
-	[Key.sponsorAnonymous]: "Анонимно",
 	[Key.scanToSponsor]: "Сканировать для поддержки",
 	[Key.sponsorGoTo]: "Перейти к спонсору",
 	[Key.sponsorButton]: "Поддержка и Поделиться",
@@ -412,7 +214,6 @@ export const ru: Translation = {
 	// Статистика сайта
 	[Key.siteStats]: "Статистика сайта",
 	[Key.siteStatsPostCount]: "Статьи",
-	[Key.siteStatsDynamicCount]: "Публикации",
 	[Key.siteStatsCategoryCount]: "Категории",
 	[Key.siteStatsTagCount]: "Теги",
 	[Key.siteStatsTotalWords]: "Всего слов",
@@ -477,7 +278,6 @@ export const ru: Translation = {
 	[Key.gallery]: "Галерея",
 	[Key.galleryDescription]: "Запечатлеть прекрасные моменты жизни",
 	[Key.galleryPhotos]: "фото",
-	[Key.galleryAlbums]: "альбомов",
 	[Key.galleryNoAlbums]: "Пока нет альбомов",
 	[Key.galleryBackToAlbums]: "Вернуться к альбомам",
 	[Key.galleryEnterAlbum]: "Открыть альбом",
@@ -493,8 +293,6 @@ export const ru: Translation = {
 	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
 	[Key.passwordProtectedRss]:
 		"Эта статья зашифрована. Пожалуйста, посетите сайт для просмотра.",
-
-	// Фоновый видеоплеер
 
 	// Чтение без отвлечений
 	[Key.immersiveReading]: "Чтение без отвлечений",

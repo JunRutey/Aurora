@@ -114,3 +114,146 @@ Meteor 是 Android Compose 项目（不是网页主题）。本次直接移植�
 - 动态流光全周期数值测试（160 步 × 6 色板 × 亮/暗）验证相对亮度保持与 WCAG AA 对比度达标。
 
 建议在 CI 或你自己的构建环境里执行一次 `pnpm install --frozen-lockfile && pnpm build` 做最终产物与浏览器实测（重点看右上角调色板与动态流光切换、亮暗切换、移动端导航抽屉和文章页代码块/图片显示）。
+
+---
+
+## 6. 第二轮精简（2026-01-01）：按需加载与死代码清理
+
+本轮不改技术栈（Astro + Svelte + TypeScript 仍是静态博客最合适的选择），重点是把“已经决定不用或默认关闭”的代码从访客实际加载的链路中彻底拿掉，并补一个零额外依赖的搜索快捷键。
+
+### 6.1 客户端体积变化（`dist/_astro` 原始体积）
+
+| 项目 | 之前 | 之后 | 说明 |
+| --- | --- | --- | --- |
+| 翻译共享块 `translation.*.js` | **136.3 KB** | **15.8 KB** | `astro.config.mjs` 新增 Vite 转换插件：构建时把 `src/i18n/translation.ts` 换成只引入当前 `siteConfig.lang` 的最小模块；非中文站点附带 `zh_CN` 兜底。类型检查与配置加载仍读原文件，`PUBLIC_SITE_LANG` 切换能力保留 |
+| 服务层 `services.*.js`（含 `marked`） | **67.0 KB**（首页/动态页共享） | 默认不加载 | Memos 服务改为仅在 `dynamicConfig.memos.enable` 为 true 时动态 `import()`；默认关闭时不再把 `marked` 与 Memos 适配代码打进首屏。`memos-service.*.js` 为 65.6 KB，仅启用时加载 |
+| Fancybox `dist.*.js` + `fancybox.*.css` | 107.3 KB + 31.9 KB（有图页面加载后即请求） | 0（未交互时） | 本轮改为事件委托按需加载（第三轮已进一步替换为自研灯箱，见 §7） |
+| 截取 i18n 键 | 397 个键 | 229 个键 | 删除 168 个全站无引用的键（含已删追番功能的约 140 个），7 套语言文件与 `i18nKey.ts` 同步裁剪 |
+
+### 6.2 源码与构建精简
+
+- **删除已关闭的追番类页面**：`/bilibili/`、`/bangumi/`、`/vndb/`、`/myanimelist/` 四个页面及其 12 个 Svelte 组件、3 个接口服务、3 个工具模块、5 个类型、NSFW 工具与 `media-grid.css`、`GridSkeleton.svelte`、`FilterControls.svelte`、`TabNav.svelte` 一并移除；对应的页面开关、`siteConfig` 配置块、导航预设、`llms.txt` 页面列表、sitemap 过滤和 `siteConfig.pages` 类型同步清理。构建页数由 **28 → 24**（此前 4 个关闭页面只会输出 404 重定向存根）。
+- **构建链减负**：移除 `scripts/generate-vndb-covers.ts` 与 `pnpm build` 中的对应步骤，构建链变为 `generate-lqips → astro build → minify-inline-scripts → pagefind`。
+- **清理遗留死文件**：`src/utils/github-card-utils.ts`、`src/utils/memos-adapter.ts`（已合并进 `memos-service`）、`src/services/index.ts` 桶文件、`src/plugins/plantuml-render-script.js`（已被 `plantuml-theme-switch.js` 取代）。
+- **文档同步**：`src/components/README.md`、`AGENTS.md`、`CLAUDE.md` 已更新，移除已删组件与 VNDB 构建描述。被删功能需要恢复时可直接从 git 历史取回。
+
+### 6.3 新功能：搜索快捷键
+
+- `Ctrl + K` / `⌘ + K`：任意页面聚焦桌面搜索框；手机/平板宽度下自动打开搜索面板并聚焦面板内输入框。
+- `/`：非输入状态（焦点不在 input/textarea/select/contenteditable）时快速聚焦搜索，与常见文档站一致。
+- 桌面搜索框右侧新增 `Ctrl K` / `⌘K` 键帽提示，聚焦时自动淡出；实现全部在现有 `Search.svelte` 中，无新增依赖。
+
+### 6.4 本轮验证
+
+- `pnpm type-check`：通过，0 错误。
+- `pnpm check`（`astro check`）：223 个文件，0 errors / 0 warnings / 0 hints。
+- `pnpm build`：完整构建成功，24 页；Pagefind 索引 9 个页面、1650 词。
+- `pnpm exec biome check`（改动文件）：通过（仅 1 条建议级 info）。
+- Playwright（headless Chromium，`astro preview`）实测：
+  - 首页空闲时未请求 Fancybox JS/CSS，也未请求 `memos-service`；
+  - 文章页（含正文图片）空闲时仅加载 Fancybox 管理器小脚本，悬停后预热、点击后灯箱可见且 URL 未跳转；
+  - 首页按 `/` 与 `Ctrl+K` 均聚焦 `#search-input-desktop`，键帽提示显示 `Ctrl K`；
+  - 页面脚本错误 0（仅主动中断的 `pagefind.js` 请求属正常预览行为）。
+
+> 备注：本轮在本地实际执行了完整 `pnpm build` 与浏览器验证；`src/constants/lqips.json` 构建后产生的无关格式变化已还原，未纳入改动。
+
+---
+
+## 7. 第三轮（2026-01-01 晚）：底层重构、自研替代与依赖升级
+
+目标：继续用更小的自研模块替换大依赖、同步升级可安全升级的依赖、清理冗余直接依赖，并保持零回归。
+
+### 7.1 大依赖 → 自研小模块
+
+| 原依赖 | 替换实现 | 体积变化（`dist/_astro` 原始） |
+| --- | --- | --- |
+| `@fancyapps/ui`（Fancybox 6） | `src/utils/lightbox.ts` + `src/styles/lightbox.css` + `LightboxManager.astro`（事件委托、意图预热、分组浏览、键盘左右/ESC、点击或按键缩放、缩放后拖动平移、触摸滑动、焦点恢复、滚动锁、Swup 换页自动关闭） | 107.3 KB JS + 31.9 KB CSS → 灯箱块 4.65 KB（含样式）+ 管理器 1.84 KB，**按需加载** |
+| `marked` | `src/utils/memos-markdown.ts`（自研安全 Markdown 渲染：标题、段落/换行、粗斜体、删除线、行内代码、围栏代码块、引用、有序/无序列表、链接/自动链接、图片提取；全部文本先做 HTML 转义，链接/图片协议白名单校验） | Memos 服务块 65.6 KB → **4.12 KB** |
+| `@iconify/svelte` + `@iconify/types` + `@iconify/utils` | `Icon.svelte` 直接读取 `icons-data.json` 输出 `<svg>`；`icons-data.json` 从 30 个图标裁剪为 Svelte 实际用到的 11 个（14.5 KB → 5.1 KB） | Icon 客户端块 22.1 KB → **6.12 KB** |
+| `dayjs` + `dayjs/plugin/utc` | 文章页“上次编辑时间”改用原生 `Date` + 已有 `formatDateToYYYYMMDD`（按站点时区输出日期） | 移除整包 |
+| `@mermanjs/web`（仅用于一个 SVG 安全断言，约 23 MB 安装体积） | `src/plugins/utils/svg-safety.mjs`：校验完整 `<svg>` 根元素，拒绝 script/iframe/object/embed/form/img 等危险元素、`on*` 事件属性、`javascript:`/`vbscript:`/`data:text/html`、外部 `href`/`xlink:href`、外部 `url()`、`@import`、`src`/`srcdoc` | 移除 23.3 MB 构建依赖 |
+
+### 7.2 Merman 0.14 升级适配（重要）
+
+- Merman 0.13.1 升级到 0.14.0 后，Options JSON schema 由 3 升为 4，主题预设表也变化（旧的 `editor`、`ayu`、`one-dark` 等已不存在）。原插件仍写 `version: 3`，且默认主题 `editor` 在新版不可用——**只有含 Mermaid 图表的文章才会暴露错误**，当前内容无 Mermaid 块所以构建不会报错。
+- 已修正 `src/plugins/rehype-mermaid.mjs` 为 `version: 4`；`src/config/mermaidConfig.ts` 与 `src/types/mermaidConfig.ts` 同步为 0.14 的主题预设（默认 `lightTheme: "studio"`、`darkTheme: "studio"`，可选列表见配置注释）。
+- 已用 `@mermanjs/node` 0.14 实际渲染 `flowchart` 的 light/dark SVG，验证本地校验器通过，并验证 11 类恶意 SVG 输入全部被拒绝。
+
+### 7.3 依赖变更
+
+- **移除 10 个直接依赖**：`@fancyapps/ui`、`marked`、`dayjs`、`@iconify/svelte`、`@iconify/types`、`@iconify/utils`、`@mermanjs/web`、`@astrojs/markdown-satteri`、`satteri`、`@napi-rs/wasm-runtime`。
+- **升级 10 个包**：`astro 7.5.3 → 7.5.5`、`@astrojs/cloudflare 15.0.0 → 15.0.1`、`svelte 5.63.0 → 5.64.0`、`katex 0.19.1 → 0.19.6`、`glob 13.0.7 → 15.0.20`、`@mermanjs/node 0.13.1 → 0.14.0`、`@mermanjs/web 0.13.1 → 0.14.0`（随后已移除）、`tsx 4.23.16 → 4.23.18`、`rehype-code-group 2.0.1 → 2.2.0`、`@iconify-json/simple-icons 1.2.107 → 1.2.108`。
+- **有意保留**：`typescript 6.0.3`（TS 7 尚未确认与 `@astrojs/check` / Svelte 工具链兼容）；`@mermanjs/node`（Mermaid 构建期渲染仍需要）；`qrcode`（海报二维码）；`sanitize-html`（RSS 内容清理）。
+- `pnpm peers check` 仅剩既有 `@expressive-code/core` 版本冲突（`ec-lang-logo` 要求 `^0.41.3`，另外两个插件要求 `^0.44.1`），与本次改动无关且不阻塞构建。
+- `src/astro-modules.d.ts` 补充 `declare module "*.svelte"`，让纯 `tsc` 的 `pnpm type-check` 在移除 `@iconify/svelte` 后仍能为 `.ts` barrel 中的 Svelte 导入提供兜底类型。
+
+### 7.4 体积与验证
+
+- `dist/_astro` JS+CSS 总原始体积：**836.2 KB → 616.1 KB**（约 −26%）；本轮主要减少：Fancybox −139.2 KB、marked 服务块 −61.5 KB、Icon −16 KB。
+- `pnpm type-check`：通过，0 错误。
+- `pnpm check`（`astro check`）：223 个文件，0 errors / 0 warnings / 0 hints。
+- `pnpm exec biome check ./src ./scripts`：260 个文件，0 问题。
+- `pnpm build`：完整构建成功（24 页；Pagefind 索引 9 页 / 1650 词）。
+- 自研模块单测（临时脚本）：Memos Markdown 12 项断言通过（含 XSS 转义、javascript: 拒绝、图片相对地址补全）；SVG 安全校验 11 类恶意输入全部拒绝，Merman schema 4 的 light/dark 渲染均通过。
+- Playwright（headless Chromium，`astro preview`）实测：
+  - 首页/文章页/动态页空闲时 `lightbox` 模块请求数为 0；图标渲染 8 个、无 `Icon not found`；
+  - 文章页悬停图片才请求 `lightbox.*.js`，点击打开且 URL 不变；点击图片缩放 `scale(2)` / 再点还原；
+  - 注入双图 `data-fancybox` 分组：计数 1/2 → 右方向键 2/2 → 上一张按钮 1/2；缩放后拖动仍保持打开；ESC 关闭并恢复滚动；
+  - 项目封面 `[data-fancybox="project-cover"]` 正常打开/关闭；
+  - 桌面 `/` 和 `Ctrl+K` 聚焦搜索；移动端 `Ctrl+K` 打开面板并聚焦面板输入框；
+  - 页面脚本错误 0。
+
+> 本轮同样在本地执行了完整构建与浏览器验证；`dist` 与临时验证脚本、日志均已清理，`src/constants/lqips.json` 的构建格式变化已还原。
+
+---
+
+## 8. 第四轮（2026-01-02 凌晨）：数据流与缓存分层重构
+
+目标：将客户端数据流整理为「UI → 服务层 → 传输层 → 缓存/偏好层」，移除混合职责的 `ContentCache` / `AssetsCache` 与残留死代码，修复缓存作用域、增量合并等正确性问题。完整约定见 [Data-Flow-Architecture.md](./Data-Flow-Architecture.md)。
+
+### 8.1 新分层
+
+| 层 | 文件 | 职责 |
+| --- | --- | --- |
+| UI | `DynamicFeed.svelte`、`DynamicSidebar.svelte` 等 | 只调用 `loadDynamicEntries()` 或读取设置接口，不直接拼 `fetch`、不直接读写 storage |
+| 服务入口 | `src/services/dynamic-source.ts` | 统一本地 JSON / 第三方 JSON / Memos 三种数据源；60s 内存短缓存 + 并发去重；仅在 Memos 启用时动态导入服务块 |
+| 数据访问 | `src/services/memos-service.ts` | Memos API 拉取、作用域缓存、条件请求、增量合并、SWR、原始数据 → `DynamicEntry` 转换；自持 `ff:memos:` 命名空间的 `CacheManager` |
+| 传输 | `src/services/http.ts` | 统一 15s 超时与外部取消信号、`HttpError`、`allowStatuses`（304 放行）、`fetchJson`、`dedupeRequest` |
+| 缓存核心 | `src/cache/core.ts` | 通用内存 + localStorage 缓存：TTL、schema 版本淘汰、配额淘汰；不包含业务逻辑 |
+| 偏好 | `src/cache/settings-cache.ts` | 仅用户偏好（主题、色板、显示、效果等），默认值由调用方提供 |
+| 桥接 | `src/cache/bridge.ts` + `CacheBootstrap.astro` + `CacheInit.astro` | 内联脚本最小入口：`window.__cache.settings` 与 `window.__cache.content` 密码；`CacheInit` 仅执行 `installBridge()` |
+| 领域类型 | `src/types/dynamic.ts` | 本地 JSON 与 Memos 共用的 `DynamicEntry` / `DynamicImage` / `MemosConfig`；`types/dynamicConfig.ts` 复用 `MemosConfig`，旧拼写 `DynamicMemocsConfig` 保留为 deprecated alias |
+
+关键缓存键：
+- 用户偏好：`ff:settings:2:<key>`（双写旧裸 key 供首屏内联脚本读取，启动时兼容迁移）。
+- Memos：`ff:memos:1:<归一化 apiUrl>|<parent>|<pageSize>|<maxPages>`，存 `{ raw, sync: { etag?, lastModified?, syncedAt } }`；新鲜期 10 分钟，过期走 SWR + 增量 `filter=update_time > "last"`，按原始 `memo.name` 合并。
+- 本地/第三方 JSON：按 `source` 隔离的内存缓存，TTL 60s，in-flight 请求合并，失败不缓存。
+- 加密文章密码：`sessionStorage` 的 `pw:<slug>`，仅当前标签页有效。
+
+### 8.2 修复与清理
+
+- Memos 缓存 key 增加 `apiUrl / parent / pageSize / maxPages` 隔离，修复不同来源或不同用户动态互相覆盖。
+- 增量合并改用原始 `memo.name` 作为身份，修复旧记录无法替换、重复追加；分页同步只保留第一页的 ETag / Last-Modified 作为后续条件请求验证器。
+- `CacheManager.get()` 内存命中同样检查 TTL；配额淘汰时正确从存储 key 中解析出内存 key（`ff:<version>:` / `<keyPrefix><version>:`）。
+- 删除 `src/cache/content-cache.ts`（通用缓存 + Memos + GitHub 卡片混合）、`src/cache/assets-cache.ts`（无调用方）、`src/utils/failed-covers.ts`、`src/utils/fetch-dedup.ts`、`MemosApi` 相关旧缓存类型与 `_version` 字段。
+- `CacheBootstrap.astro` 从含 GitHub / assets / 失败封面 / 密码 / 设置的大段内联逻辑精简为 settings + 会话密码的最小实现；`CacheInit.astro` 从 40 余行缩减为 `installBridge()`。
+- 加密文章密码统一使用 `sessionStorage` 的 `pw:<slug>`，修复 Bootstrap（sessionStorage）与 CacheInit（localStorage）不一致。
+- `dynamic-gallery.ts` 删除无人监听的 `dynamic-gallery:ready` 事件派发；`CacheEvents` 删除从未派发的 `sync` 事件类型。
+- 修复内联桥接与运行时缓存对密码读写位置不一致的问题；`CacheInit` 不再重建 GitHub / 资源缓存。
+
+### 8.3 体积与验证
+
+- `dist/_astro` JS+CSS 原始总大小：**616.1 KB → 612.2 KB**（53 个文件）。主要变化：`DynamicFeed` 15.0 KB → 14.51 KB；`memos-service` 4.12 KB → 5.67 KB（现在自持 `CacheManager` 与传输逻辑，不再依赖独立的 `ContentCache` 块）；`CacheInit` 桥接块 0.37 KB。
+- `pnpm type-check`：通过，0 错误。
+- `pnpm check`（`astro check`）：222 个文件，0 errors / 0 warnings / 0 hints。
+- `pnpm exec biome check ./src ./scripts`：259 个文件，0 问题。
+- `pnpm build`：成功，24 页；Pagefind 索引 9 页 / 1650 词。
+- Mock 数据层测试（临时 tsx 脚本，mock `fetch/localStorage`）：不同 `parent` 缓存 key 隔离；模拟重载后老化缓存走 SWR，后台请求带 `If-None-Match` 与 `filter=update_time > "..."`，按 `name` 合并得到 `1,3`（更新 1、新增 3）无重复；304 复用缓存并在新鲜期内不再请求；`loadDynamicEntries` 并发两次仅发一次请求且 60s 内命中内存缓存。
+- Playwright（headless Chromium，`astro preview`）实测：
+  - 首页动态侧栏渲染 2 条链接，`/api/dynamic.json` 仅 1 次请求；未启用 Memos 时未加载 `memos-service` 块；
+  - `window.__cache` 具备 `settings.get/set/getTyped` 与 `content.getPassword/setPassword`；设置写入同时落 `ff:settings:2:<key>`（CacheEntry）与裸 key，`getTyped` 正确回读与回退；
+  - 主题菜单切换到深色后 `<html>` 带 `dark`，`theme` 偏好写入 `dark`；
+  - 文章密码仅出现在 `sessionStorage: pw:<slug>`，`localStorage` 无该 key；刷新仍在、新标签页读取为 `null`；
+  - `/dynamic/` 渲染 4 条动态、6 条侧栏链接，`/api/dynamic.json` 仍仅 1 次请求；页面脚本错误 0。
+
+> 备注：`dist` 为构建产物（已被 git 忽略）；临时验证脚本与日志（`.verify-data-layer.mts`、`.verify-data-flow.mjs`、`*.log`）已清理。`src/constants/lqips.json` 仅随 `pnpm build` 重新生成，移除了一个已不存在的旧 `public:assets/images/4222454_bg-*.jpg` 占位条目。

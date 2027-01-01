@@ -11,7 +11,7 @@ Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build (LQIPs → VNDB covers (if configured) → Astro build → inline script minification → Pagefind indexing) |
+| `pnpm build` | Production build (LQIPs → Astro build → inline script minification → Pagefind indexing) |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
 | `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
@@ -63,10 +63,10 @@ Defined in `src/content.config.ts`:
 
 - `src/components/` — organized by domain: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`
 - `src/plugins/` — custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, reading time, wiki links, etc.; GitHub card component removed)
-- `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`
+- `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`. In Vite builds `astro.config.mjs` swaps `translation.ts` for a minimal module that imports only the active `siteConfig.lang` locale (plus zh_CN fallback for non-Chinese locales), so don't add runtime locale switching without revisiting that plugin.
 - `src/utils/` — content sorting, crypto (encrypted posts), date formatting, image processing/LQIP, TOC generation
 - `src/pages/` — Astro file-based routing
-- `scripts/` — build-time utilities (`generate-lqips.ts`, `generate-vndb-covers.ts`, `minify-inline-scripts.ts`, `new-post.js`, `new-dynamic.js`)
+- `scripts/` — build-time utilities (`generate-lqips.ts`, `minify-inline-scripts.ts`, `new-post.js`, `new-dynamic.js`)
 
 ### Path Aliases (tsconfig.json)
 
@@ -81,13 +81,20 @@ Defined in `src/content.config.ts`:
 
 ## Build Pipeline
 
-Multi-step: `scripts/generate-lqips.ts` → `scripts/generate-vndb-covers.ts` → `astro build` → `scripts/minify-inline-scripts.ts` → `scripts/run-pagefind.ts`
+Multi-step: `scripts/generate-lqips.ts` → `astro build` → `scripts/minify-inline-scripts.ts` → `scripts/run-pagefind.ts`
 
 LQIP data is generated into `src/constants/lqips.json` and committed — regenerate with `pnpm lqips`. Icon data lives in `src/constants/icons-data.json` (committed, Biome-ignored, consumed by `src/components/common/Icon.svelte`) but has no generator script in the current build.
 
-`generate-vndb-covers.ts` downloads VNDB cover art into `public/vndb-covers/` (gitignored, skips files that already exist). It no-ops unless `siteConfig.vndb` has a `userId`, `downloadCovers: true`, and `mode: "static"`.
 
-Custom font subsetting, pio asset pruning, GitHub-card build fetching, and OG image generation routes have been removed along with their modules. `scripts/run-pagefind.ts` runs Pagefind after the Astro build.
+Custom font subsetting, pio asset pruning, GitHub-card build fetching, VNDB cover fetching, and OG image generation routes have been removed along with their modules. The disabled anime-tracking pages (Bilibili / Bangumi / VNDB / MyAnimeList) were removed as well. `scripts/run-pagefind.ts` runs Pagefind after the Astro build.
+
+图片灯箱为自研轻量实现（`src/utils/lightbox.ts` + `src/styles/lightbox.css` + `src/components/features/LightboxManager.astro`），通过事件委托在意图预热或首次点击时动态加载，不再依赖 `@fancyapps/ui`；相册/项目封面用 `data-fancybox` 分组，内容图片按页内全部图片成组。
+
+Memos 动态仅在 `dynamicConfig.memos.enable` 为 true 时按需加载 `src/services/memos-service.ts`；其 Markdown 由 `src/utils/memos-markdown.ts` 渲染（转义 HTML、常用语法与图片提取，替代 `marked`）。Svelte 图标由 `Icon.svelte` 直接输出裁剪后的 `icons-data.json` SVG（替代 `@iconify/svelte`）；日期处理使用原生 `Date` + `date-utils`（不依赖 `dayjs`）。
+
+Mermaid 使用 `@mermanjs/node` 0.14 的 Options JSON schema 4（主题预设为 `studio`、`prism` 等，不再有 `editor`），输出 SVG 的安全校验收敛在 `src/plugins/utils/svg-safety.mjs`，不依赖 `@mermanjs/web`。
+
+客户端数据流分层见 `docs/Data-Flow-Architecture.md`：传输层 `src/services/http.ts`（超时、错误、304 放行、并发去重）→ 服务层 `src/services/memos-service.ts`（作用域缓存、条件请求、按原始 `memo.name` 合并的增量同步与 SWR）与 `src/services/dynamic-source.ts`（UI 唯一入口，`DynamicFeed.svelte` / `DynamicSidebar.svelte` 只调用 `loadDynamicEntries()`）→ 通用缓存 `src/cache/core.ts` 与偏好 `src/cache/settings-cache.ts`。Memos 缓存键由 `apiUrl|parent|pageSize|maxPages` 组成；新的业务缓存由对应 service 自持带独立 `keyPrefix` 的 `CacheManager`，不要在通用缓存层硬编码业务逻辑。内联脚本只使用 `window.__cache.settings` 和 `window.__cache.content`（文章密码统一存 `sessionStorage` 的 `pw:<slug>`）；`CacheInit.astro` 仅调用 `installBridge()`。不要再引入 `ContentCache`/`AssetsCache`，组件中也应避免直接 `fetch`。
 
 ## Deployment
 

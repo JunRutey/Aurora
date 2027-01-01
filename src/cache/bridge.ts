@@ -1,18 +1,30 @@
 /**
- * 客户端缓存系统 — 兼容桥接层
+ * 客户端缓存系统 — 运行时桥接层
  *
- * 为内联 <script> 提供 window.__cache 桥接
- * 替代散落的 localStorage 直接调用
- *
- * @author CuteLeaf <xiaye@msn.com>
+ * 仅给内联 <script> / 未走模块 import 的 DOM 脚本提供 window.__cache；
+ * 模块代码请直接 import "@/cache/settings-cache" 等模块，不要依赖全局对象。
  */
 
-import { cachedFetch, getAssetsCache } from "./assets-cache";
-import { getContentCache } from "./content-cache";
 import { getSettingsCache } from "./settings-cache";
-import type { GithubCardCacheData } from "./types";
 
-// ─── 全局桥接对象 ─────────────────────────────────────────────
+export const ARTICLE_PASSWORD_PREFIX = "pw:";
+
+/** 加密文章密码只在当前标签页会话内有效（与 head 中的 Bootstrap 脚本保持同 key） */
+export function getArticlePassword(slug: string): string | null {
+	try {
+		return sessionStorage.getItem(`${ARTICLE_PASSWORD_PREFIX}${slug}`);
+	} catch {
+		return null;
+	}
+}
+
+export function setArticlePassword(slug: string, password: string): void {
+	try {
+		sessionStorage.setItem(`${ARTICLE_PASSWORD_PREFIX}${slug}`, password);
+	} catch {
+		/* 存储不可用时静默降级 */
+	}
+}
 
 export interface CacheBridge {
 	/** 用户偏好 */
@@ -21,37 +33,17 @@ export interface CacheBridge {
 		set(key: string, value: unknown): void;
 		getTyped<T>(key: string, fallback: T): T;
 	};
-	/** 内容缓存 */
+	/** 加密文章密码（会话级） */
 	content: {
-		getGithubCard(repo: string): unknown;
-		setGithubCard(repo: string, data: unknown): void;
 		getPassword(slug: string): string | null;
 		setPassword(slug: string, password: string): void;
-		getFailedCovers(): Set<string>;
-		addFailedCover(url: string): void;
 	};
-	/** 静态资源缓存 */
-	assets: {
-		fetch(url: string | Request, init?: RequestInit): Promise<Response>;
-		match(url: string): Promise<Response | undefined>;
-	};
-	/** 便捷函数 */
-	cachedFetch: typeof cachedFetch;
 }
 
-/**
- * 在 <script> is:inline 中通过 window.__cache 访问
- * 示例:
- *   var theme = window.__cache.settings.getTyped("theme", "auto");
- *   window.__cache.settings.set("hue", "280");
- */
+/** 用完整运行时实现替换 CacheBootstrap 安装的最小 window.__cache */
 export function installBridge(): void {
 	if (typeof window === "undefined") return;
-
 	const settings = getSettingsCache();
-	const content = getContentCache();
-	const assets = getAssetsCache();
-
 	window.__cache = {
 		settings: {
 			get: (key: string) => settings.get(key),
@@ -60,23 +52,8 @@ export function installBridge(): void {
 				settings.getTyped(key, fallback),
 		},
 		content: {
-			getGithubCard: (repo: string) => content.getGithubCard(repo),
-			setGithubCard: (repo: string, data: GithubCardCacheData) =>
-				content.setGithubCard(repo, data),
-			getPassword: (slug: string) => content.getPassword(slug),
-			setPassword: (slug: string, password: string) =>
-				content.setPassword(slug, password),
-			getFailedCovers: () => content.getFailedCovers(),
-			addFailedCover: (url: string) => content.addFailedCover(url),
+			getPassword: getArticlePassword,
+			setPassword: setArticlePassword,
 		},
-		assets: {
-			fetch: (url: string | Request, init?: RequestInit) =>
-				assets.fetch(url, init),
-			match: (url: string) => assets.match(url),
-		},
-		cachedFetch,
 	} satisfies CacheBridge;
 }
-
-// ─── 通用偏好读写 ─────────────────────────────────────────────
-export { getSetting, setSetting } from "./settings-cache";

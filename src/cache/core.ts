@@ -24,7 +24,7 @@ export const DEFAULT_CONFIG: CacheConfig = {
 // ─── 核心类 ───────────────────────────────────────────────────
 
 export class CacheManager {
-	private memory = new Map<string, unknown>();
+	private memory = new Map<string, CacheEntry<unknown>>();
 	private config: Required<CacheConfig>;
 	private listeners = new Map<string, Set<(payload: unknown) => void>>();
 
@@ -96,10 +96,17 @@ export class CacheManager {
 	 * 如果配置了 TTL，过期条目会被自动淘汰
 	 */
 	get<T>(key: string, ttl: number = this.config.defaultTTL): T | null {
-		// 1. 内存命中
-		if (this.memory.has(key)) {
+		// 1. 内存命中（同样遵守 TTL，避免过期数据在内存中永久驻留）
+		const memEntry = this.memory.get(key);
+		if (memEntry) {
+			const memTtl = memEntry.ttl ?? ttl;
+			if (memTtl > 0 && Date.now() - memEntry.fetchedAt >= memTtl) {
+				this.remove(key);
+				this.emit("evict", { key, reason: "ttl" });
+				return null;
+			}
 			this.emit("hit", { key, layer: "memory" });
-			return this.memory.get(key) as T;
+			return memEntry.data as T;
 		}
 
 		// 2. localStorage 命中
@@ -115,7 +122,7 @@ export class CacheManager {
 		}
 
 		// 恢复到内存层
-		this.memory.set(key, entry.data);
+		this.memory.set(key, entry);
 		this.emit("hit", { key, layer: "storage" });
 		return entry.data;
 	}
@@ -131,7 +138,7 @@ export class CacheManager {
 			ttl,
 		};
 
-		this.memory.set(key, data);
+		this.memory.set(key, entry);
 		this.writeStorage(key, entry);
 
 		this.emit("set", { key, size: JSON.stringify(data).length });
@@ -250,9 +257,7 @@ export class CacheManager {
 		const count = Math.max(1, Math.ceil(entries.length * ratio));
 		for (let i = 0; i < count; i++) {
 			localStorage.removeItem(entries[i].key);
-			const dataKey = entries[i].key
-				.slice(prefix.length)
-				.replace(/^[^:]+:/, "");
+			const dataKey = entries[i].key.slice(prefix.length);
 			this.memory.delete(dataKey);
 			this.emit("evict", { key: dataKey, reason: "quota" });
 		}

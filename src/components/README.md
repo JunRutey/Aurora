@@ -17,7 +17,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 负责整体页面框架和布局结构的组件。
 
 - `CategoryBar.astro` - 分类栏组件
-- `ConfigCarrier.astro` - 配置载体组件
 - `DropdownMenu.astro` - 下拉菜单组件
 - `Footer.astro` - 页脚组件
 - `Navbar.astro` - 导航栏组件
@@ -40,9 +39,7 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `ArchivePanel.astro` - 归档面板组件（服务端渲染 + 客户端筛选/折叠）
 
 **交互组件**
-- `DisplaySettings.svelte` - 显示设置组件
 - `DisplaySettingsIntegrated.svelte` - 集成显示设置组件
-- `LayoutSwitchButton.svelte` - 布局切换按钮
 - `LightDarkSwitch.svelte` - 主题切换组件
 - `Search.svelte` - 搜索功能组件
 
@@ -70,11 +67,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `ClientPagination.svelte` - 客户端分页（JavaScript 控制）
 - `Pagination.astro` - 静态路由分页（Astro 原生）
 
-**列表与筛选组件**
-- `FilterControls.svelte` - 筛选控制组件（胶囊筛选按钮，bangumi/vndb/mal 共用）
-- `TabNav.svelte` - 标签导航组件（支持 URL hash 深链，bangumi/vndb/mal/bilibili 共用）
-- `GridSkeleton.svelte` - 媒体网格加载骨架
-
 ### 🧩 widget/ - 小部件
 
 侧边栏中使用的各种功能小部件。
@@ -94,7 +86,7 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 全局加载的功能增强和特效组件。
 
 **管理器（初始化和管理功能）**
-- `FancyboxManager.astro` - Fancybox 图片查看器管理
+- `LightboxManager.astro` - 自研轻量图片灯箱管理（事件委托、意图预热与首次点击按需加载）
 - `KatexManager.astro` - Katex 数学公式渲染管理
 
 **功能组件**
@@ -107,11 +99,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 
 - `AdvancedSearch.svelte` - 高级搜索组件
 
-**pages/bangumi/** - 番组计划页面组件
-- `BangumiGrid.svelte` - 番组网格布局组件
-- `BangumiSection.svelte` - 番组分类展示组件
-- `Card.svelte` - 番组卡片组件
-
 **pages/gallery/** - 相册页面组件
 - `AlbumCard.astro` - 相册卡片组件
 - `PhotoCard.astro` - 照片卡片组件
@@ -121,10 +108,7 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 第三方评论系统集成组件。
 
 - `index.astro` - 评论主组件
-- `Artalk.astro` - Artalk 评论集成
-- `Disqus.astro` - Disqus 评论集成
 - `Giscus.astro` - Giscus 评论集成（GitHub 讨论）
-- `Twikoo.astro` - Twikoo 评论集成
 - `Waline.astro` - Waline 评论集成
 
 ### 📊 analytics/ - 数据统计组件

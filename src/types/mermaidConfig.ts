@@ -1,44 +1,74 @@
 /**
- * merman 0.10 主题预设（设计组）ID。
- * 完整目录运行时可通过 `engine.metadataJson("theme-catalog")` 获取。
+ * merman 0.14 主题预设（设计组）ID。
+ * 完整目录可在构建期通过 `engine.themeCatalog()` 获取。
  */
 export type MermaidThemeName =
-	| "brutalist"
-	| "ayu"
-	| "carbon-copy"
-	| "cyberpunk"
-	| "editor"
-	| "ghibli"
+	| "studio"
+	| "prism"
+	| "paper"
+	| "monograph"
+	| "swiss"
+	| "high-contrast"
 	| "gruvbox"
-	| "one-dark"
+	| "tokyo"
 	| "paper-cut"
+	| "riso"
+	| "carbon-copy"
+	| "blueprint"
+	| "lacquer"
+	| "cyberpunk"
 	| "pop-art"
-	| "spotless";
+	| "aurora"
+	| "sketch"
+	| "bauhaus"
+	| "phosphor"
+	| "ukiyo"
+	| "botanical";
 
 /** 支持 light appearance 渲染的预设子集 */
 export type MermaidLightThemeName =
-	| "editor"
+	| "studio"
+	| "prism"
+	| "paper"
+	| "monograph"
+	| "swiss"
+	| "high-contrast"
 	| "gruvbox"
-	| "ayu"
-	| "brutalist"
-	| "spotless"
-	| "ghibli"
+	| "tokyo"
 	| "paper-cut"
+	| "riso"
 	| "carbon-copy"
-	| "pop-art";
+	| "pop-art"
+	| "aurora"
+	| "sketch"
+	| "bauhaus"
+	| "ukiyo"
+	| "botanical";
 
 /** 支持 dark appearance 渲染的预设子集 */
 export type MermaidDarkThemeName =
-	"editor" | "gruvbox" | "ayu" | "one-dark" | "cyberpunk";
+	| "studio"
+	| "prism"
+	| "paper"
+	| "monograph"
+	| "swiss"
+	| "high-contrast"
+	| "gruvbox"
+	| "tokyo"
+	| "blueprint"
+	| "lacquer"
+	| "cyberpunk"
+	| "aurora"
+	| "sketch"
+	| "phosphor";
 
 /**
  * Mermaid 图表渲染配置
  *
  * 控制 markdown 文章中 ` ```mermaid ` 代码块在构建时的服务端 SVG 渲染行为。
  *
- * merman 0.10 起主题模型为「预设（设计组）× appearance（light/dark）」：
- * lightTheme 以 light appearance 渲染，darkTheme 以 dark appearance 渲染，
- * 同一预设的两个外观即为原来的 editor-light / editor-dark 等组合。
+ * merman 使用「预设（设计组）× appearance（light/dark）」主题模型：
+ * lightTheme 以 light appearance 渲染，darkTheme 以 dark appearance 渲染。
  */
 export type MermaidConfig = {
 	/** 亮色模式下使用的 merman 预设（以 light appearance 渲染） */

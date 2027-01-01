@@ -16,6 +16,9 @@ let isSearching = false;
 let initialized = false;
 let debounceTimer: NodeJS.Timeout;
 let searchRequestId = 0;
+let desktopInput: HTMLInputElement;
+let mobileInput: HTMLInputElement;
+let shortcutLabel = "Ctrl K";
 
 // --- Mocks for Dev Mode ---
 const fakeResult: SearchResult[] = [
@@ -138,6 +141,52 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 
 // --- Initialization onMount ---
 onMount(() => {
+	shortcutLabel = /Mac|iPhone|iPad|iPod/i.test(navigator.platform)
+		? "⌘K"
+		: "Ctrl K";
+
+	const isEditableTarget = (target: EventTarget | null): boolean => {
+		if (!(target instanceof HTMLElement)) return false;
+		const tag = target.tagName;
+		return (
+			target.isContentEditable ||
+			tag === "INPUT" ||
+			tag === "TEXTAREA" ||
+			tag === "SELECT"
+		);
+	};
+
+	// 快捷键聚焦搜索：Ctrl/⌘+K 全局可用；"/" 仅在非输入状态使用（与常见文档站一致）。
+	const focusSearch = (): void => {
+		if (window.matchMedia("(min-width: 1024px)").matches) {
+			desktopInput?.focus();
+			desktopInput?.select();
+			return;
+		}
+		requestPagefind();
+		document
+			.getElementById("search-panel")
+			?.classList.remove("float-panel-closed");
+		requestAnimationFrame(() => {
+			mobileInput?.focus();
+			mobileInput?.select();
+		});
+	};
+	const handleGlobalKeydown = (event: KeyboardEvent): void => {
+		if (event.defaultPrevented || event.altKey) return;
+		const isCommandK =
+			event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey);
+		const isSlash =
+			event.key === "/" &&
+			!event.metaKey &&
+			!event.ctrlKey &&
+			!isEditableTarget(event.target);
+		if (!isCommandK && !isSlash) return;
+		event.preventDefault();
+		focusSearch();
+	};
+	window.addEventListener("keydown", handleGlobalKeydown);
+
 	const initializePagefind = () => {
 		initialized = true;
 		if (keywordDesktop) search(keywordDesktop, true);
@@ -166,6 +215,7 @@ onMount(() => {
 	panel?.addEventListener(FLOATING_PANEL_CLOSE_EVENT, cancelPendingSearch);
 
 	return () => {
+		window.removeEventListener("keydown", handleGlobalKeydown);
 		panel?.removeEventListener(FLOATING_PANEL_CLOSE_EVENT, cancelPendingSearch);
 		document.removeEventListener("pagefindready", initializePagefind);
 		document.removeEventListener("pagefindloaderror", initializePagefind);
@@ -183,18 +233,22 @@ $: if (initialized && (keywordMobile || keywordMobile === "")) {
 </script>
 
 <!-- search bar for desktop view -->
-<div id="search-bar" class="hidden lg:flex transition-all items-center h-11 mr-2 rounded-lg
+<div id="search-bar" class="group relative hidden lg:flex transition-all items-center h-11 mr-2 rounded-lg
       bg-black/4 hover:bg-black/6 focus-within:bg-black/6
       dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:bg-white/10
 ">
     <Icon icon="material-symbols:search"
           class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
     <input id="search-input-desktop" placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop}
+           bind:this={desktopInput} aria-keyshortcuts="Control+K Meta+K" title="Ctrl/⌘ + K"
            aria-controls="search-panel" data-floating-panel-no-expanded
            on:focus={handleDesktopFocus}
            class="transition-all pl-10 text-sm bg-transparent outline-0
-         h-full w-40 active:w-60 focus:w-60 text-black/50 dark:text-white/50"
+         h-full w-40 active:w-60 focus:w-60 pr-11 text-black/50 dark:text-white/50"
     >
+    <kbd
+        class="pointer-events-none absolute right-2 rounded border border-black/10 dark:border-white/15 px-1.5 py-0.5 text-[10px] leading-none font-sans text-black/35 dark:text-white/35 transition-opacity group-focus-within:opacity-0"
+        aria-hidden="true">{shortcutLabel}</kbd>
 </div>
 
 <!-- toggle btn for phone/tablet view -->
@@ -215,7 +269,7 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2"
   ">
         <Icon icon="material-symbols:search"
               class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-        <input placeholder={i18n(I18nKey.search)} bind:value={keywordMobile}
+        <input placeholder={i18n(I18nKey.search)} bind:value={keywordMobile} bind:this={mobileInput}
                on:focus={requestPagefind}
                class="pl-10 absolute inset-0 text-sm bg-transparent outline-0
                focus:w-60 text-black/50 dark:text-white/50"

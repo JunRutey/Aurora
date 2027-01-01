@@ -1,27 +1,21 @@
 /**
- * 客户端缓存系统 — 统一入口
+ * 客户端缓存/偏好层统一入口
  *
- * @example
- * ```ts
- * // 读写用户偏好
- * import { getSetting, setSetting } from "@/cache";
- * const theme = getSetting("theme", "auto");
- * setSetting("theme", "dark");
+ * - CacheManager：带命名空间、版本淘汰与 TTL 的 localStorage 缓存核心
+ * - settings-cache：用户偏好（主题、色板、显示设置等）
+ * - bridge：window.__cache 兼容桥接（内联脚本用）
  *
- * // 获取 Memos（增量同步）
- * import { getContentCache } from "@/cache";
- * const memos = await getContentCache().fetchMemos(apiUrl, { parent });
- *
- * // 缓存静态资源
- * import { cachedFetch } from "@/cache";
- * const resp = await cachedFetch("/assets/image.webp");
- * ```
- *
- * @author CuteLeaf <xiaye@msn.com>
+ * 说明：Memos 等业务数据缓存由对应 service 自己持有 CacheManager 实例，
+ * 不在通用缓存层里硬编码业务逻辑。
  */
 
-export { AssetsCache, cachedFetch, getAssetsCache } from "./assets-cache";
-export { ContentCache, getContentCache } from "./content-cache";
+export type { CacheBridge } from "./bridge";
+export {
+	ARTICLE_PASSWORD_PREFIX,
+	getArticlePassword,
+	installBridge,
+	setArticlePassword,
+} from "./bridge";
 export { CacheManager, DEFAULT_CONFIG } from "./core";
 export {
 	getSetting,
@@ -29,19 +23,10 @@ export {
 	SettingsCache,
 	setSetting,
 } from "./settings-cache";
-
-import { getAssetsCache } from "./assets-cache";
-import { getContentCache } from "./content-cache";
-// 统一初始化函数，应用启动时调用一次
-import { getSettingsCache } from "./settings-cache";
-
-/**
- * 初始化缓存系统
- * 在应用入口处调用一次即可，后续使用各模块的单例
- */
-export function initCacheSystem(): void {
-	// 预热单例，提前完成异步初始化
-	getSettingsCache();
-	getContentCache();
-	getAssetsCache();
-}
+export type {
+	CacheConfig,
+	CacheEntry,
+	CacheEvents,
+	SettingsCacheConfig,
+	SettingsKey,
+} from "./types";

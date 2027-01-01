@@ -11,13 +11,15 @@ import type { MermaidConfig } from "../types/mermaidConfig";
 export const mermaidConfig: MermaidConfig = {
 	/**
 	 * 亮色模式主题（以 light appearance 渲染）。
-	 * 可选：editor、gruvbox、ayu、brutalist、spotless、ghibli、paper-cut、carbon-copy、pop-art。
+	 * 可选（merman 0.14）：studio、prism、paper、monograph、swiss、high-contrast、gruvbox、
+	 * tokyo、paper-cut、riso、carbon-copy、pop-art、aurora、sketch、bauhaus、ukiyo、botanical。
 	 */
-	lightTheme: "editor",
+	lightTheme: "studio",
 
 	/**
 	 * 暗色模式主题（以 dark appearance 渲染）。
-	 * 可选：editor、gruvbox、ayu、one-dark、cyberpunk。
+	 * 可选（merman 0.14）：studio、prism、paper、monograph、swiss、high-contrast、gruvbox、
+	 * tokyo、blueprint、lacquer、cyberpunk、aurora、sketch、phosphor。
 	 */
-	darkTheme: "editor",
+	darkTheme: "studio",
 };

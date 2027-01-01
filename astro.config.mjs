@@ -24,8 +24,8 @@ import remarkCodeGroup from "rehype-code-group/remark";
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkAdmonitionToBlockquoteCallout from "remark-admonition-to-blockquote-callout";
-import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkBreaks from "remark-breaks";
+import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
 import {
@@ -72,6 +72,44 @@ const adapter = process.env.CF_WORKERS
 // 页面只剩无样式的裸文本。
 const isGithubPages = !!process.env.GITHUB_PAGES;
 const basePath = isGithubPages ? "/Aurora/" : "/";
+
+// 翻译裁剪：站点语言在构建期固定（siteConfig.lang），但翻译模块默认静态引入全部语言。
+// 这里在 Vite 转换阶段把 src/i18n/translation.ts 换成只保留当前语言的最小实现，
+// 其余语言文件不进入客户端/服务端产物；astro.config 自身加载与类型检查仍使用原文件。
+const LOCALE_FILES = {
+	zh_CN: "zh_CN",
+	zh_TW: "zh_TW",
+	en: "en",
+	ja: "ja",
+	ko: "ko",
+	ru: "ru",
+	es: "es",
+};
+const activeLocaleFile = LOCALE_FILES[siteConfig.lang] ?? "zh_CN";
+function slimI18nPlugin() {
+	return {
+		name: "aurora-slim-i18n",
+		enforce: "pre",
+		transform(_code, id) {
+			const cleanId = id.split("?")[0].replace(/\\/g, "/");
+			if (!cleanId.endsWith("/src/i18n/translation.ts")) return null;
+			const lines = [
+				`import { ${activeLocaleFile} as active } from "./languages/${activeLocaleFile}";`,
+			];
+			if (activeLocaleFile !== "zh_CN") {
+				lines.push(`import { zh_CN as fallback } from "./languages/zh_CN";`);
+			}
+			lines.push("export function i18n(key) {");
+			lines.push(
+				activeLocaleFile !== "zh_CN"
+					? "\treturn active[key] || fallback[key] || key;"
+					: "\treturn active[key] || key;",
+			);
+			lines.push("}");
+			return { code: lines.join("\n") + "\n", map: null };
+		},
+	};
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -227,18 +265,6 @@ export default defineConfig({
 				if (pathname === "/booknav/" && !siteConfig.pages.booknav) {
 					return false;
 				}
-				if (pathname === "/bilibili/" && !siteConfig.pages.bilibili) {
-					return false;
-				}
-				if (pathname === "/bangumi/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/vndb/" && !siteConfig.pages.vndb) {
-					return false;
-				}
-				if (pathname === "/myanimelist/" && !siteConfig.pages.mal) {
-					return false;
-				}
 				// 动态页评论嵌入页：评论关闭时重定向到 /404/，不应进 sitemap
 				if (
 					pathname === "/dynamic/comments/" &&
@@ -319,7 +345,7 @@ export default defineConfig({
 		}),
 	},
 	vite: {
-		plugins: [tailwindcss()],
+		plugins: [slimI18nPlugin(), tailwindcss()],
 		server: {
 			watch: {
 				ignored: ["**/package/**", "**/Firefly-docs/**"],

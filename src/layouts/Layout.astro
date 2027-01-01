@@ -6,7 +6,7 @@ import UmamiAnalytics from "@components/analytics/UmamiAnalytics.astro";
 import CacheBootstrap from "@components/features/CacheBootstrap.astro";
 import CacheInit from "@components/features/CacheInit.astro";
 import CodeGroupManager from "@components/features/CodeGroupManager.astro";
-import FancyboxManager from "@components/features/FancyboxManager.astro";
+import LightboxManager from "@components/features/LightboxManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
@@ -338,7 +338,7 @@ const atomUrl = new URL("atom.xml", siteBaseUrl).toString();
 
     <slot />
 
-    <FancyboxManager />
+<LightboxManager />
     <CodeGroupManager />
   </body>
 </html>

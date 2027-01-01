@@ -6,10 +6,8 @@ enum I18nKey {
 	searchNoResults = "searchNoResults",
 	searchTypeSomething = "searchTypeSomething",
 	searchLoading = "searchLoading",
-	searchSummary = "searchSummary",
 	searchContent = "searchContent",
 	searchViewMore = "searchViewMore",
-	other = "other",
 
 	// 导航栏菜单分组
 	navArticles = "navArticles",
@@ -23,7 +21,6 @@ enum I18nKey {
 	allCategories = "allCategories",
 	allTags = "allTags",
 	allSeries = "allSeries",
-	recentPosts = "recentPosts",
 	postList = "postList",
 	tableOfContents = "tableOfContents",
 	tocEmpty = "tocEmpty",
@@ -37,10 +34,7 @@ enum I18nKey {
 	dynamicNoResults = "dynamicNoResults",
 	dynamicLoading = "dynamicLoading",
 	dynamicAllYears = "dynamicAllYears",
-	dynamicLoadMore = "dynamicLoadMore",
-	dynamicBackToList = "dynamicBackToList",
 	dynamicProfile = "dynamicProfile",
-	dynamicPermalink = "dynamicPermalink",
 	dynamicCollapseGallery = "dynamicCollapseGallery",
 	dynamicViewOriginal = "dynamicViewOriginal",
 	dynamicPreviousImage = "dynamicPreviousImage",
@@ -58,7 +52,6 @@ enum I18nKey {
 	commentNotConfigured = "commentNotConfigured",
 	guestbookCommentHint = "guestbookCommentHint",
 
-	untitled = "untitled",
 	uncategorized = "uncategorized",
 	noTags = "noTags",
 
@@ -71,7 +64,7 @@ enum I18nKey {
 	tagsCount = "tagsCount",
 	noData = "noData",
 
-	// Music Widget
+	// 主题与显示设置
 	themeColor = "themeColor",
 	dynamicFlow = "dynamicFlow",
 	dynamicFlowDesc = "dynamicFlowDesc",
@@ -94,8 +87,6 @@ enum I18nKey {
 
 	author = "author",
 	publishedAt = "publishedAt",
-	updatedAt = "updatedAt",
-	readTime = "readTime",
 	license = "license",
 	friends = "friends",
 	friendsDescription = "friendsDescription",
@@ -103,7 +94,6 @@ enum I18nKey {
 	friendsEmpty = "friendsEmpty",
 	guestbook = "guestbook",
 	guestbookDescription = "guestbookDescription",
-	bangumi = "bangumi",
 
 	// 书签导航
 	booknav = "booknav",
@@ -123,169 +113,10 @@ enum I18nKey {
 	projectStatusPublished = "projectStatusPublished",
 	projectStatusArchived = "projectStatusArchived",
 
-	// 番组计划筛选和状态文本
-	bangumiTitle = "bangumiTitle",
-	bangumiSubtitle = "bangumiSubtitle",
-	bangumiFilterAll = "bangumiFilterAll",
-	bangumiFilterWatched = "bangumiFilterWatched",
-	bangumiFilterWatching = "bangumiFilterWatching",
-	bangumiFilterWish = "bangumiFilterWish",
-	bangumiFilterOnHold = "bangumiFilterOnHold",
-	bangumiFilterDropped = "bangumiFilterDropped",
-	bangumiFilterGamePlayed = "bangumiFilterGamePlayed",
-	bangumiFilterGamePlaying = "bangumiFilterGamePlaying",
-	bangumiFilterGameWish = "bangumiFilterGameWish",
-	bangumiFilterBookRead = "bangumiFilterBookRead",
-	bangumiFilterBookReading = "bangumiFilterBookReading",
-	bangumiFilterBookWish = "bangumiFilterBookWish",
-	bangumiFilterMusicListened = "bangumiFilterMusicListened",
-	bangumiFilterMusicListening = "bangumiFilterMusicListening",
-	bangumiFilterMusicWish = "bangumiFilterMusicWish",
-	bangumiStatusWish = "bangumiStatusWish",
-	bangumiStatusWatched = "bangumiStatusWatched",
-	bangumiStatusWatching = "bangumiStatusWatching",
-	bangumiStatusOnHold = "bangumiStatusOnHold",
-	bangumiStatusDropped = "bangumiStatusDropped",
-	bangumiStatusGameWish = "bangumiStatusGameWish",
-	bangumiStatusGamePlayed = "bangumiStatusGamePlayed",
-	bangumiStatusGamePlaying = "bangumiStatusGamePlaying",
-	bangumiStatusBookWish = "bangumiStatusBookWish",
-	bangumiStatusBookRead = "bangumiStatusBookRead",
-	bangumiStatusBookReading = "bangumiStatusBookReading",
-	bangumiStatusMusicWish = "bangumiStatusMusicWish",
-	bangumiStatusMusicListened = "bangumiStatusMusicListened",
-	bangumiStatusMusicListening = "bangumiStatusMusicListening",
-	bangumiStatusUnknown = "bangumiStatusUnknown",
-	bangumiNoData = "bangumiNoData",
-	bangumiNoDataDescription = "bangumiNoDataDescription",
-	bangumiEmpty = "bangumiEmpty",
-	bangumiEmptyReason = "bangumiEmptyReason",
-	bangumiUsername = "bangumiUsername",
-	bangumiApi = "bangumiApi",
-	bangumiConfigTip = "bangumiConfigTip",
-	bangumiPrevPage = "bangumiPrevPage",
-	bangumiNextPage = "bangumiNextPage",
-	bangumiCurrentPage = "bangumiCurrentPage",
-	bangumiTotalPages = "bangumiTotalPages",
-	bangumiPage = "bangumiPage",
-
-	// 番组错误
-	bangumiFetchError = "bangumiFetchError",
-	bangumiFetchErrorDesc = "bangumiFetchErrorDesc",
-
-	// 番组分类
-	bangumiCategoryBook = "bangumiCategoryBook",
-	bangumiCategoryAnime = "bangumiCategoryAnime",
-	bangumiCategoryMusic = "bangumiCategoryMusic",
-	bangumiCategoryGame = "bangumiCategoryGame",
-	bangumiCategoryReal = "bangumiCategoryReal",
-
-	// 番组数据更新
-	bangumiLastUpdated = "bangumiLastUpdated",
-	bangumiUpdatedAt = "bangumiUpdatedAt",
-	bangumiDataStatic = "bangumiDataStatic",
-
-	// VNDB
-	vndb = "vndb",
-	vndbSubtitle = "vndbSubtitle",
-	vndbFilterAll = "vndbFilterAll",
-	vndbFilterVoted = "vndbFilterVoted",
-	vndbFilterUnvoted = "vndbFilterUnvoted",
-	vndbFilterNotes = "vndbFilterNotes",
-	vndbStatusWishlist = "vndbStatusWishlist",
-	vndbStatusPlaying = "vndbStatusPlaying",
-	vndbStatusFinished = "vndbStatusFinished",
-	vndbStatusStalled = "vndbStatusStalled",
-	vndbStatusDropped = "vndbStatusDropped",
-	vndbStatusUnknown = "vndbStatusUnknown",
-	vndbNoData = "vndbNoData",
-	vndbNoDataDescription = "vndbNoDataDescription",
-	vndbEmpty = "vndbEmpty",
-	vndbEmptyReason = "vndbEmptyReason",
-	vndbFetchError = "vndbFetchError",
-	vndbFetchErrorDesc = "vndbFetchErrorDesc",
-	vndbNotConfigured = "vndbNotConfigured",
-	vndbNotConfiguredDesc = "vndbNotConfiguredDesc",
-	vndbLastUpdated = "vndbLastUpdated",
-	vndbVotes = "vndbVotes",
-	vndbLengthVeryShort = "vndbLengthVeryShort",
-	vndbLengthShort = "vndbLengthShort",
-	vndbLengthMedium = "vndbLengthMedium",
-	vndbLengthLong = "vndbLengthLong",
-	vndbLengthVeryLong = "vndbLengthVeryLong",
-
-	// 追番 - Bilibili
-	bilibili = "bilibili",
-	bilibiliSubtitle = "bilibiliSubtitle",
-	bilibiliNotConfigured = "bilibiliNotConfigured",
-	bilibiliNotConfiguredDesc = "bilibiliNotConfiguredDesc",
-
-	// 追番 - 公共组件
-	animeTotal = "animeTotal",
-	animeAverageRating = "animeAverageRating",
-	animeSearch = "animeSearch",
-	animeAllTypes = "animeAllTypes",
-	animeTV = "animeTV",
-	animeMovie = "animeMovie",
-	animeRatingDesc = "animeRatingDesc",
-	animeRatingAsc = "animeRatingAsc",
-	animeDateDesc = "animeDateDesc",
-	animeDateAsc = "animeDateAsc",
-	animeNoResults = "animeNoResults",
-	animeLastUpdated = "animeLastUpdated",
-	animeEpStatus = "animeEpStatus",
-	animeViewDetails = "animeViewDetails",
-	animeBilibiliAvg = "animeBilibiliAvg",
-	animeNoOverview = "animeNoOverview",
-	animeClose = "animeClose",
-	animeSynopsis = "animeSynopsis",
-	animeWatchNow = "animeWatchNow",
-	animeAllWithCount = "animeAllWithCount",
-	animeTVWithCount = "animeTVWithCount",
-	animeMovieWithCount = "animeMovieWithCount",
-	animeTypeAnime = "animeTypeAnime",
-	animeTypeMovie = "animeTypeMovie",
-	animeTypeDocumentary = "animeTypeDocumentary",
-	animeTypeChinese = "animeTypeChinese",
-	animeTypeDrama = "animeTypeDrama",
-	animeTypeConcert = "animeTypeConcert",
-
-	// MyAnimeList
-	mal = "mal",
-	malSubtitle = "malSubtitle",
-	malCategoryAnime = "malCategoryAnime",
-	malCategoryManga = "malCategoryManga",
-	malFilterAll = "malFilterAll",
-	malStatusWatching = "malStatusWatching",
-	malStatusReading = "malStatusReading",
-	malStatusCompleted = "malStatusCompleted",
-	malStatusOnHold = "malStatusOnHold",
-	malStatusDropped = "malStatusDropped",
-	malStatusPlanToWatch = "malStatusPlanToWatch",
-	malStatusPlanToRead = "malStatusPlanToRead",
-	malNoData = "malNoData",
-	malNoDataDescription = "malNoDataDescription",
-	malEmpty = "malEmpty",
-	malEmptyReason = "malEmptyReason",
-	malFetchError = "malFetchError",
-	malFetchErrorDesc = "malFetchErrorDesc",
-	malNotConfigured = "malNotConfigured",
-	malNotConfiguredDesc = "malNotConfiguredDesc",
-	malLastUpdated = "malLastUpdated",
-	malSeasonWinter = "malSeasonWinter",
-	malSeasonSpring = "malSeasonSpring",
-	malSeasonSummer = "malSeasonSummer",
-	malSeasonFall = "malSeasonFall",
-
 	// 分页
-	paginationFirst = "paginationFirst",
 	paginationPrev = "paginationPrev",
 	paginationNext = "paginationNext",
-	paginationLast = "paginationLast",
 	paginationPage = "paginationPage",
-	paginationOf = "paginationOf",
-	paginationTotal = "paginationTotal",
-	paginationRecords = "paginationRecords",
 	paginationJump = "paginationJump",
 
 	// 404页面
@@ -325,16 +156,6 @@ enum I18nKey {
 	lastModifiedOutdated = "lastModifiedOutdated",
 	lastModifiedDaysAgo = "lastModifiedDaysAgo",
 	year = "year",
-	month = "month",
-	day = "day",
-	hour = "hour",
-	minute = "minute",
-	second = "second",
-
-	// 访问量统计
-	pageViews = "pageViews",
-	pageViewsLoading = "pageViewsLoading",
-	pageViewsError = "pageViewsError",
 
 	// 置顶
 	pinned = "pinned",
@@ -357,27 +178,17 @@ enum I18nKey {
 	// 加密
 	postEncrypted = "postEncrypted",
 
-	// 壁纸模式
-	// 壁纸设置
-	// 设置面板标签
 	// 卡片样式
 	cardSettings = "cardSettings",
 	cardBorder = "cardBorder",
 	cardFollowTheme = "cardFollowTheme",
 
-	// 文章布局
-
 	// 打赏页面
 	sponsor = "sponsor",
 	sponsorTitle = "sponsorTitle",
 	sponsorDescription = "sponsorDescription",
-	sponsorMethods = "sponsorMethods",
 	sponsorList = "sponsorList",
 	sponsorEmpty = "sponsorEmpty",
-	sponsorAmount = "sponsorAmount",
-	sponsorDate = "sponsorDate",
-	sponsorMessage = "sponsorMessage",
-	sponsorAnonymous = "sponsorAnonymous",
 	scanToSponsor = "scanToSponsor",
 	sponsorGoTo = "sponsorGoTo",
 	sponsorButton = "sponsorButton",
@@ -389,7 +200,6 @@ enum I18nKey {
 	// 站点统计
 	siteStats = "siteStats",
 	siteStatsPostCount = "siteStatsPostCount",
-	siteStatsDynamicCount = "siteStatsDynamicCount",
 	siteStatsCategoryCount = "siteStatsCategoryCount",
 	siteStatsTagCount = "siteStatsTagCount",
 	siteStatsTotalWords = "siteStatsTotalWords",
@@ -454,7 +264,6 @@ enum I18nKey {
 	gallery = "gallery",
 	galleryDescription = "galleryDescription",
 	galleryPhotos = "galleryPhotos",
-	galleryAlbums = "galleryAlbums",
 	galleryNoAlbums = "galleryNoAlbums",
 	galleryBackToAlbums = "galleryBackToAlbums",
 	galleryEnterAlbum = "galleryEnterAlbum",
@@ -469,7 +278,6 @@ enum I18nKey {
 	passwordError = "passwordError",
 	passwordProtectedRss = "passwordProtectedRss",
 
-	// 背景视频播放器
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",
 	enterImmersiveReading = "enterImmersiveReading",

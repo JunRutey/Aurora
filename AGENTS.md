@@ -13,13 +13,17 @@ Use `pnpm`; the `preinstall` script enforces it.
 - `pnpm type-check`: run TypeScript with `--noEmit`.
 - `pnpm format`: format `src` with Biome.
 - `pnpm lint`: run Biome checks and safe fixes on `src`.
-- `pnpm build`: generate LQIPs, download VNDB covers (only if configured), run the Astro build, minify inline scripts, and generate Pagefind search output in `dist`.
+ - `pnpm build`: generate LQIPs, run the Astro build, minify inline scripts, and generate Pagefind search output in `dist`.
 - `pnpm preview`: preview the production build locally.
 - `pnpm new-post`: scaffold a new content post.
 
 ## Current Simplified Theme Constraints
 
 - Background wallpapers, background videos, waves, custom fonts (use system font stacks), the audio/music player, OG image generation, GitHub-card fetching, and Live2D/Spine widgets have been **removed** — do not reintroduce them without an explicit request.
+- The disabled anime-tracking pages (Bilibili / Bangumi / VNDB / MyAnimeList) and their components, services, types and NSFW helpers have been **removed** — restore them from git history if needed. `src/services/` holds the client data-access layer: `http.ts` (transport), `dynamic-source.ts` (unified dynamic entry for UI), and the on-demand `memos-service.ts`.
+- Client data flow is layered (see `docs/Data-Flow-Architecture.md`): UI → `src/services/*` → `src/services/http.ts`; domain caches live in the service that owns the data and use a namespaced `CacheManager` from `src/cache/core.ts`; `src/cache/settings-cache.ts` stores only user preferences; `src/cache/bridge.ts` + Bootstrap expose only `window.__cache.settings` and the session-scoped article password (`pw:<slug>`) for inline scripts. Do not reintroduce `ContentCache`/`AssetsCache` or add direct `fetch` calls in components.
+- `src/i18n/translation.ts` is transformed at build time to bundle only the active `siteConfig.lang` locale; keep locale files complete for all languages, but unused keys should be deleted from every locale and `i18nKey.ts` together.
+- Large dependencies were replaced with self-developed small modules: `@fancyapps/ui` → `src/utils/lightbox.ts` + `LightboxManager.astro`; `marked` → `src/utils/memos-markdown.ts`; `@iconify/svelte` → direct SVG rendering in `Icon.svelte`; `dayjs` → native `Date` + `date-utils`; Mermaid SVG safety checking → `src/plugins/utils/svg-safety.mjs` (no `@mermanjs/web`). Do not reintroduce these dependencies without an explicit reason.
 - Background is a pure theme color (`--page-bg` in `src/styles/theme-palettes.css`) driven by six Meteor palettes in `src/config/themePaletteConfig.ts`. Dynamic flow in `src/utils/theme-flow.ts` rotates accent hues only, preserves relative luminance, and stays quantized at 2.25° per 1 s (160 s cycle; never per-frame rAF). It pauses when hidden, on reduced motion, while the display settings panel is open, or while the sakura effect is animating. Sakura is pure-code transparent Canvas 2D and is disabled by default (`src/config/effectsConfig.ts`).
 - `siteConfig.site_url` supports the `PUBLIC_SITE_URL` override and already resolves Vercel, GitHub Pages (`/Aurora`), and root-domain deployments.
 

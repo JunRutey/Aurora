@@ -1,5 +1,3 @@
-import * as FancyboxModule from "@fancyapps/ui";
-
 type GalleryImage = {
 	alt: string;
 	element: HTMLImageElement;
@@ -31,7 +29,6 @@ export function registerDynamicGallery(): void {
 			this.bindControls();
 			this.dataset.ready = "true";
 			this.hidden = false;
-			document.dispatchEvent(new CustomEvent("dynamic-gallery:ready"));
 		}
 
 		private buildGrid() {
@@ -121,16 +118,7 @@ export function registerDynamicGallery(): void {
 				"click",
 				(event) => {
 					event.preventDefault();
-					const Fancybox = FancyboxModule.Fancybox;
-					Fancybox.show(
-						this.images.map((image) => ({
-							src: image.src,
-							type: "image",
-						})),
-						{
-							startIndex: this.activeIndex,
-						},
-					);
+					this.openLightbox(this.activeIndex);
 				},
 			);
 		}
@@ -153,14 +141,14 @@ export function registerDynamicGallery(): void {
 		}
 
 		private openLightbox(index: number) {
-			const Fancybox = FancyboxModule.Fancybox;
-			Fancybox.show(
-				this.images.map((image) => ({
-					src: image.src,
-					type: "image",
-				})),
-				{ startIndex: index },
-			);
+			void import("@/utils/lightbox")
+				.then(({ openLightbox }) => {
+					openLightbox(
+						this.images.map((image) => ({ src: image.src, alt: image.alt })),
+						{ startIndex: index },
+					);
+				})
+				.catch((err) => console.debug("[Lightbox] open failed:", err));
 		}
 
 		private select(index: number) {
