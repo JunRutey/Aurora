@@ -3,7 +3,7 @@ const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
-const simpleGit = require("simple-git");
+const { simpleGit } = require("simple-git");
 const multer = require("multer");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");

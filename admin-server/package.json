@@ -11,6 +11,6 @@
     "express": "^4.21.0",
     "gray-matter": "^4.0.3",
     "multer": "^2.2.0",
-    "simple-git": "^3.27.0"
+    "simple-git": "^4.0.1"
   }
 }
