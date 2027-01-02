@@ -56,6 +56,55 @@ export function cdataWrapped(text: string): string {
 	return `<![CDATA[${text.replace(/\]\]>/g, "]]]]><![CDATA[>")}]]>`;
 }
 
+/** 把 Markdown/MDX 正文粗略转为纯文本，用于未填写 description 的文章生成摘要。 */
+export function markdownToPlainText(markdown: string): string {
+	return markdown
+		.replace(/^import\s.*$/gm, " ")
+		.replace(/^export\s.*$/gm, " ")
+		.replace(/```[\s\S]*?```/g, " ")
+		.replace(/~~~[\s\S]*?~~~/g, " ")
+		.replace(/<!--[\s\S]*?-->/g, " ")
+		.replace(/^:::[^\n]*$/gm, " ")
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+		.replace(/!\[[^\]]*\]\[[^\]]*\]/g, " ")
+		.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+		.replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+		.replace(/<((?:https?:\/\/|mailto:)[^>]+)>/g, "$1")
+		.replace(/<\/?[A-Za-z][^>]*>/g, " ")
+		.replace(/^#{1,6}\s+/gm, "")
+		.replace(/^\s{0,3}>\s?/gm, "")
+		.replace(/^\s{0,3}(?:[-*+]|\d+\.)\s+/gm, "")
+		.replace(/[*_~`]/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+/** 生成指定长度的纯文本摘要，超出时截断并追加省略号。 */
+export function createFeedExcerpt(markdown: string, maxLength = 180): string {
+	const plain = markdownToPlainText(markdown);
+	if (!plain) return "";
+	const chars = Array.from(plain);
+	if (chars.length <= maxLength) return plain;
+	return `${chars.slice(0, maxLength).join("").trimEnd()}…`;
+}
+
+/** 文章摘要：优先 frontmatter description，其次正文摘录；加密文章不泄漏正文。 */
+export function resolveFeedDescription(post: CollectionEntry<"posts">): string {
+	const description = post.data.description?.trim();
+	if (description) return description;
+	if (post.data.password) return i18n(I18nKey.passwordProtectedRss);
+	return createFeedExcerpt(post.body ?? "");
+}
+
+/** 文章的分类与标签，去重后作为 feed 的 category 输出。 */
+export function getPostFeedCategories(
+	post: CollectionEntry<"posts">,
+): string[] {
+	const category = post.data.category?.trim();
+	const tags = (post.data.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
+	return Array.from(new Set([...(category ? [category] : []), ...tags]));
+}
+
 /**
  * 折叠正文里超长的连续空白换行，使 feed 源码更整洁；同时保护 <pre>/<code>
  * 内的空白（代码缩进/空行有语义），避免被破坏。空行在 HTML 渲染中会被浏览器折叠，
@@ -110,7 +159,7 @@ export async function renderFeedEntries(
 			link,
 			published: post.data.published,
 			updated,
-			description: post.data.description || "",
+			description: resolveFeedDescription(post),
 		};
 		if (post.data.password) {
 			entries.push({
@@ -152,6 +201,8 @@ export function buildAtomFeed(opts: {
 	authorName: string;
 	generator: string;
 	includeContent?: boolean;
+	language?: string;
+	copyright?: string;
 }): string {
 	const {
 		site,
@@ -161,6 +212,8 @@ export function buildAtomFeed(opts: {
 		authorName,
 		generator,
 		includeContent = true,
+		language,
+		copyright,
 	} = opts;
 	const siteRoot = toAbsoluteUrl(site, "/");
 	const selfLink = toAbsoluteUrl(site, "atom.xml");
@@ -178,25 +231,32 @@ export function buildAtomFeed(opts: {
 			const contentXml = includeContent
 				? `\n      <content type="html">${cdataWrapped(e.content)}</content>`
 				: "";
+			const categoriesXml = getPostFeedCategories(e.post)
+				.map((tag) => `\n      <category term="${escapeXml(tag)}"/>`)
+				.join("");
 			return `    <entry>
       <id>${escapeXml(entryUrl)}</id>
       <title type="text">${escapeXml(e.title)}</title>
       <published>${e.published.toISOString()}</published>
       <updated>${e.updated.toISOString()}</updated>
       <author><name>${escapeXml(entryAuthor)}</name></author>
-      <link rel="alternate" href="${escapeXml(entryUrl)}"/>
+      <link rel="alternate" href="${escapeXml(entryUrl)}"/>${categoriesXml}
       <summary type="text">${escapeXml(e.description)}</summary>${contentXml}
     </entry>`;
 		})
 		.join("\n");
 
+	const langAttr = language ? ` xml:lang="${escapeXml(language)}"` : "";
+	const rightsXml = copyright
+		? `\n  <rights type="text">${escapeXml(copyright)}</rights>`
+		: "";
 	return `<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<feed xmlns="http://www.w3.org/2005/Atom"${langAttr}>
   <id>${escapeXml(siteRoot)}</id>
   <title type="text">${escapeXml(title)}</title>
   <subtitle type="text">${escapeXml(subtitle)}</subtitle>
   <updated>${feedUpdated.toISOString()}</updated>
-  <author><name>${escapeXml(authorName)}</name></author>
+  <author><name>${escapeXml(authorName)}</name></author>${rightsXml}
   <link rel="alternate" href="${escapeXml(siteRoot)}"/>
   <link rel="self" href="${escapeXml(selfLink)}"/>
   <generator uri="https://github.com/CuteLeaf/Firefly">${escapeXml(generator)}</generator>

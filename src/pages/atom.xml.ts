@@ -19,6 +19,8 @@ export async function GET(context: APIContext): Promise<Response> {
 		authorName: profileConfig.name,
 		generator: `Firefly v${pkg.version}`,
 		includeContent,
+		language: siteConfig.lang.replace("_", "-"),
+		copyright: `Copyright © ${new Date().getFullYear()} ${profileConfig.name}`,
 	});
 	return new Response(xml, {
 		headers: { "Content-Type": "application/atom+xml; charset=utf-8" },

@@ -22,7 +22,7 @@
 | `bvid` | 是 | — | B 站 BV 号（`BV` + 10 位字母或数字） |
 | `page` | 否 | `1` | 分 P，正整数 |
 | `title` | 否 | `视频` | 底栏标题与无障碍标签 |
-| `poster` | 否 | 无（渐变占位） | 封面图地址：`http(s)://...`、站内绝对路径 `/...`，或外置图片仓库的 `media:images/<hash>.webp`（需配置 `PUBLIC_MEDIA_BASE_URL`，见 `docs/External-Media.md`） |
+| `poster` | 否 | 无（渐变占位） | 封面图地址：`http(s)://...`、站内绝对路径 `/...`，或外置图片仓库的 `media:images/<hash>.webp`（由媒体基址解析，默认走 EdgeOne 代理，可用 `PUBLIC_MEDIA_BASE_URL` 覆盖，见 `docs/External-Media.md`） |
 | `start-time` | 否 | `0` | 起始秒数，非负整数 |
 | `danmaku` | 否 | `videoConfig.bilibili.danmaku` | `1`/`true` 开启，`0`/`false` 关闭 |
 

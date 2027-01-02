@@ -25,20 +25,20 @@
 ### A. 每页会自动加载 / 后台预取的（本次已处理或压低）
 
 - **Swup 页面预取**：原来 `preload: { hover: true, visible: true }` 会在链接进入视口时自动抓取整页 HTML（站点单页 HTML 可达数百 KB）。现已改为 `preload: false`，只按需加载用户真正点击的页面。
-- **Waline 评论**：原来首屏立即拉取 unpkg 上的 CSS（阻塞渲染）和 JS（数百 KB 外链）并初始化。现在改为 IntersectionObserver 在评论接近视口（提前 400px）时才注入 CSS 与加载 JS，支持暗色模式 `dark: 'html.dark'`，并清理了无效主题监听。若要进一步省流量，可将 `commentConfig.type` 改为 `"none"` 或把 Waline 自托管/锁定精确版本（目前是 `@v3` 浮动版本）。
+- **Waline 评论**：原来首屏立即拉取 unpkg 上的 CSS（阻塞渲染）和 JS（数百 KB 外链）并初始化。现在改为 IntersectionObserver 在评论接近视口（提前 400px）时才注入 CSS 与加载 JS，支持暗色模式 `dark: 'html.dark'`，并清理了无效主题监听。客户端已升级并锁定为 `@waline/client@3.18.0`，由其随站点构建输出的 `/_astro/waline.*.js` 与 `/_astro/waline.*.css` 提供，不再请求 unpkg；QQ 表情自托管于 `public/waline/emojis/qq`（来源 `@waline/emojis@1.4.0`），仅在打开表情面板时加载。评论数据仍请求自建服务 `luoliloli.ccwu.cc`。
 - **第三方统计 Umami**：保留了你配置的 Umami（`cloud.umami.is/script.js`，单个小脚本请求 + 访问上报），已去掉重复的 Vercel Analytics 与未启用的 51la 录屏隐患（`screenRecord` 强制改为 `false`）。
 
 ### B. 只有用户真正使用或访问特定页时才产生的流量
 
-- **文章封面与正文图片**：当前正文/封面图是最主要的真实内容流量（例如 `hello-world` 的 PNG 源图约 1.78 MB，正文构建期会生成 WebP，但 OG/结构化数据若直接引用原图需注意）。建议后续把超大 PNG 手动压成 WebP 替换原图。`coverImageConfig.randomCoverImage` 随机图 API 已保持 `false`（不会请求外部随机图接口）。
-- **灯箱 Fancybox**：原打开图片即预下载相邻 3 张原图，已降为 `preload: 1`（只预取 1 张）。真正的多图流量只在点开相册/动态大图时出现（当前 `galleryConfig.albums` 为空，相册页无图片流量）。
+- **文章封面与正文图片**：现有 4 张实际引用的内容图片已压缩为 WebP 并迁移到外置仓库 `JunRutey/aurora-media`，站点通过 `media:` 引用与 `PUBLIC_MEDIA_BASE_URL` 解析（默认走自建 EdgeOne GitHub 加速代理，也可用 `PUBLIC_MEDIA_BASE_URL` 覆盖为 GitHub raw / jsDelivr 等）；头像、logo、favicon、打赏码、广告图保留本地。`coverImageConfig.randomCoverImage` 随机图 API 已保持 `false`（不会请求外部随机图接口）。
+- **灯箱**：Fancybox 已替换为自研轻量灯箱（见 §7），按需加载、交互时才加载原图，不再预下载相邻图片。真正的多图流量只在点开相册/动态大图时出现（当前 `galleryConfig.albums` 为空，相册页无图片流量）。
 - **书签导航 favicon**：`/booknav/` 页约 10 个未写 `icon` 的书签会通过 `https://a.favicon.im/{domain}` 逐个请求小图标。每个很小（几 KB），但请求数多且是外部第三方域名；若想彻底零外链可在 `booknavConfig.ts` 给每项补 `fa7-*` 图标或设 `favicon.enabled: false`。
-- **友链头像与评论头像/表情包**：友链页外部头像（weavatar 等）与 Waline 头像/QQ 表情包只在访问对应页面/评论区时请求，属于功能本身的资源。
+- **友链头像与评论者头像**：友链页外部头像（weavatar 等）与 Waline 评论者头像（`avatar: "mp"`）只在访问对应页面/评论区时请求，属于功能本身的资源；QQ 表情已自托管到站点本地 `/waline/emojis/qq`。
 
 ### C. 构建/部署成本，不吃访客页面加载流量
 
-- **RSS 全文输出**：`siteConfig.feed.contentMode` 为 `"full"`，会让订阅源 XML 较大（仅阅读器拉取）。想减小 RSS 传输可改为 `"summary"`。
-- **七国语言 i18n 打包**：`translation.ts` 将 7 种语言映射打进共享 JS（约 150 KB raw / 38 KB gzip，带缓存）。当前保留多语言切换能力；如果确定只用 `zh_CN`，后续可以按构建语言裁剪。
+- **RSS / Atom 订阅**：`siteConfig.feed.contentMode` 已改为 `"summary"`，RSS 2.0 与 Atom 1.0 均只输出摘要（文章未填 `description` 时自动取正文前 180 字纯文本，加密文章不泄漏正文），并输出分类/标签、语言、版权、`self` 链接等标准元数据。首页 `<head>` 自动发现、`<head>` 标题、头像下方 RSS/Atom 图标与页脚 Atom 链接均已补齐，`/rss/` 与 `/atom/` 页面的订阅地址在子路径部署下也可正确拼接。
+- **七国语言 i18n 打包**：已在 §6.1 改为构建期仅打包当前站点语言（当前 `translation` 块约 15.8 KB），类型检查与配置加载仍读取完整源文件，`PUBLIC_SITE_LANG` 切换语言的能力保留。
 - **`siteConfig.post.generateOgImages`**：已随 OG 路由移除。`astro build` 中原有的 `--force` 强制全量重跑也已去掉，常规部署构建会复用缓存，速度更快。
 
 ## 3. 背景方案：Meteor 六套纯色主题 + 动态流光

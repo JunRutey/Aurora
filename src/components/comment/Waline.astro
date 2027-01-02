@@ -1,5 +1,8 @@
 ---
+import walineJSUrl from "@waline/client/full?url";
+import walineCSSUrl from "@waline/client/style?url";
 import { commentConfig } from "@/config";
+import { url } from "@/utils/url-utils";
 
 if (!commentConfig?.waline) {
 	throw new Error("Waline comments are not configured");
@@ -7,15 +10,17 @@ if (!commentConfig?.waline) {
 
 const waline = commentConfig.waline;
 
-// Waline 按需加载：CSS 与 ESM 版 JS 的地址通过 define:vars 传给内联脚本
-const walineCSSUrl = "https://unpkg.com/@waline/client@v3/dist/waline.css";
-const walineJSUrl = "https://unpkg.com/@waline/client@v3/dist/waline.js";
+// Waline 按需加载：CSS 与 ESM 版 JS 由 Vite 从锁定的本地依赖打包为本站静态资源，
+// 通过 define:vars 传给内联脚本，不再请求 unpkg 外链。
+const walineEmoji = (
+	waline.emoji?.length ? waline.emoji : [url("/waline/emojis/qq")]
+).map((item) => (item.startsWith("/") ? url(item) : item));
 ---
 
 <!-- Waline 评论容器：样式与脚本在评论区接近视口时才加载 -->
 <div id="waline"></div>
 
-<script is:inline define:vars={{ waline, walineCSSUrl, walineJSUrl }}>
+<script is:inline define:vars={{ waline, walineCSSUrl, walineJSUrl, walineEmoji }}>
   (() => {
     const container = document.getElementById('waline');
     if (!container || container.dataset.walineLoaded) return;
@@ -57,7 +62,7 @@ const walineJSUrl = "https://unpkg.com/@waline/client@v3/dist/waline.js";
             floating: waline.floating !== false,
             avatarDefault: waline.avatarDefault || 'mp',
             turnout: waline.turnout || false,
-            emoji: waline.emoji || ['//unpkg.com/@waline/emojis@1.2.0/qq'],
+            emoji: walineEmoji,
             imageUploader: waline.imageUploader !== false,
           });
         })

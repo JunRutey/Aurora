@@ -28,7 +28,8 @@ export const commentConfig: CommentConfig = {
 		floating: true,
 		avatarDefault: "mp",
 		turnout: false,
-		emoji: ["//unpkg.com/@waline/emojis@1.2.0/qq"],
+		// 本地自托管 QQ 表情（@waline/emojis@1.4.0，位于 public/waline/emojis/qq）
+		emoji: ["/waline/emojis/qq"],
 		imageUploader: false,
 	},
 };

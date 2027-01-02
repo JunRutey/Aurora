@@ -38,7 +38,7 @@ function normalizeBaseUrl(baseUrl) {
 		parsed = new URL(raw);
 	} catch {
 		throw new Error(
-			`PUBLIC_MEDIA_BASE_URL 不是合法的绝对 URL："${raw}"（示例：https://raw.githubusercontent.com/JunRutey/aurora-media/main）`,
+			`PUBLIC_MEDIA_BASE_URL 不是合法的绝对 URL："${raw}"（示例：https://gh.lolicute.ccwu.cc/raw/JunRutey/aurora-media/main）`,
 		);
 	}
 	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {

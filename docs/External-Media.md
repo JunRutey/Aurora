@@ -3,8 +3,8 @@
 本站图片外置方案：内容图片（正文图、文章封面、项目封面、视频海报）存放在独立的公开 GitHub 仓库 [`JunRutey/aurora-media`](https://github.com/JunRutey/aurora-media)，博客仓库只保存 `media:` 引用；构建时按 `PUBLIC_MEDIA_BASE_URL` 解析为远程 URL。
 
 - 已迁移当前内容实际引用的 4 张本地图片（两篇文章封面、一张正文插图、Firefly 项目封面），旧的已迁移文件已从博客仓库移除；博客头像、logo、favicon、打赏码、广告图等站点资源保留本地，不迁移；
-- 只用官方 GitHub raw / jsDelivr / 自建加速节点作为访问地址，不部署也不代理视频；
-- 本方案不自带加速节点代码，自建节点只需把 `https://你的加速域名/<path>` 映射到 `https://raw.githubusercontent.com/JunRutey/aurora-media/main/<path>`（或 jsDelivr 等价地址）。
+- 默认通过自建的 EdgeOne GitHub 加速代理访问（`JunRutey/edgeone-github-proxy`，线上 `https://gh.lolicute.ccwu.cc/`），也可切换官方 GitHub raw / jsDelivr / 其他自建节点；不部署也不代理视频；
+- Aurora 仓库不自带加速节点代码，代理项目独立维护；任何自建节点只需保持 `<base>/images/<hash>.webp` 的路径约定，例如把 `https://gh.lolicute.ccwu.cc/raw/JunRutey/aurora-media/main/images/<hash>.webp` 映射到 `https://raw.githubusercontent.com/JunRutey/aurora-media/main/images/<hash>.webp`（或 jsDelivr 等价地址）。
 
 ## 1. 仓库结构
 
@@ -131,36 +131,37 @@ MDX 组件：
 
 ## 5. 配置 `PUBLIC_MEDIA_BASE_URL`（可选覆盖）
 
-默认无需配置：未设置或为空时自动使用 GitHub raw 基址 `https://raw.githubusercontent.com/JunRutey/aurora-media/main`，本地 `pnpm dev` / `pnpm check` / `pnpm build` 与 Vercel 部署开箱可用。
+默认无需配置：未设置或为空时自动使用自建的 EdgeOne GitHub 加速代理基址 `https://gh.lolicute.ccwu.cc/raw/JunRutey/aurora-media/main`，本地 `pnpm dev` / `pnpm check` / `pnpm build` 与各平台部署开箱可用。
 
-需要切换到 jsDelivr 或自建加速节点时，在构建环境（Vercel 项目环境变量、CI 或本地终端）设置：
+需要切换回 GitHub raw、jsDelivr 或其他加速节点时，在构建环境（Vercel / EdgeOne Pages / Cloudflare 项目环境变量、CI 或本地终端）设置：
 
 ```powershell
-# PowerShell（本地）
+# PowerShell（本地，示例：切回 GitHub raw 直连）
 $env:PUBLIC_MEDIA_BASE_URL = "https://raw.githubusercontent.com/JunRutey/aurora-media/main"
 pnpm build
 ```
 
 ```bash
-# bash / zsh / CI
+# bash / zsh / CI（示例：切回 GitHub raw 直连）
 PUBLIC_MEDIA_BASE_URL=https://raw.githubusercontent.com/JunRutey/aurora-media/main pnpm build
 ```
 
 规则：
 
-- 未设置/为空时使用默认 GitHub raw 地址；一旦显式设置，只接受 `http(s)://` 开头的绝对地址，末尾斜杠会自动去掉，不允许查询串或片段；
+- 未设置/为空时使用默认 EdgeOne 代理地址；一旦显式设置，只接受 `http(s)://` 开头的绝对地址，末尾斜杠会自动去掉，不允许查询串或片段；
 - 基址非法（非 http(s)、不是合法 URL 等）时，解析 `media:` 会抛错并带上具体原因；
 - 修改基址后需要重新构建/重新部署，博客仓库中的 `media:` 写法不用改。
 
-Vercel 配置：默认地址已可直接使用；以后要切到自建加速节点或 jsDelivr，在 Project → Settings → Environment Variables 添加/修改 `PUBLIC_MEDIA_BASE_URL`（Production 与需要的 Preview 环境），然后重新部署即可。
+平台配置：默认代理地址已可直接使用；若要切回 GitHub raw、jsDelivr 或其他节点，在对应平台（Vercel：Project → Settings → Environment Variables；EdgeOne Pages / Cloudflare：项目环境变量）添加/修改 `PUBLIC_MEDIA_BASE_URL`（Production 与需要的 Preview 环境），然后重新部署即可。
 
 ### 可切换的访问基址示例
 
 | 访问方式 | `PUBLIC_MEDIA_BASE_URL` 示例 | 说明 |
 | --- | --- | --- |
+| EdgeOne GitHub 加速代理（默认） | `https://gh.lolicute.ccwu.cc/raw/JunRutey/aurora-media/main` | 自建代理（`JunRutey/edgeone-github-proxy`），`/raw/<owner>/<repo>/<ref>/<path>` 映射到 GitHub 单文件 |
 | GitHub raw 直连 | `https://raw.githubusercontent.com/JunRutey/aurora-media/main` | 零成本；国内直连经常不稳定 |
 | jsDelivr | `https://cdn.jsdelivr.net/gh/JunRutey/aurora-media@main` | 第三方 CDN，缓存延迟与策略风险；只作为可选加速 |
-| 自建加速节点 | `https://img.你的域名` | 节点由你自行搭建，需把请求路径映射到上述 GitHub raw/jsDelivr 路径 |
+| 其他自建加速节点 | `https://img.你的域名` | 节点由你自行搭建，需把 `<base>/images/<hash>.webp` 映射到上述 GitHub raw/jsDelivr 路径 |
 | 以后切换对象存储 / CDN | `https://img.你的域名` | 只要把 `<base>/images/<hash>.webp` 同步到新存储，改环境变量并重建即可 |
 
 站点现有的 `siteConfig.imageOptimization.noReferrerDomains` 仍会对匹配域名的远程图添加 `referrerpolicy="no-referrer"`；如使用自建节点且开启了 Referer 校验，请按需配置白名单而不是关闭校验。
@@ -168,18 +169,18 @@ Vercel 配置：默认地址已可直接使用；以后要切到自建加速节�
 ## 6. 注意事项与边界
 
 - **不要把图片仓库当无限 CDN**：GitHub 仓库单文件超过 50 MiB 会警告、超过 100 MiB 被拒，官方建议仓库尽量小（<1 GB，强烈建议 <5 GB）；个人博客压缩后的 WebP 通常够用；
-- **国内访问**：`raw.githubusercontent.com` 经常不可达；jsDelivr 或自建节点只是选项，不保证中国大陆速度。自建节点/对象存储放 Vercel/Cloudflare 免费套餐仍绕境外，不解决跨境链路；
+- **国内访问**：默认的 EdgeOne GitHub 加速代理走境外加速节点，仍可能受跨境链路影响；`raw.githubusercontent.com` 直连经常不可达，jsDelivr 或其他自建节点也只是可选方案，均不保证中国大陆速度；如遇图片偶发加载失败，可切换基址并重建；
 - **没有构建期 LQIP/AVIF 多尺寸**：外链图只有上传时生成的单一 WebP，由脚本控制尺寸与质量；
 - **外部托管不可达时**图片不显示，不会自动回退到本地文件；更换基址并重建即可；
 - **后续新增/替换内容图片**继续用 `pnpm media:upload` 上传并把引用改为 `media:images/<hash>.webp`；不要手动覆盖或删除图片仓库里的内容寻址文件；
-- 本项目**不包含** Cloudflare Worker 代理代码，也不包含 OSS/COS 同步；如以后接入，只需保持 `<base>/images/<hash>.webp` 的路径约定；
+- 本仓库**不包含**加速代理代码（代理在独立仓库 `JunRutey/edgeone-github-proxy` 维护），也不包含 OSS/COS 同步；如以后接入，只需保持 `<base>/images/<hash>.webp` 的路径约定；
 - Memos / 动态内容不在此方案范围内。
 
 ## 7. 实现位置
 
 | 文件 | 作用 |
 | --- | --- |
-| `src/types/imageHostConfig.ts`、`src/config/imageHostConfig.ts` | `imageHostConfig.baseUrl` 优先读取 `PUBLIC_MEDIA_BASE_URL`，未设置/为空时默认指向 GitHub raw（经 `src/config/index.ts`、`src/types/config.ts` 导出） |
+| `src/types/imageHostConfig.ts`、`src/config/imageHostConfig.ts` | `imageHostConfig.baseUrl` 优先读取 `PUBLIC_MEDIA_BASE_URL`，未设置/为空时默认指向 EdgeOne GitHub 加速代理（经 `src/config/index.ts`、`src/types/config.ts` 导出） |
 | `src/utils/media-url.mjs`（+ `.d.mts`） | 共享的 `isMediaRef` / `resolveMediaUrl` 校验与解析逻辑，remark 插件、组件与脚本共用 |
 | `src/plugins/remark-media.mjs` | 在 remark 阶段把 Markdown/MDX 图片（含引用定义）的 `media:` 改写为绝对 URL |
 | `src/plugins/remark-bili-player.mjs`、`src/components/features/BiliPlayer.astro` | 解析 `bili-player` 海报中的 `media:` 引用 |
