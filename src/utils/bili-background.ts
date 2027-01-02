@@ -166,7 +166,7 @@ const STYLES: string = [
 	"}",
 	".btn-primary:hover:not(:disabled) { filter: brightness(1.06); }",
 	".btn:focus-visible {",
-		"\toutline: 2px solid var(--primary);",
+	"\toutline: 2px solid var(--primary);",
 	"\toutline-offset: 2px;",
 	"}",
 	"@media (max-width: 640px) {",

@@ -192,7 +192,7 @@ const STYLES: string = [
 	"}",
 	".btn-primary:hover:not(:disabled) { filter: brightness(1.06); }",
 	".start:focus-visible, .btn:focus-visible {",
-		"\toutline: 2px solid var(--primary);",
+	"\toutline: 2px solid var(--primary);",
 	"\toutline-offset: 2px;",
 	"}",
 	"@media (prefers-reduced-motion: reduce) {",
