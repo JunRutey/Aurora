@@ -1,7 +1,9 @@
 import { getImage } from "astro:assets";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+import { imageHostConfig } from "../config/imageHostConfig";
 import { siteConfig } from "../config/siteConfig";
+import { isMediaRef, resolveMediaUrl } from "./media-url.mjs";
 import { loadLocalImage } from "./schema-image";
 import { getFileDirFromPath, url } from "./url-utils";
 
@@ -16,6 +18,9 @@ async function resolveOptimizedCoverUrl(
 	filePath?: string,
 ): Promise<string> {
 	if (!src) return "";
+	if (isMediaRef(src)) {
+		return resolveMediaUrl(src, { baseUrl: imageHostConfig.baseUrl });
+	}
 	if (/^(?:https?:)?\/\//i.test(src) || src.startsWith("data:")) return src;
 	if (src.startsWith("/")) return url(src);
 	const img = await loadLocalImage(src, getFileDirFromPath(filePath || ""));

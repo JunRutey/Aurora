@@ -47,7 +47,7 @@ All features are toggled/configured via TypeScript files in `src/config/`, expor
 
 ### Scroll Performance Constraints
 
-Background wallpapers, background videos, waves, custom fonts, and the music/audio module have been removed. Full-site fonts use system font stacks only.
+Background wallpapers, Vercel-hosted background videos, waves, custom fonts, and the music/audio module have been removed. Full-site fonts use system font stacks only. The only supported video feature is Bilibili's official embed iframe player: inline `<bili-player>` and the opt-in `<bili-background>` layer configured in `src/config/videoConfig.ts` (see `docs/Bilibili-Video.md`). It embeds `player.bilibili.com` iframes only; do not add video proxying/fetching, unofficial iframe control protocols, or Vercel-hosted video backgrounds.
 
 - `theme-flow.ts` — Meteor-style dynamic flow: rotates only accent tokens (HSL hue shift + 12-step lightness bisection to preserve relative luminance), quantized to 2.25° every 1 s (160 s cycle). Never rotate `--page-bg`/`--card-bg`/ink tokens or switch to per-frame rAF updates. Stops when hidden, on `prefers-reduced-motion: reduce`, while display settings are open, or while the sakura canvas is animating; neutral palettes skip redundant inline writes.
 - `grid-layout-utils.ts` — `updateSidebarStickySpacing()` is the per-scroll path and **must not read layout** (`offsetHeight` etc.). The sidebar top-container visibility (`hasVisibleTop`) is cached by `refreshSidebarStickyState()`, which runs on init/navigation only.

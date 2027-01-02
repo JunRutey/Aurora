@@ -1,0 +1,32 @@
+---
+/**
+ * B 站背景播放层（全站可选功能，默认关闭）。
+ * 仅在 videoConfig.background.enable 且 BVID 合法时输出自定义元素；
+ * 元素本身在访客点击“开启背景”后才会创建 B 站官方 iframe。
+ */
+import { videoConfig } from "@/config";
+import {
+	clampOpacity,
+	isValidBvid,
+	normalizeBilibiliPage,
+	toNonNegativeInt,
+} from "@/utils/bilibili-utils";
+
+const { bilibili, background } = videoConfig;
+const bvid = background.bvid.trim();
+const enabled = bilibili.enable && background.enable && isValidBvid(bvid);
+---
+
+{
+	enabled && (
+		<bili-background
+			bvid={bvid}
+			page={String(normalizeBilibiliPage(background.page))}
+			video-title={background.title.trim() || "背景视频"}
+			start-time={String(toNonNegativeInt(background.startTime))}
+			opacity={String(clampOpacity(background.opacity))}
+			default-muted={background.defaultMuted ? "1" : "0"}
+			danmaku={bilibili.danmaku ? "1" : "0"}
+		></bili-background>
+	)
+}

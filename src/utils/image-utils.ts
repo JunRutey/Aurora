@@ -1,6 +1,8 @@
 import { coverImageConfig } from "../config/coverImageConfig";
+import { imageHostConfig } from "../config/imageHostConfig";
 import { siteConfig } from "../config/siteConfig";
 import type { ImageFormat } from "../types/config";
+import { isMediaRef, resolveMediaUrl } from "./media-url.mjs";
 
 const { randomCoverImage } = coverImageConfig;
 
@@ -41,7 +43,9 @@ export function processCoverImageSync(
 	}
 
 	if (image !== "api") {
-		return image;
+		return isMediaRef(image)
+			? resolveMediaUrl(image, { baseUrl: imageHostConfig.baseUrl })
+			: image;
 	}
 
 	if (

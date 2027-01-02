@@ -237,8 +237,7 @@ function createRemoteCoverImg(src, extraProperties) {
 }
 
 function createCoverNode(meta, resolvedPath, context) {
-	const image =
-		typeof meta.data.image === "string" ? meta.data.image.trim() : "";
+	let image = typeof meta.data.image === "string" ? meta.data.image.trim() : "";
 
 	if (!image) {
 		return null;
@@ -269,6 +268,7 @@ function createCoverNode(meta, resolvedPath, context) {
 	}
 
 	// 外链或 public 目录下的封面：直接输出 img，不经过构建期图片管线
+	image = processCoverImageSync(image);
 	if (/^(?:https?:)?\/\//i.test(image) || image.startsWith("/")) {
 		return createRemoteCoverImg(image);
 	}

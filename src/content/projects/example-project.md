@@ -26,7 +26,7 @@ tags:
 | `draft` | boolean | 可选，默认 `false`。设为 `true` 时生产构建会隐藏该页，预览可见。 |
 | `order` | number | 可选。手动排序权重，**越大越靠前**；未设置则按 `published` 降序。 |
 | `description` | string | 可选。卡片简介 + 详情页描述。 |
-| `image` | string | 可选。封面图。支持完整 URL、公共根路径（`/images/xxx.png`）、相对路径（相对本文件目录，如 `images/xxx.png`）。留空则不显示封面。 |
+| `image` | string | 可选。封面图。支持完整 URL、外置图片引用（`media:images/xxx.webp`，需配置 `PUBLIC_MEDIA_BASE_URL`）、公共根路径（`/images/xxx.png`）、相对路径（相对本文件目录，如 `images/xxx.png`）。留空则不显示封面。 |
 | `tags` | string[] | 可选。标签，列表页与详情页显示为 `#标签`。 |
 | `link` | array | 可选。外链按钮数组：`{ label, icon, value }`。`icon` 可用 astro-icon 名（如 `fa7-brands:github`）、图片 URL，或留空用 `label` 首字母。 |
 | `status` | string | 可选。项目状态，用标准 key（见下表）。 |
@@ -42,7 +42,7 @@ published: 2025-10-01
 draft: false
 order: 100
 description: "一个功能丰富的开源博客主题。"
-image: "images/firefly.avif"
+image: "media:images/794672b10367391e.webp"
 status: "published"
 tags:
   - Astro

@@ -32,9 +32,11 @@ import {
 	commentConfig,
 	dynamicConfig,
 	expressiveCodeConfig,
+	imageHostConfig,
 	mermaidConfig,
 	plantumlConfig,
 	siteConfig,
+	videoConfig,
 } from "./src/config";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
@@ -45,9 +47,11 @@ import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 import rehypeImageReferrerPolicy from "./src/plugins/rehype-image-referrerpolicy.mjs";
 import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
 import { rehypePlantuml } from "./src/plugins/rehype-plantuml.mjs";
+import remarkBiliPlayer from "./src/plugins/remark-bili-player.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
+import remarkMedia from "./src/plugins/remark-media.mjs";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
@@ -295,9 +299,17 @@ export default defineConfig({
 				remarkMath,
 				remarkReadingTime,
 				remarkWikiLink,
+				[remarkMedia, { baseUrl: imageHostConfig.baseUrl }],
 				remarkImageGrid,
 				remarkExcerpt,
 				remarkDirective,
+				[
+					remarkBiliPlayer,
+					{
+						danmaku: videoConfig.bilibili.danmaku,
+						baseUrl: imageHostConfig.baseUrl,
+					},
+				],
 				remarkSectionize,
 				parseDirectiveNode,
 				remarkMermaid,

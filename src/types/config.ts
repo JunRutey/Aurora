@@ -19,6 +19,7 @@ export type {
 } from "./expressiveCodeConfig";
 export type { FriendLink, FriendsPageConfig } from "./friendsConfig";
 export type { GalleryAlbum, GalleryConfig } from "./galleryConfig";
+export type { ImageHostConfig } from "./imageHostConfig";
 export type { LicenseConfig } from "./licenseConfig";
 export type { MermaidConfig } from "./mermaidConfig";
 export type {
@@ -45,6 +46,11 @@ export type {
 	SponsorItem,
 	SponsorMethod,
 } from "./sponsorConfig";
+export type {
+	BilibiliBackgroundConfig,
+	BilibiliVideoConfig,
+	VideoConfig,
+} from "./videoConfig";
 
 // 响应式图像布局类型
 export type ResponsiveImageLayout = "constrained" | "full-width" | "none";

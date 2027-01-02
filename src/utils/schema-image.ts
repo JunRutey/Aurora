@@ -3,6 +3,8 @@ import type { ImageMetadata } from "astro";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { defaultFavicons } from "@/constants/icon";
+import { imageHostConfig } from "../config/imageHostConfig";
+import { isMediaRef, resolveMediaUrl } from "./media-url.mjs";
 import { url } from "./url-utils";
 
 // 构建期一次性收集 src 下的图片资源，用于把 src 相对路径解析成 Astro 构建后的真实 URL。
@@ -48,18 +50,21 @@ export async function toAbsoluteImageInfo(
 	base: URL | string,
 ): Promise<{ url: string; width?: number; height?: number } | null> {
 	if (!src) return null;
+	const resolvedSrc = isMediaRef(src)
+		? resolveMediaUrl(src, { baseUrl: imageHostConfig.baseUrl })
+		: src;
 	if (
-		src.startsWith("http://") ||
-		src.startsWith("https://") ||
-		src.startsWith("//") ||
-		src.startsWith("data:")
+		resolvedSrc.startsWith("http://") ||
+		resolvedSrc.startsWith("https://") ||
+		resolvedSrc.startsWith("//") ||
+		resolvedSrc.startsWith("data:")
 	) {
-		return { url: src };
+		return { url: resolvedSrc };
 	}
-	if (src.startsWith("/")) {
-		return { url: new URL(url(src), base).toString() };
+	if (resolvedSrc.startsWith("/")) {
+		return { url: new URL(url(resolvedSrc), base).toString() };
 	}
-	return getLocalImageInfo(src, basePath, base);
+	return getLocalImageInfo(resolvedSrc, basePath, base);
 }
 
 /**

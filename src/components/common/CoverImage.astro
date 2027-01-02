@@ -1,6 +1,7 @@
 ---
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import { coverImageConfig } from "@/config";
+import { imageHostConfig } from "@/config/imageHostConfig";
 import type { ImageFormat, ResponsiveImageLayout } from "@/types/config";
 import {
 	getImageFormats,
@@ -8,6 +9,7 @@ import {
 	shouldAddNoReferrer,
 } from "@/utils/image-utils";
 import { getLqipProps } from "@/utils/lqip-utils";
+import { isMediaRef, resolveMediaUrl } from "@/utils/media-url.mjs";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -28,7 +30,7 @@ interface Props {
 
 const {
 	id,
-	src,
+	src: rawSrc,
 	alt,
 	position = "center",
 	basePath = "/",
@@ -39,6 +41,11 @@ const {
 	apiUrls = [],
 	naturalHeight = false,
 } = Astro.props;
+
+// 外置媒体引用：先解析为绝对 URL，再走现有远程图片分支
+const src = isMediaRef(rawSrc)
+	? resolveMediaUrl(rawSrc, { baseUrl: imageHostConfig.baseUrl })
+	: rawSrc;
 
 const configQuality = getImageQuality();
 const className = Astro.props.class;

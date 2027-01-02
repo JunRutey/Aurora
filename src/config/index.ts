@@ -21,6 +21,8 @@ export type {
 	AdConfig,
 	AnalyticsConfig,
 	AnnouncementConfig,
+	BilibiliBackgroundConfig,
+	BilibiliVideoConfig,
 	BooknavFaviconConfig,
 	BooknavGroup,
 	BooknavItem,
@@ -33,6 +35,7 @@ export type {
 	ExpressiveCodeConfig,
 	GalleryAlbum,
 	GalleryConfig,
+	ImageHostConfig,
 	LicenseConfig,
 	MermaidConfig,
 	NavBarConfig,
@@ -44,6 +47,7 @@ export type {
 	SponsorConfig,
 	SponsorItem,
 	SponsorMethod,
+	VideoConfig,
 	WidgetComponentConfig,
 	WidgetComponentType,
 	WidgetSpecificConfig,
@@ -61,6 +65,7 @@ export { effectsConfig } from "./effectsConfig"; // 动画特效配置
 export { expressiveCodeConfig } from "./expressiveCodeConfig"; // 代码高亮配置
 export { friendsPageConfig, getEnabledFriends } from "./friendsConfig"; // 友链配置
 export { galleryConfig } from "./galleryConfig"; // 相册配置
+export { imageHostConfig } from "./imageHostConfig"; // 外置媒体访问基址配置
 export { licenseConfig } from "./licenseConfig"; // 许可证配置
 // 组件配置
 export { mermaidConfig } from "./mermaidConfig"; // Mermaid 图表配置
@@ -72,3 +77,4 @@ export { sidebarLayoutConfig } from "./sidebarConfig"; // 侧边栏布局配置
 // 核心配置
 export { siteConfig } from "./siteConfig"; // 站点基础配置
 export { sponsorConfig } from "./sponsorConfig"; // 打赏配置
+export { videoConfig } from "./videoConfig"; // B 站视频与背景播放层配置

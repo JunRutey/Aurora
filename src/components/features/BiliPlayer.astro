@@ -1,0 +1,65 @@
+---
+/**
+ * B 站内联视频播放器（MDX / Astro 中使用）。
+ * Markdown 正文可直接使用 :::bili-player 指令，见 docs/Bilibili-Video.md。
+ */
+import { imageHostConfig, videoConfig } from "@/config";
+import {
+	isValidBvid,
+	normalizeBilibiliPage,
+	toNonNegativeInt,
+} from "@/utils/bilibili-utils";
+import { isMediaRef, resolveMediaUrl } from "@/utils/media-url.mjs";
+
+interface Props {
+	/** B 站视频 BV 号，例如 BV1xx411c7mD */
+	bvid: string;
+	/** 分 P，从 1 开始，默认 1 */
+	page?: number;
+	/** 播放器标题，展示在底栏与无障碍标签中 */
+	title?: string;
+	/** 可选封面图：http(s) 地址或站内绝对路径（如 /assets/images/cover.webp） */
+	poster?: string;
+	/** 起始秒数，0 表示从头播放 */
+	startTime?: number;
+}
+
+const { bvid, page = 1, title = "", poster = "", startTime = 0 } = Astro.props;
+
+const normalizedBvid = bvid.trim();
+if (!isValidBvid(normalizedBvid)) {
+	throw new Error(
+		`[BiliPlayer] 无效的 B 站 BV 号："${bvid}"（应形如 BV1xx411c7mD）`,
+	);
+}
+
+let normalizedPoster = poster.trim();
+if (normalizedPoster && isMediaRef(normalizedPoster)) {
+	normalizedPoster = resolveMediaUrl(normalizedPoster, {
+		baseUrl: imageHostConfig.baseUrl,
+	});
+}
+if (
+	normalizedPoster &&
+	!isMediaRef(normalizedPoster) &&
+	!/^https?:\/\//i.test(normalizedPoster) &&
+	!(normalizedPoster.startsWith("/") && !normalizedPoster.startsWith("//"))
+) {
+	throw new Error(
+		`[BiliPlayer] poster 必须是 http(s) 地址或站内绝对路径，收到："${poster}"`,
+	);
+}
+
+const safePage = normalizeBilibiliPage(page);
+const safeStartTime = toNonNegativeInt(startTime);
+const danmaku = videoConfig.bilibili.danmaku ? "1" : "0";
+---
+
+<bili-player
+	bvid={normalizedBvid}
+	page={String(safePage)}
+	video-title={title.trim() || "视频"}
+	poster={normalizedPoster || undefined}
+	start-time={safeStartTime > 0 ? String(safeStartTime) : undefined}
+	danmaku={danmaku}
+></bili-player>

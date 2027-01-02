@@ -6,6 +6,7 @@ import SideBar from "@components/layout/SideBar.astro";
 import type { MarkdownHeading } from "astro";
 import FloatingControls from "@/components/controls/FloatingControls.astro";
 import CategoryBar from "@/components/layout/CategoryBar.astro";
+import BiliBackground from "@/components/features/BiliBackground.astro";
 import SidebarColumn from "@/components/layout/SidebarColumn.astro";
 import { navbarMode, sidebarLayoutConfig, siteConfig } from "@/config";
 import { resolveNavMenuLinks } from "@/utils/nav-menu-utils";
@@ -121,6 +122,9 @@ const {
 			<Footer />
 		</div>
 	</div>
+
+	<!-- B 站背景播放层（可选，默认关闭）；放在 Swup 容器之外，站内切页时不重建 -->
+	<BiliBackground />
 
 	<FloatingControls headings={headings} encrypted={encrypted} />
 	<NavMenuPanel links={resolveNavMenuLinks()} />

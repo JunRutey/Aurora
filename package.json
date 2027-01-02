@@ -21,6 +21,7 @@
     "lint": "biome check --write ./src ./scripts",
     "preinstall": "npx only-allow pnpm",
     "lqips": "tsx scripts/generate-lqips.ts",
+    "media:upload": "tsx scripts/upload-media.ts",
     "test:code-groups": "playwright test"
   },
   "dependencies": {
